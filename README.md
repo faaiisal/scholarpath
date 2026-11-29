@@ -1,59 +1,60 @@
 # ScholarPath
 
-All scholarships in one place — starting with Erasmus Mundus 2027. And After All selected scholarships and guideline are follow. 
+All scholarships in one place, starting with Erasmus Mundus 2027.
 
-ScholarPath is a Turborepo monorepo (Next.js App Router + TypeScript + shadcn/ui) for tracking
-scholarship programmes, deadlines, documents, eligibility and applications as a single applicant desk.
+ScholarPath is a Turborepo monorepo for tracking scholarship programmes, deadlines, documents, eligibility and applications as a single applicant desk.
 
-## Repos / folders
+## Structure
 
-- `ScholarPath/` — this monorepo (web app + shared packages). Root package name: `scholarpath`.
-  - `apps/web` (`scholarpath-web`) — the Next.js app: Dashboard, Programmes, Profile & Match,
-    Checklist, Sources & Audit. Local JSON storage in `apps/web/data/` with REST APIs under
-    `app/api/` (`profile`, `programmes`, `applications`, `documents`, `courses`, `audit`, `seed`, `import`, `export`).
-  - `packages/ui` — shared shadcn/ui components.
-  - `packages/eslint-config`, `packages/typescript-config` — shared configs.
-- `ScholarPath-Server/` (sibling folder) — reserved for a future standalone backend
-  (e.g. Express + MongoDB). Currently a placeholder; the web app runs standalone with local
-  JSON files (MongoDB optional via `MONGODB_URI`). See `ScholarPath-Server/README.md`.
+- `apps/web` (`scholarpath-web`): Next.js App Router frontend. Owns pages, UI, and the existing `app/api/*` routes that still serve local JSON data.
+- `apps/server` (`scholarpath-api`): Express backend. Owns the health endpoint now, and MongoDB connection lifecycle. Business routes move here in later phases.
+- `packages/ui`: shared shadcn/ui components and global styles.
+- `packages/contracts`: shared Zod schemas and API types. No business logic.
+- `packages/eslint-config`, `packages/typescript-config`: shared lint and TypeScript config.
+- `docs/`: architecture, roadmap, audit and progress notes.
 
 ## Quick start
 
 ```bash
-cd ScholarPath
 npm install
 cp apps/web/.env.example apps/web/.env.local
+cp apps/server/.env.example apps/server/.env
+# edit apps/server/.env and set MONGODB_URI
 npm run dev
 ```
 
-Open http://localhost:3000. Seed data is created automatically on first load (or `POST /api/seed`).
+- Frontend: http://localhost:3000
+- API health: http://localhost:4000/api/health
 
-## Scripts (run from repo root)
+## Scripts (from the repo root)
 
-- `npm run dev` — dev all workspaces (turbo)
-- `npm run build` — build all
-- `npm run lint` — lint all
-- `npm run typecheck` — `tsc --noEmit` all
-- `npm run test --workspace=scholarpath-web` — vitest (or `npm test -w apps/web`)
+- `npm run dev`: starts both apps through Turborepo
+- `npm run build`: builds both apps
+- `npm run lint`: lints every workspace
+- `npm run typecheck`: type-checks every workspace
+- `npm run test`: runs every workspace's tests
 
-Web-only (from `apps/web`):
+Run one workspace only:
 
-- `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, `npm test`
+- `npm run dev --workspace=scholarpath-web`
+- `npm run dev --workspace=scholarpath-api`
+- `npm test --workspace=scholarpath-api`
 
-## Branding notes
+## Environment
 
-- User-facing app name: **ScholarPath**. Tagline: “All scholarships in one place”.
-- The dashboard subtitle keeps the current focus: “Erasmus Mundus 2027 Application Desk”.
-- Real programme names containing “Erasmus Mundus Joint Master” (e.g. CyberSure, IMLEX, IPCVai
-  in `apps/web/lib/seed.ts`) are official programme titles and are intentionally kept.
-- DB name in `.env.example` is `scholarpath`. Old names (`MundusPath`, `erasmus_desk`,
-  `Erasmu-Mundus-EP-Project/MundusPath` build paths) are retired — if you see them in
-  `.next/` output, delete `.next/` + `.turbo/` and rebuild.
+Each app has its own env file. Never put secrets in the frontend.
+
+- Frontend, `apps/web/.env.local`: see `apps/web/.env.example`. Only `NEXT_PUBLIC_*` values reach the browser.
+- Backend, `apps/server/.env`: see `apps/server/.env.example`. Holds the database URI and auth secret.
+
+Real `.env` and `.env.local` files are git-ignored. The `.env.example` files are tracked.
+
+## Data
+
+Local JSON files in `apps/web/data/` are the current source of truth for the existing app. They are git-ignored. Personal documents in `apps/web/app/images/` are git-ignored and must never be committed.
 
 ## Notes
 
-- Single-user local mode. Data lives in git-ignored `apps/web/data/*.json`. Personal PDFs in
-  `apps/web/app/images/` are git-ignored — do not commit them.
 - Programme deadlines are user-supplied and must be verified against official pages.
 - 162 local credits are not automatically ECTS.
-- Do not expose publicly without authentication.
+- Do not expose the app publicly without authentication. Authentication is not implemented yet.

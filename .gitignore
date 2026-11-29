@@ -24,6 +24,12 @@ dist
 # turbo
 .turbo
 
+# local data
+apps/web/data/
+apps/web/data/seed-personal.local.ts
+apps/web/data/seed-personal.local.ts.txt
+apps/web/lib/seed-personal.ts
+
 # misc
 .DS_Store
 *.pem
@@ -36,6 +42,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
 # vercel
 .vercel
@@ -43,3 +54,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local-only Design Resources - DO NOT PUSH (private notes, local exports)
+apps/web/app/images/*
+images/*
+.prettierignore/*
+.prettierrc/*
+apps/web/app/ScholarPath-Local
+ScholarPath-Local/*

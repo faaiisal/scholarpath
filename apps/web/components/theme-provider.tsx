@@ -47,7 +47,9 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      // Some synthetic/extension-dispatched keydown events omit `key`.
+      // Guard before lowercasing so the hotkey never throws.
+      if (typeof event.key !== "string" || event.key.toLowerCase() !== "d") {
         return
       }
 

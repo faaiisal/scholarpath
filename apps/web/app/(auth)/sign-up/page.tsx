@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { PasswordInput } from "@/components/auth/password-input"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -358,29 +359,16 @@ export default function SignUpPage() {
                         Password
                       </label>
                       <div className="relative">
-                        <span
-                          className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                          aria-hidden="true"
-                        >
-                          lock
-                        </span>
-                        <input
+                        <PasswordInput
                           id="password_field"
                           name="password"
-                          type="password"
                           autoComplete="new-password"
                           placeholder="Create secure password"
-                          className={`${inputClass} pr-10`}
+                          inputClassName={`${inputClass} pr-10`}
+                          iconClassName="absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
+                          toggleClassName="absolute right-3 top-1/2 -translate-y-1/2 text-[#5f5e5e] transition-colors hover:text-on-surface"
+                          toggleIconClassName="text-[18px]"
                         />
-                        <button
-                          type="button"
-                          aria-label="Toggle password visibility"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5f5e5e] hover:text-on-surface"
-                        >
-                          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                            visibility
-                          </span>
-                        </button>
                       </div>
                     </div>
 

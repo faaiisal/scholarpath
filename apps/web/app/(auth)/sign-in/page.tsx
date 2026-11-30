@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { PasswordInput } from "@/components/auth/password-input"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -257,29 +258,16 @@ export default function SignInPage() {
                       </Link>
                     </div>
                     <div className="relative flex items-center">
-                      <span
-                        className="material-symbols-outlined pointer-events-none absolute left-3.5 text-[20px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        lock
-                      </span>
-                      <input
+                      <PasswordInput
                         id="password"
                         name="password"
-                        type="password"
                         autoComplete="current-password"
                         placeholder="••••••••••••"
-                        className="w-full rounded-lg bg-surface-container-low py-3 pl-11 pr-11 font-body-md text-body-md text-on-surface outline-none transition-all placeholder:text-[#5f5e5e] focus:bg-surface-container-lowest focus:ring-2 focus:ring-on-surface"
+                        inputClassName="w-full rounded-lg bg-surface-container-low py-3 pl-11 pr-11 font-body-md text-body-md text-on-surface outline-none transition-all placeholder:text-[#5f5e5e] focus:bg-surface-container-lowest focus:ring-2 focus:ring-on-surface"
+                        iconClassName="pointer-events-none absolute left-3.5 text-[20px] text-[#5f5e5e]"
+                        toggleClassName="absolute right-3.5 p-1 text-[#5f5e5e] transition-colors hover:text-on-surface"
+                        toggleIconClassName="text-[20px]"
                       />
-                      <button
-                        type="button"
-                        aria-label="Toggle password visibility"
-                        className="absolute right-3.5 p-1 text-[#5f5e5e] transition-colors hover:text-on-surface"
-                      >
-                        <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                          visibility
-                        </span>
-                      </button>
                     </div>
                   </div>
 

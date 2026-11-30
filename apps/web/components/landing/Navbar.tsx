@@ -12,10 +12,10 @@ import logo from "@/app/assets/scholarpath-Logo.png"
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#scholarships", label: "Scholarships" },
-  { href: "#universities", label: "Universities" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#about", label: "About" },
+  { href: "/#scholarships", label: "Scholarships" },
+  { href: "/#universities", label: "Universities" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#about", label: "About" },
 ]
 
 export function Navbar() {
@@ -54,13 +54,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-space-md md:flex">
           <Link
-            href="#sign-in"
+            href="sign-in"
             className="whitespace-nowrap px-space-md py-space-xs font-title-md text-title-md text-on-surface-variant transition-colors hover:text-on-surface"
           >
             Sign In
           </Link>
           <Button
-            render={<Link href="#get-started" />}
+            render={<Link href="sign-up" />}
             nativeButton={false}
             className="h-auto rounded-full bg-primary-container px-space-lg py-space-sm font-title-md text-title-md text-on-primary-fixed shadow-sm transition-transform hover:bg-primary-fixed active:scale-[0.98]"
           >
@@ -113,14 +113,14 @@ export function Navbar() {
           })}
           <div className="mt-space-sm flex flex-col gap-space-sm border-t border-surface-container-high pt-space-md">
             <Link
-              href="#sign-in"
+              href="sign-in"
               onClick={() => setOpen(false)}
               className="rounded-full px-space-md py-space-sm font-title-md text-title-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
             >
               Sign In
             </Link>
             <Button
-              render={<Link href="#get-started" onClick={() => setOpen(false)} />}
+              render={<Link href="sign-up" onClick={() => setOpen(false)} />}
               nativeButton={false}
               className="h-auto w-full rounded-full bg-primary-container px-space-lg py-space-sm font-title-md text-title-md text-on-primary-fixed shadow-sm hover:bg-primary-fixed"
             >

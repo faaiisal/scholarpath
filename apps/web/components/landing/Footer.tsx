@@ -7,36 +7,36 @@ const columns = [
   {
     title: "Product",
     links: [
-      { label: "Discover scholarships", href: "#scholarships" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Top universities", href: "#universities" },
-      { label: "Get started", href: "#get-started" },
+      { label: "Discover scholarships", href: "/#scholarships" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Top universities", href: "/#universities" },
+      { label: "Get started", href: "/#get-started" },
     ],
   },
   {
     title: "Scholarships",
     links: [
-      { label: "Erasmus Mundus", href: "#scholarships" },
-      { label: "DAAD fellowships", href: "#scholarships" },
-      { label: "Chevening awards", href: "#scholarships" },
-      { label: "Commonwealth", href: "#scholarships" },
+      { label: "Erasmus Mundus", href: "/#scholarships" },
+      { label: "DAAD fellowships", href: "/#scholarships" },
+      { label: "Chevening awards", href: "/#scholarships" },
+      { label: "Commonwealth", href: "/#scholarships" },
     ],
   },
   {
     title: "Academic tools",
     links: [
-      { label: "Transcript matcher", href: "#scholarships" },
-      { label: "Eligibility check", href: "#features" },
-      { label: "Document vault", href: "#features" },
-      { label: "Deadline tracker", href: "#features" },
+      { label: "Transcript matcher", href: "/#scholarships" },
+      { label: "Eligibility check", href: "/#features" },
+      { label: "Document vault", href: "/#features" },
+      { label: "Deadline tracker", href: "/#features" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Testimonials", href: "#testimonials" },
-      { label: "Contact", href: "#about" },
+      { label: "About", href: "/#about" },
+      { label: "Testimonials", href: "/#testimonials" },
+      { label: "Contact", href: "/#about" },
     ],
   },
 ]

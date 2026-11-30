@@ -12,10 +12,10 @@ import logo from "@/app/assets/scholarpath-Logo.png"
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#scholarships", label: "Explore Scholarships" },
-  { href: "#consortia", label: "Consortia" },
+  { href: "#scholarships", label: "Scholarships" },
+  { href: "#universities", label: "Universities" },
   { href: "#how-it-works", label: "How It Works" },
-  { href: "#advisors", label: "Pricing & Advisory" },
+  { href: "#about", label: "About" },
 ]
 
 export function Navbar() {
@@ -74,7 +74,7 @@ export function Navbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="text-on-surface md:hidden"
+          className="text-on-surface hover:bg-surface-container-low hover:text-on-surface aria-expanded:bg-surface-container-low dark:hover:bg-surface-container-low md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"

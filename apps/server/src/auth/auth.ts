@@ -24,6 +24,20 @@ export function createAuth({ db, env }: AuthDeps) {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     basePath: "/api/auth",
+    // Email + password sign-up/sign-in. The browser calls these through the
+    // Better Auth client (apps/web/lib/auth-client.ts); the user document is
+    // written to MongoDB by the adapter above.
+    emailAndPassword: {
+      enabled: true,
+    },
+    // Extra profile fields collected on the sign-up form. Better Auth validates
+    // and the MongoDB adapter stores them on the `user` document.
+    user: {
+      additionalFields: {
+        fieldOfStudy: { type: "string", required: false, input: true },
+        deadlineAlerts: { type: "boolean", required: false, input: true, defaultValue: true },
+      },
+    },
     // Same origin list as CORS, so the browser and Better Auth agree on what is allowed.
     trustedOrigins: env.corsOrigins,
     // Secure cookies in production (HTTPS). Local development uses plain HTTP,

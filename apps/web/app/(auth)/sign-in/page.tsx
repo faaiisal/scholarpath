@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PasswordInput } from "@/components/auth/password-input"
+import { SignInForm } from "@/components/auth/sign-in-form"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -222,7 +223,7 @@ export default function SignInPage() {
                 </div>
 
                 {/* Credentials */}
-                <div className="space-y-5">
+                <SignInForm className="space-y-5">
                   <div>
                     <label htmlFor="email" className="mb-1.5 block font-title-md text-title-md text-on-surface">
                       Email address
@@ -275,6 +276,7 @@ export default function SignInPage() {
                     <label className="group flex cursor-pointer select-none items-center gap-space-sm">
                       <input
                         type="checkbox"
+                        name="remember_me"
                         defaultChecked
                         className="size-4 cursor-pointer rounded accent-[#6c5e00]"
                       />
@@ -297,7 +299,7 @@ export default function SignInPage() {
 
                   <div className="pt-2">
                     <button
-                      type="button"
+                      type="submit"
                       className="flex w-full items-center justify-center gap-space-sm rounded-full bg-primary-container px-6 py-3.5 font-title-lg text-title-lg font-bold text-on-surface shadow-sm transition-all hover:brightness-95 active:scale-[0.98]"
                     >
                       <span>Sign In to Workspace</span>
@@ -306,7 +308,7 @@ export default function SignInPage() {
                       </span>
                     </button>
                   </div>
-                </div>
+                </SignInForm>
 
                 <div className="pt-6 text-center">
                   <span className="font-body-md text-body-md text-[#5f5e5e]">

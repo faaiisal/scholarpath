@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PasswordInput } from "@/components/auth/password-input"
+import { SignUpForm } from "@/components/auth/sign-up-form"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -250,8 +251,8 @@ export default function SignUpPage() {
                   </span>
                 </div>
 
-                {/* Registration form (UI only) */}
-                <div className="flex flex-col gap-4">
+                {/* Registration form */}
+                <SignUpForm className="flex flex-col gap-4">
                   {/* Full name */}
                   <div className="flex flex-col gap-1.5">
                     <label
@@ -463,7 +464,7 @@ export default function SignUpPage() {
 
                   {/* Primary action */}
                   <button
-                    type="button"
+                    type="submit"
                     className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-6 py-3.5 font-title-lg text-title-lg font-bold text-on-surface shadow-md transition-all hover:scale-[0.99] hover:bg-primary-fixed active:scale-[0.97]"
                   >
                     <span>Create Free Applicant Account</span>
@@ -484,7 +485,7 @@ export default function SignUpPage() {
                       </Link>
                     </p>
                   </div>
-                </div>
+                </SignUpForm>
 
                 {/* Reassurance notice */}
                 <div className="mt-6 flex items-start gap-3 rounded-xl bg-surface-container-low p-4">

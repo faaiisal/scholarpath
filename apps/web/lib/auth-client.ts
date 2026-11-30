@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { inferAdditionalFields } from "better-auth/client/plugins";
 
 // Browser-side Better Auth client. Holds no secrets.
 // The server owns the Better Auth configuration and secret (apps/server/src/auth).
@@ -30,4 +31,15 @@ export const authClient = createAuthClient({
   fetchOptions: {
     credentials: "include",
   },
+  // Types for the extra `user` fields declared in apps/server/src/auth/auth.ts.
+  // Declared inline so the web app never imports server code. Keep the keys and
+  // types in sync with the server when you add more profile fields.
+  plugins: [
+    inferAdditionalFields({
+      user: {
+        fieldOfStudy: { type: "string", required: false },
+        deadlineAlerts: { type: "boolean", required: false },
+      },
+    }),
+  ],
 });

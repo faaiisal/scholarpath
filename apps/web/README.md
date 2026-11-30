@@ -1,57 +1,52 @@
 # ScholarPath Web (`scholarpath-web`)
 
-ScholarPath web app — all scholarships in one place, starting with Erasmus Mundus 2027.
-
-Next.js App Router + TypeScript single-applicant desk: programmes, deadlines (Asia/Dhaka +
-official timezone), documents, profile/match, checklist, sources/audit.
+Next.js App Router frontend for ScholarPath. Owns the UI and the existing `app/api/*` routes that serve local JSON data.
 
 ## Setup
 
 ```bash
-npm install          # from repo root, or from apps/web
-cp .env.example .env.local
-npm run dev          # from apps/web, or npm run dev from root
+# from the repo root
+npm install
+cp apps/web/.env.example apps/web/.env.local
+npm run dev --workspace=scholarpath-web
 ```
 
-Open http://localhost:3000. Data is stored locally in `data/` (JSON, git-ignored).
-Seed is created automatically on first load; or `POST /api/seed`.
+Open http://localhost:3000.
 
 ## Scripts
 
-- `npm run dev` — dev server
-- `npm run build` — production build
-- `npm run start` — serve production build
-- `npm run lint` — eslint
-- `npm run typecheck` — TypeScript (`tsc --noEmit`)
-- `npm test` — vitest (`vitest run`)
+- `npm run dev`: development server
+- `npm run build`: production build
+- `npm run start`: serve the production build
+- `npm run lint`: ESLint
+- `npm run typecheck`: TypeScript (`tsc --noEmit`)
+- `npm test`: Vitest
+
+## Environment
+
+Set in `apps/web/.env.local`. Only `NEXT_PUBLIC_*` values are bundled into the browser, so never put secrets here.
+
+- `NEXT_PUBLIC_API_URL`: base URL of the Express API, including `/api`. Development: `http://localhost:4000/api`. If unset, the client uses the same-origin `/api` path.
+
+Database and auth settings belong to the backend. See `apps/server/.env.example`. `MONGODB_URI`, `MONGODB_DB` and `APP_ACCESS_TOKEN` are not read by this app.
+
+## API client
+
+`lib/api-client.ts` is the only place the browser builds API URLs. It exposes `apiRequest` for typed requests, `ApiError` for consistent failures, and `getHealth()`. Pages should use it rather than hard-coding URLs.
+
+Existing pages still call `/api/*` directly. They keep working because the Next.js routes remain in place.
 
 ## App map
 
-- `/` — Dashboard (`app/page.tsx`): profile summary, document/programme counts, nearest deadlines
-- `/programmes`, `/programmes/[id]` — programme leads, deadlines, official links
-- `/profile` — degrees, courses, match/eligibility/scholarship-competitiveness
-- `/checklist` — application checklist
-- `/sources` — sources & audit trail
-- `/api/*` — `profile`, `programmes`, `applications`, `documents`, `courses`, `audit`,
-  `seed`, `import`, `export`
-- `lib/` — `seed.ts` (initial Erasmus Mundus 2027 programmes), `repo.ts`, `storage.ts`,
-  `schemas.ts` (zod), `match.ts`, `time.ts`, `types.ts`
-- `data/` — local JSON store (`profile.json`, `programmes.json`, `applications.json`,
-  `documents.json`, `courses_import.json`) — ignored by git
-- `app/images/` — personal PDFs/images — ignored by git, never commit
+- `/`: Dashboard
+- `/programmes`, `/programmes/[id]`: programme list and detail
+- `/profile`: profile, degrees, courses
+- `/checklist`: application checklist
+- `/sources`: sources and audit trail
+- `app/api/*`: local JSON routes (`profile`, `programmes`, `applications`, `documents`, `audit`, `seed`, `import`, `export`)
 
-## Env
+## Data
 
-See `.env.example`:
-
-- `MONGODB_URI=` — optional; app falls back to local `data/` JSON if unset
-  (models not wired in MVP; local storage is source of truth)
-- `MONGODB_DB=scholarpath`
-- `APP_ACCESS_TOKEN=` — single-user local mode; do not expose publicly without auth
-
-## Notes
-
-- Programme deadlines are user-supplied and must be verified against official pages.
-- 162 local credits are not automatically ECTS.
-- If you renamed folders (`MundusPath` → `ScholarPath`), delete stale build output:
-  `rm -rf .next .turbo` in `apps/web` (and root `.turbo`), then rebuild.
+- `lib/`: `seed.ts` (public, generic seed data), `seeding.ts` (non-destructive seeding and explicit reset), `repo.ts`, `storage.ts`, `schemas.ts`, `match.ts`, `time.ts`, `types.ts`
+- `data/`: local JSON store, git-ignored
+- `app/images/`: personal documents, git-ignored, never commit

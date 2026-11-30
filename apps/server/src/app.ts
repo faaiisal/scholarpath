@@ -1,0 +1,43 @@
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import { toNodeHandler } from "better-auth/node";
+import type { Env } from "./config/env.js";
+import type { Logger } from "./utils/logger.js";
+import type { Auth } from "./auth/auth.js";
+import { requestLogger } from "./middleware/request-logger.js";
+import { errorHandler, notFound } from "./middleware/error-handler.js";
+import { apiRouter } from "./routes/index.js";
+
+export interface AppDeps {
+  env: Env;
+  logger: Logger;
+  // Created by the caller after the database is connected.
+  auth: Auth;
+}
+
+export function createApp({ env, logger, auth }: AppDeps) {
+  const app = express();
+
+  app.disable("x-powered-by");
+  app.use(helmet());
+  app.use(requestLogger(logger));
+  // Explicit allow-list only. No wildcard origin. Same list Better Auth trusts.
+  app.use(
+    cors({
+      origin: env.corsOrigins,
+      credentials: true,
+    })
+  );
+
+  // Better Auth must read its own request bodies, so it is mounted before express.json().
+  app.all("/api/auth/*splat", toNodeHandler(auth));
+
+  app.use(express.json({ limit: "100kb" }));
+
+  app.use("/api", apiRouter);
+  app.use(notFound);
+  app.use(errorHandler(logger));
+
+  return app;
+}

@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
 import { PasswordInput } from "@/components/auth/password-input"
 import { SignUpForm } from "@/components/auth/sign-up-form"
+import logo from "@/app/assets/scholarpath-Logo.png"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -11,36 +13,6 @@ export const metadata: Metadata = {
   description:
     "Join 45,000+ international Master's applicants discovering verified fully funded scholarships and evaluating coursework compatibility.",
 }
-
-const spotlight = [
-  {
-    icon: "document_scanner",
-    iconBg: "bg-primary-container",
-    iconFg: "text-on-primary-container",
-    title: "OCR Transcript Prerequisite Matching",
-    body: "Detects syllabus credits and ECTS gaps instantly across Erasmus, German, and UK degree specifications.",
-  },
-  {
-    icon: "verified",
-    iconBg: "bg-tertiary-fixed",
-    iconFg: "text-on-tertiary-fixed",
-    title: "1,200+ Verified Consortia Grants",
-    body: "Curated deadlines with no expired links: Erasmus Mundus Joint Masters, DAAD, Commonwealth, and Stipendium Hungaricum.",
-  },
-  {
-    icon: "inventory_2",
-    iconBg: "bg-surface-container-highest",
-    iconFg: "text-on-surface",
-    title: "Private Document Vault",
-    body: "Centralized encrypted repository for your SOP drafts, CV variants, and certified English language test scores.",
-  },
-]
-
-const metrics = [
-  { value: "€42.8M+", tone: "text-primary-fixed", label: "Funding Mapped" },
-  { value: "94.2%", tone: "text-on-primary", label: "Coursework Match" },
-  { value: "134", tone: "text-tertiary-fixed", label: "Countries Represented" },
-]
 
 const disciplines = [
   "Computer Science, Artificial Intelligence & Data",
@@ -53,8 +25,13 @@ const disciplines = [
 
 const strengthRules = ["8+ characters", "Number", "Special symbol"]
 
+// Screenshot 1 input style: plain white field, thin neutral border, no leading
+// icon. Focus uses the brand yellow so the form still feels like ScholarPath.
 const inputClass =
-  "w-full rounded-xl bg-surface py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] transition-colors placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none"
+  "w-full rounded-lg border border-[#dcdad4] bg-white px-3.5 py-2.5 font-body-md text-body-md text-on-surface transition-colors placeholder:text-[#a3a19a] focus:border-[#c9b400] focus:outline-none focus:ring-2 focus:ring-[#f5d90a]/35"
+
+const labelClass = "font-body-sm text-body-sm font-semibold text-on-surface"
+const hintClass = "font-body-sm text-body-sm font-normal text-[#8a887f]"
 
 function GoogleIcon() {
   return (
@@ -92,447 +69,424 @@ function MicrosoftIcon() {
 
 export default function SignUpPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-surface font-body-md text-body-md text-on-surface [color-scheme:light]">
+    <div className="flex min-h-screen flex-col bg-surface-container-low font-body-md text-body-md text-on-surface [color-scheme:light]">
       <Navbar />
-
-      <main className="w-full flex-1 bg-surface pt-16">
-        <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-12 lg:py-12">
-          {/* Top cohort notification pill (desktop/tablet) */}
-          <div className="mb-8 hidden flex-wrap items-center justify-between gap-4 md:flex">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary-container/30 px-3.5 py-1.5 font-label-md text-label-md text-on-primary-fixed">
-              <span className="inline-block size-2 animate-pulse rounded-full bg-primary-container" />
-              <span>Admissions Season Active</span>
-              <span className="text-outline">&bull;</span>
-              <span className="font-title-md">&#10022; Registering for 2027&ndash;2028 Scholarship Intake</span>
+      <main className="flex flex-1 justify-center px-4 pt-16">
+        <div className="w-full max-w-[480px] py-12">
+          <div className="rounded-2xl border border-surface-container-high bg-surface-container-lowest p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-8">
+            {/* Brand + heading (screenshot 1) */}
+            <div className="mb-7 flex flex-col items-center text-center">
+              <Link
+                href="/"
+                className="rounded-lg focus-visible:ring-2 focus-visible:ring-[#f5d90a] focus-visible:outline-none"
+              >
+                <Image
+                  src={logo}
+                  alt="ScholarPath"
+                  priority
+                  className="h-8 w-auto"
+                />
+              </Link>
+              <h1 className="mt-5 text-[28px] leading-tight font-bold tracking-tight text-on-surface">
+                Create an account
+              </h1>
+              <p className="mt-1.5 font-body-md text-body-md text-[#6b6a63]">
+                Start discovering verified fully funded scholarships and
+                evaluating your coursework compatibility.
+              </p>
             </div>
-            <div className="flex items-center gap-2 font-label-md text-label-md text-[#5f5e5e]">
-              <span className="material-symbols-outlined text-[16px] text-tertiary" aria-hidden="true">
-                lock
-              </span>
-              <span>256-bit SSL Vault Architecture</span>
-              <span className="text-outline">&bull;</span>
-              <span>Free Tier Unlimited Access</span>
-            </div>
-          </div>
 
-          {/* Master split panel */}
-          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 lg:gap-12">
-            {/* Left column — hidden below 768px */}
-            <section className="hidden flex-col gap-6 md:col-span-5 md:flex">
-              <div className="relative overflow-hidden rounded-2xl bg-inverse-surface p-8 text-inverse-on-surface shadow-xl">
-                <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary-container/15 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-12 -left-12 size-48 rounded-full bg-tertiary-container/10 blur-2xl" />
-
-                <div className="relative z-10 flex flex-col">
-                  <span className="mb-3 font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed">
-                    Academic Discovery Infrastructure
-                  </span>
-                  <h2 className="mb-4 font-headline-xl text-headline-xl font-bold leading-tight tracking-tight text-on-primary">
-                    Join 45,000+ international Master&rsquo;s applicants targeting 2027&ndash;2028 cohorts.
-                  </h2>
-                  <p className="mb-8 font-body-md text-body-md text-surface-dim">
-                    ScholarPath bridges the gap between fragmented university requirements and competitive funded
-                    opportunities across the EU, UK, and global consortia.
-                  </p>
-
-                  <div className="flex flex-col gap-3">
-                    {spotlight.map((item) => (
-                      <div
-                        key={item.title}
-                        className="group flex items-start gap-3.5 rounded-xl bg-inverse-surface/60 p-4 shadow-sm backdrop-blur-sm transition-colors hover:bg-inverse-surface/90"
-                      >
-                        <span
-                          className={`flex size-9 shrink-0 items-center justify-center rounded-lg shadow-sm ${item.iconBg} ${item.iconFg}`}
-                        >
-                          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                            {item.icon}
-                          </span>
-                        </span>
-                        <div>
-                          <h3 className="font-title-md text-title-md text-on-primary">{item.title}</h3>
-                          <p className="mt-0.5 font-body-sm text-body-sm text-surface-dim">{item.body}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 grid grid-cols-3 gap-3 pt-6">
-                    {metrics.map((metric) => (
-                      <div key={metric.label} className="flex flex-col">
-                        <span className={`font-headline-md text-headline-md tracking-tight ${metric.tone}`}>
-                          {metric.value}
-                        </span>
-                        <span className="font-label-sm text-label-sm text-surface-dim">{metric.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Verified scholar testimonial */}
-              <div className="relative flex flex-col gap-4 rounded-2xl bg-surface-container-lowest p-6 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-primary-container font-display text-sm font-bold text-on-primary-fixed shadow-inner">
-                      ER
-                    </span>
-                    <div>
-                      <p className="font-title-md text-title-md text-on-surface">Elena Rostova</p>
-                      <p className="font-body-sm text-body-sm text-[#5f5e5e]">
-                        Erasmus Mundus Scholar &bull; Cohort 2024&ndash;2026
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-tertiary-container/30 px-2.5 py-1 font-label-sm text-label-sm text-tertiary">
-                    <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-                      check_circle
-                    </span>
-                    Verified Winner
-                  </span>
-                </div>
-                <p className="font-body-md text-body-md italic text-on-surface">
-                  &ldquo;ScholarPath picked up an ECTS credit gap in my Statistics coursework that three previous
-                  counselors had completely missed. I made up the difference in time and won the 100% tuition
-                  grant.&rdquo;
-                </p>
-                <div className="flex items-center justify-between font-label-sm text-label-sm text-[#5f5e5e]">
-                  <span>M.Sc. Intelligent Field Robotics (FIR)</span>
-                  <span>University of Girona &amp; NTNU</span>
-                </div>
-              </div>
-
-              {/* System architecture seal */}
-              <div className="flex items-center gap-3 rounded-xl bg-surface-container-low p-4 font-body-sm text-body-sm text-[#5f5e5e]">
-                <span className="material-symbols-outlined shrink-0 text-[22px] text-tertiary" aria-hidden="true">
-                  shield_with_heart
+            {/* Account role (display only: public sign-up always creates applicants).
+                Admin / Super Admin are assigned by ScholarPath, so they are not
+                selectable here and no role value is sent to the API. */}
+            <div className="mb-5">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <span className="font-label-sm text-[11px] font-semibold tracking-[0.08em] text-[#5f5e5e] uppercase">
+                  Select account role
                 </span>
-                <span>Endorsed by international alumni networks across 28 European and Commonwealth universities.</span>
+                <span className="font-body-sm text-body-sm text-[#8a887f]">
+                  Selected: Applicant
+                </span>
               </div>
-            </section>
-
-            {/* Right column — registration form */}
-            <section className="md:col-span-7">
-              <div className="flex flex-col rounded-2xl bg-surface-container-lowest p-8 shadow-sm lg:p-10">
-                <div className="mb-6">
-                  <span className="font-label-md text-label-md uppercase tracking-wider text-[#5f5e5e]">
-                    Candidate Onboarding
-                  </span>
-                  <h1 className="mb-2 mt-1 font-headline-xl text-headline-xl-mobile tracking-tight text-on-surface md:text-headline-xl">
-                    Create your ScholarPath account
-                  </h1>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Start discovering verified fully funded scholarships and evaluating your coursework compatibility.
-                  </p>
-                </div>
-
-                {/* Federated sign-up */}
-                <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-surface-container-low px-4 py-3 font-title-md text-title-md text-on-surface transition-all hover:bg-surface-container active:scale-[0.99]"
-                  >
-                    <GoogleIcon />
-                    <span>Sign up with Google</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-surface-container-low px-4 py-3 font-title-md text-title-md text-on-surface transition-all hover:bg-surface-container active:scale-[0.99]"
-                  >
-                    <MicrosoftIcon />
-                    <span>Sign Up with Microsoft</span>
-                  </button>
-                </div>
-
-                {/* Divider */}
-                <div className="relative mb-6 flex items-center justify-center">
-                  <div className="h-px w-full bg-surface-container" />
-                  <span className="absolute bg-surface-container-lowest px-4 font-label-sm text-label-sm uppercase tracking-wider text-[#5f5e5e]">
-                    Or register with email
-                  </span>
-                </div>
-
-                {/* Registration form */}
-                <SignUpForm className="flex flex-col gap-4">
-                  {/* Full name */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="full_name"
-                      className="flex items-center justify-between font-title-md text-title-md text-on-surface"
+              <div
+                role="radiogroup"
+                aria-label="Account role"
+                className="grid grid-cols-3 gap-2.5"
+              >
+                <label className="flex cursor-pointer flex-col rounded-lg border-2 border-on-surface bg-white p-3 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#b8a400]">
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface"
+                      aria-hidden="true"
                     >
-                      <span>Full Legal Name</span>
-                      <span className="font-label-sm text-label-sm text-[#5f5e5e]">
-                        Matching your passport/transcripts
-                      </span>
-                    </label>
-                    <div className="relative">
-                      <span
-                        className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        badge
-                      </span>
-                      <input
-                        id="full_name"
-                        name="full_name"
-                        type="text"
-                        autoComplete="name"
-                        placeholder="e.g. Faisal Ahmed"
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="email_address"
-                      className="flex items-center justify-between font-title-md text-title-md text-on-surface"
-                    >
-                      <span>Email Address</span>
-                      <span className="font-label-sm text-label-sm text-[#5f5e5e]">
-                        Verification token will be dispatched
-                      </span>
-                    </label>
-                    <div className="relative">
-                      <span
-                        className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        alternate_email
-                      </span>
-                      <input
-                        id="email_address"
-                        name="email_address"
-                        type="email"
-                        autoComplete="email"
-                        placeholder="e.g. faisal.ahmed@example.com"
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Field of study */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="field_of_study"
-                      className="flex items-center justify-between font-title-md text-title-md text-on-surface"
-                    >
-                      <span>Intended Field of Study</span>
-                      <span className="font-label-sm text-label-sm font-semibold text-tertiary">
-                        Powers AI eligibility filters
-                      </span>
-                    </label>
-                    <div className="relative">
-                      <span
-                        className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        category
-                      </span>
-                      <select
-                        id="field_of_study"
-                        name="field_of_study"
-                        defaultValue=""
-                        className={`${inputClass} cursor-pointer appearance-none pr-10`}
-                      >
-                        <option value="" disabled>
-                          Select your discipline...
-                        </option>
-                        {disciplines.map((discipline) => (
-                          <option key={discipline} value={discipline}>
-                            {discipline}
-                          </option>
-                        ))}
-                      </select>
-                      <span
-                        className="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        expand_more
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Passwords */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="password_field" className="font-title-md text-title-md text-on-surface">
-                        Password
-                      </label>
-                      <div className="relative">
-                        <PasswordInput
-                          id="password_field"
-                          name="password"
-                          autoComplete="new-password"
-                          placeholder="Create secure password"
-                          inputClassName={`${inputClass} pr-10`}
-                          iconClassName="absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                          toggleClassName="absolute right-3 top-1/2 -translate-y-1/2 text-[#5f5e5e] transition-colors hover:text-on-surface"
-                          toggleIconClassName="text-[18px]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor="confirm_password_field" className="font-title-md text-title-md text-on-surface">
-                        Confirm Password
-                      </label>
-                      <div className="relative">
-                        <span
-                          className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[#5f5e5e]"
-                          aria-hidden="true"
-                        >
-                          check_circle
-                        </span>
-                        <input
-                          id="confirm_password_field"
-                          name="confirm_password"
-                          type="password"
-                          autoComplete="new-password"
-                          placeholder="Repeat password"
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Password security rating (static preview) */}
-                  <div className="flex flex-col gap-2.5 rounded-xl bg-surface-container-low p-3.5">
-                    <div className="flex items-center justify-between font-label-sm text-label-sm">
-                      <span className="text-[#5f5e5e]">Password Security Rating:</span>
-                      <span className="font-bold text-outline">Moderate requirement</span>
-                    </div>
-                    <div className="grid h-1.5 w-full grid-cols-3 gap-1.5 overflow-hidden rounded-full bg-surface-container">
-                      <div className="h-full bg-surface-dim" />
-                      <div className="h-full bg-surface-dim" />
-                      <div className="h-full bg-surface-dim" />
-                    </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 font-label-sm text-label-sm">
-                      {strengthRules.map((rule) => (
-                        <span key={rule} className="inline-flex items-center gap-1 text-[#5f5e5e]">
-                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
-                            circle
-                          </span>
-                          {rule}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Terms agreement */}
-                  <div className="mt-2 flex items-start gap-3">
-                    <input
-                      id="terms_agree"
-                      name="terms_agree"
-                      type="checkbox"
-                      className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-[#6c5e00]"
-                    />
-                    <label
-                      htmlFor="terms_agree"
-                      className="select-none font-body-sm text-body-sm leading-relaxed text-[#5f5e5e]"
-                    >
-                      I agree to the{" "}
-                      <Link href="#" className="font-medium text-on-surface underline hover:text-[#6c5e00]">
-                        Terms of Service
-                      </Link>{" "}
-                      and{" "}
-                      <Link href="#" className="font-medium text-on-surface underline hover:text-[#6c5e00]">
-                        Privacy Policy
-                      </Link>
-                      , and understand that academic compatibility assessments are advisory and not official admission
-                      guarantees.
-                    </label>
-                  </div>
-
-                  {/* Deadline alerts */}
-                  <div className="flex items-start gap-3">
-                    <input
-                      id="deadline_alerts"
-                      name="deadline_alerts"
-                      type="checkbox"
-                      defaultChecked
-                      className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-[#6c5e00]"
-                    />
-                    <label
-                      htmlFor="deadline_alerts"
-                      className="select-none font-body-sm text-body-sm leading-relaxed text-[#5f5e5e]"
-                    >
-                      Send me verified deadline alerts for my matched scholarship consortia (recommended so call windows
-                      are never missed).
-                    </label>
-                  </div>
-
-                  {/* Primary action */}
-                  <button
-                    type="submit"
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-6 py-3.5 font-title-lg text-title-lg font-bold text-on-surface shadow-md transition-all hover:scale-[0.99] hover:bg-primary-fixed active:scale-[0.97]"
-                  >
-                    <span>Create Free Applicant Account</span>
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                      arrow_forward
+                      school
                     </span>
-                  </button>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-on-surface"
+                      aria-hidden="true"
+                    >
+                      radio_button_checked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Applicant
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="applicant"
+                    defaultChecked
+                    className="sr-only"
+                  />
+                </label>
 
-                  {/* Switch to sign in */}
-                  <div className="pb-1 pt-2 text-center">
-                    <p className="font-body-md text-body-md text-[#5f5e5e]">
-                      Already have an account?{" "}
-                      <Link
-                        href="/sign-in"
-                        className="ml-1 font-title-md text-title-md font-bold text-on-surface hover:underline"
-                      >
-                        Sign in &rarr;
-                      </Link>
-                    </p>
-                  </div>
-                </SignUpForm>
+                <label
+                  aria-disabled="true"
+                  title="Admin accounts are assigned by ScholarPath."
+                  className="flex cursor-not-allowed flex-col rounded-lg border border-[#e3e1dc] bg-white p-3"
+                >
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface-variant"
+                      aria-hidden="true"
+                    >
+                      apartment
+                    </span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-[#b8b4a8]"
+                      aria-hidden="true"
+                    >
+                      radio_button_unchecked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Admin
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="admin"
+                    disabled
+                    className="sr-only"
+                  />
+                </label>
 
-                {/* Reassurance notice */}
-                <div className="mt-6 flex items-start gap-3 rounded-xl bg-surface-container-low p-4">
+                <label
+                  aria-disabled="true"
+                  title="Super Admin accounts are assigned by ScholarPath."
+                  className="flex cursor-not-allowed flex-col rounded-lg border border-[#e3e1dc] bg-white p-3"
+                >
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface-variant"
+                      aria-hidden="true"
+                    >
+                      admin_panel_settings
+                    </span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-[#b8b4a8]"
+                      aria-hidden="true"
+                    >
+                      radio_button_unchecked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Super-Admin
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="super_admin"
+                    disabled
+                    className="sr-only"
+                  />
+                </label>
+              </div>
+              <p className="mt-2 font-body-sm text-body-sm text-[#8a887f]">
+                Admin and Super Admin roles are assigned by ScholarPath. Public
+                sign-up creates an applicant account.
+              </p>
+            </div>
+
+            {/* Federated sign-up */}
+            <div className="mb-5 flex flex-col gap-2.5">
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white px-4 py-2.5 font-body-sm text-body-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low active:scale-[0.99]"
+              >
+                <GoogleIcon />
+                <span>Continue with Google</span>
+              </button>
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white px-4 py-2.5 font-body-sm text-body-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low active:scale-[0.99]"
+              >
+                <MicrosoftIcon />
+                <span>Continue with Microsoft</span>
+              </button>
+            </div>
+
+            {/* Divider */}
+            <div className="relative mb-5 flex items-center justify-center">
+              <div className="h-px w-full bg-surface-container" />
+              <span className="absolute bg-surface-container-lowest px-3 font-label-sm text-[11px] font-medium tracking-[0.08em] text-[#8a887f] uppercase">
+                Or continue with email
+              </span>
+            </div>
+
+            {/* Registration form: same fields, same names, same handler */}
+            <SignUpForm className="flex flex-col gap-4">
+              {/* Full name */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="full_name"
+                  className="flex items-center justify-between gap-3"
+                >
+                  <span className={labelClass}>Full Legal Name</span>
+                  <span className={hintClass}>
+                    Matching passport/transcripts
+                  </span>
+                </label>
+                <input
+                  id="full_name"
+                  name="full_name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="e.g. Faisal Ahmed"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Email */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="email_address"
+                  className="flex items-center justify-between gap-3"
+                >
+                  <span className={labelClass}>Email Address</span>
+                  <span className={hintClass}>
+                    Verification token will be dispatched
+                  </span>
+                </label>
+                <input
+                  id="email_address"
+                  name="email_address"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="e.g. faisal.ahmed@example.com"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Field of study */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="field_of_study"
+                  className="flex items-center justify-between gap-3"
+                >
+                  <span className={labelClass}>Intended Field of Study</span>
+                  <span className="font-body-sm text-body-sm font-semibold text-tertiary">
+                    Powers AI eligibility filters
+                  </span>
+                </label>
+                <div className="relative">
+                  <select
+                    id="field_of_study"
+                    name="field_of_study"
+                    defaultValue=""
+                    className={`${inputClass} cursor-pointer appearance-none pr-10`}
+                  >
+                    <option value="" disabled>
+                      Select your discipline...
+                    </option>
+                    {disciplines.map((discipline) => (
+                      <option key={discipline} value={discipline}>
+                        {discipline}
+                      </option>
+                    ))}
+                  </select>
                   <span
-                    className="material-symbols-outlined mt-0.5 shrink-0 text-[20px] text-tertiary"
+                    className="material-symbols-outlined pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[18px] text-[#8a887f]"
                     aria-hidden="true"
                   >
-                    verified_user
+                    expand_more
                   </span>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-label-md text-label-md font-bold text-on-surface">
-                      Zero Speculation &amp; Absolute Data Privacy
-                    </span>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Your transcripts and personal records remain strictly confidential and encrypted under GDPR
-                      standards. We never sell profile data to unregulated third-party recruiters.
-                    </p>
-                  </div>
                 </div>
               </div>
-            </section>
+
+              {/* Passwords */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="password_field" className={labelClass}>
+                    Password
+                  </label>
+                  <div className="relative">
+                    <PasswordInput
+                      id="password_field"
+                      name="password"
+                      autoComplete="new-password"
+                      placeholder="Create password"
+                      iconClassName="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] opacity-0"
+                      inputClassName={`${inputClass} pr-10`}
+                      toggleClassName="absolute right-3 top-1/2 -translate-y-1/2 text-[#8a887f] transition-colors hover:text-on-surface"
+                      toggleIconClassName="text-[18px]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="confirm_password_field"
+                    className={labelClass}
+                  >
+                    Confirm Password
+                  </label>
+                  <input
+                    id="confirm_password_field"
+                    name="confirm_password"
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="Repeat password"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <p className="font-body-sm text-body-sm text-[#8a887f]">
+                Must be at least 8 characters
+              </p>
+
+              {/* Password security rating (static preview, unchanged) */}
+              <div className="flex flex-col gap-2.5 rounded-lg bg-surface-container-low p-3.5">
+                <div className="flex items-center justify-between font-label-sm text-label-sm">
+                  <span className="text-[#6b6a63]">
+                    Password Security Rating:
+                  </span>
+                  <span className="font-bold text-outline">
+                    Moderate requirement
+                  </span>
+                </div>
+                <div className="grid h-1.5 w-full grid-cols-3 gap-1.5 overflow-hidden rounded-full bg-surface-container">
+                  <div className="h-full bg-[#b8a400]" />
+                  <div className="h-full bg-surface-dim" />
+                  <div className="h-full bg-surface-dim" />
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 font-label-sm text-label-sm">
+                  {strengthRules.map((rule) => (
+                    <span
+                      key={rule}
+                      className="inline-flex items-center gap-1 text-[#8a887f]"
+                    >
+                      <span
+                        className="material-symbols-outlined text-[14px]"
+                        aria-hidden="true"
+                      >
+                        circle
+                      </span>
+                      {rule}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Terms agreement */}
+              <div className="mt-1 flex items-start gap-3">
+                <input
+                  id="terms_agree"
+                  name="terms_agree"
+                  type="checkbox"
+                  className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-[#6c5e00]"
+                />
+                <label
+                  htmlFor="terms_agree"
+                  className="font-body-sm text-body-sm leading-relaxed text-[#6b6a63] select-none"
+                >
+                  I agree to the{" "}
+                  <Link
+                    href="#"
+                    className="font-medium text-on-surface underline hover:text-[#6c5e00]"
+                  >
+                    Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="#"
+                    className="font-medium text-on-surface underline hover:text-[#6c5e00]"
+                  >
+                    Privacy Policy
+                  </Link>
+                  , and understand that academic compatibility assessments are
+                  advisory and not official admission guarantees.
+                </label>
+              </div>
+
+              {/* Deadline alerts */}
+              <div className="flex items-start gap-3">
+                <input
+                  id="deadline_alerts"
+                  name="deadline_alerts"
+                  type="checkbox"
+                  defaultChecked
+                  className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-[#6c5e00]"
+                />
+                <label
+                  htmlFor="deadline_alerts"
+                  className="font-body-sm text-body-sm leading-relaxed text-[#6b6a63] select-none"
+                >
+                  Send me verified deadline alerts for my matched scholarship
+                  consortia (recommended so call windows are never missed).
+                </label>
+              </div>
+
+              {/* Primary action: brand yellow from the current palette */}
+              <button
+                type="submit"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-container px-6 py-3 font-title-md text-title-md font-bold text-on-surface shadow-sm transition-all hover:bg-[#e8ce09] focus-visible:ring-2 focus-visible:ring-[#b8a400] focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none active:scale-[0.99]"
+              >
+                <span>Create Account</span>
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
+                  arrow_forward
+                </span>
+              </button>
+
+              {/* Switch to sign in */}
+              <div className="pt-1 pb-1 text-center">
+                <p className="font-body-md text-body-md text-[#6b6a63]">
+                  Already have an account?{" "}
+                  <Link
+                    href="/sign-in"
+                    className="font-body-md text-body-md font-semibold text-on-surface underline underline-offset-2 hover:text-[#6c5e00]"
+                  >
+                    Sign in
+                  </Link>
+                </p>
+              </div>
+            </SignUpForm>
           </div>
 
-          {/* Bottom institutional recognition bar (desktop/tablet) */}
-          <div className="mt-12 hidden flex-col items-center justify-between gap-6 pt-8 font-body-sm text-body-sm text-[#5f5e5e] md:flex md:flex-row">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline">
-                Evaluated Against Program Frameworks:
-              </span>
-              <div className="flex items-center gap-4 font-title-md text-title-md text-on-surface">
-                <span>Erasmus+ EMJM</span>
-                <span className="text-outline">&bull;</span>
-                <span>DAAD EPOS</span>
-                <span className="text-outline">&bull;</span>
-                <span>Chevening UK</span>
-                <span className="text-outline">&bull;</span>
-                <span>Eiffel France</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block size-2 rounded-full bg-tertiary" />
-              <span>Advisory Engine Version 4.8.2 Active</span>
-            </div>
-          </div>
+          {/* Footer microcopy (screenshot 1) */}
+          <p className="mx-auto mt-6 max-w-[420px] text-center font-body-sm text-body-sm leading-relaxed text-[#8a887f]">
+            By creating an account, you agree to our{" "}
+            <Link
+              href="#"
+              className="underline underline-offset-2 hover:text-on-surface"
+            >
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="#"
+              className="underline underline-offset-2 hover:text-on-surface"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </main>
-
       <Footer />
     </div>
   )

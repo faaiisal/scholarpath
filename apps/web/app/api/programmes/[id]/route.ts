@@ -1,24 +1,25 @@
 import { NextResponse } from "next/server";
-import { getProgramme, getProgrammes, saveProgrammes } from "@/lib/repo";
-import { addAudit } from "@/lib/repo";
+import { getProgramme } from "@/lib/repo";
+import { toPublicProgramme } from "@/lib/public-programme";
+import {
+  getSession,
+  programmeWritesDisabledResponse,
+  unauthorizedResponse,
+} from "@/lib/server-session";
 
+// Public read: only the projected programme fields are returned, never the
+// applicant-owned `status`, `personalNotes` or `personalDeadlineOverride`.
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const p = getProgramme(id);
   if (!p) return NextResponse.json({ error: "not found" }, { status: 404 });
-  return NextResponse.json(p);
+  return NextResponse.json(toPublicProgramme(p));
 }
 
-export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const body = await req.json();
-  const list = getProgrammes();
-  const idx = list.findIndex((p) => p.id === id);
-  if (idx < 0) return NextResponse.json({ error: "not found" }, { status: 404 });
-  const before = { ...list[idx] };
-  const updated = { ...list[idx], ...body, id };
-  list[idx] = updated;
-  saveProgrammes(list);
-  addAudit({ actor: "user", entity: "Programme", entityId: id, action: "update", before, after: updated });
-  return NextResponse.json(updated);
+// Programme writes are disabled until role-based permissions exist. A valid
+// session is still denied (403); there is no admin bypass. The body is never read.
+export async function PUT(request: Request, _context: { params: Promise<{ id: string }> }) {
+  const session = await getSession(request);
+  if (!session) return unauthorizedResponse();
+  return programmeWritesDisabledResponse();
 }

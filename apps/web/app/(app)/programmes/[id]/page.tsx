@@ -1,12 +1,15 @@
-import { getProgramme, getApplication } from "@/lib/repo";
-import { buildAssessment } from "@/lib/match";
+import { getProgramme } from "@/lib/repo";
+import { toPublicProgramme } from "@/lib/public-programme";
 
+// Public programme page: scholarship content only. The stored record also holds
+// applicant-owned tracking fields, so it is projected to the public field set;
+// application status, personal notes, checklists and assessments are not read or
+// rendered here and must wait for a protected, applicant-owned implementation.
 export default async function ProgrammeDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const p = getProgramme(id);
-  if (!p) return <div>Not found</div>;
-  const app = getApplication(id);
-  const asm = buildAssessment(id);
+  const stored = getProgramme(id);
+  if (!stored) return <div>Not found</div>;
+  const p = toPublicProgramme(stored);
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{p.acronym} — {p.name}</h1>
@@ -26,22 +29,6 @@ export default async function ProgrammeDetail({ params }: { params: Promise<{ id
         <div><strong>Contact:</strong> {p.contact ?? "unknown"}</div>
         {p.urls.official && <div><a className="underline" href={p.urls.official} target="_blank" rel="noreferrer">Official page</a></div>}
         {p.urls.application && <div><a className="underline" href={p.urls.application} target="_blank" rel="noreferrer">Application link</a></div>}
-      </div>
-      <div className="rounded-lg border p-4 space-y-2 text-sm">
-        <h2 className="font-semibold">Assessment (not an official decision)</h2>
-        <div>Subject fit: {asm.subjectFit}</div>
-        <div>Eligibility status: {asm.eligibilityStatus}</div>
-        <div>Scholarship competitiveness: {asm.scholarshipCompetitiveness}</div>
-        <div>Confidence: {asm.confidence}</div>
-        <div className="text-xs">{asm.rationale}</div>
-        <div className="text-xs">Gaps: {asm.gaps.join("; ")}</div>
-        <div className="text-xs">Matched courses: {asm.matchedCourses.map((m) => m.courseId).join(", ")}</div>
-      </div>
-      <div className="rounded-lg border p-4 space-y-2 text-sm">
-        <h2 className="font-semibold">Application status</h2>
-        <div>Status: {app?.status ?? p.status}</div>
-        <div>Personal notes: {app?.notes ?? p.personalNotes ?? "none"}</div>
-        <div>Checklist items: {app?.checklist?.length ?? 0}</div>
       </div>
       <div className="rounded-lg border p-4 text-xs space-y-1">
         <h2 className="font-semibold text-sm">Sources</h2>

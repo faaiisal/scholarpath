@@ -171,12 +171,9 @@ describe("personal data isolation", () => {
   });
 
   it("no application source imports the personal seed", () => {
-    const files = [
-      "lib/seeding.ts",
-      "lib/repo.ts",
-      "app/api/seed/route.ts",
-      "app/api/seed/reset/route.ts",
-    ];
+    // The public /api/seed and /api/seed/reset routes were removed in Phase 2B,
+    // so only the library sources that still seed data are checked here.
+    const files = ["lib/seeding.ts", "lib/repo.ts"];
     for (const f of files) {
       const src = fs.readFileSync(path.resolve(process.cwd(), f), "utf8");
       expect(src).not.toMatch(/seed-personal/);

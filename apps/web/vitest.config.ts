@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 
 // apps/web is "type": "module", so __dirname is undefined here.
@@ -7,6 +8,9 @@ import { fileURLToPath } from "node:url";
 const here = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
+  // Next's tsconfig uses `jsx: preserve`; the React plugin supplies the
+  // transform needed to import page components in tests.
+  plugins: [react()],
   test: { environment: "node" },
   resolve: { alias: { "@": here } },
 });

@@ -7,6 +7,14 @@ import { createLogger } from "./utils/logger.js";
 import { createApp } from "./app.js";
 import { connectMongo, disconnectMongo } from "./database/mongo.js";
 import { createAuth } from "./auth/auth.js";
+import { createPermissionService } from "./permissions/service.js";
+import {
+  createAuthAccountLookup,
+  ensurePermissionIndexes,
+  MongoAssignmentRepository,
+  MongoAuditLogRepository,
+  MongoTransactionRunner,
+} from "./permissions/mongo.js";
 
 // Load apps/server/.env relative to this file, not the working directory.
 // Turborepo and npm can start the process from different folders.
@@ -42,8 +50,20 @@ async function main() {
   }
 
   // Database is connected above, so mongoose.connection.db is ready here.
-  const auth = createAuth({ db: mongoose.connection.db!, env });
-  const app = createApp({ env, logger, auth });
+  const db = mongoose.connection.db!;
+
+  // Idempotent index creation only. No backfill, migration, or data rewrite.
+  await ensurePermissionIndexes(db, logger);
+
+  const auth = createAuth({ db, env });
+  const permissionService = createPermissionService({
+    assignments: new MongoAssignmentRepository(db),
+    audit: new MongoAuditLogRepository(db),
+    transactions: new MongoTransactionRunner(db),
+    accounts: createAuthAccountLookup(auth),
+    logger,
+  });
+  const app = createApp({ env, logger, auth, permissionService });
   const server: Server = app.listen(env.PORT, () => {
     logger.info("server_started", { port: env.PORT, env: env.NODE_ENV });
   });

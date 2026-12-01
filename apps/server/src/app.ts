@@ -7,7 +7,7 @@ import type { Logger } from "./utils/logger.js";
 import type { Auth } from "./auth/auth.js";
 import { requestLogger } from "./middleware/request-logger.js";
 import { errorHandler, notFound } from "./middleware/error-handler.js";
-import { apiRouter } from "./routes/index.js";
+import { createApiRouter } from "./routes/index.js";
 
 export interface AppDeps {
   env: Env;
@@ -35,7 +35,7 @@ export function createApp({ env, logger, auth }: AppDeps) {
 
   app.use(express.json({ limit: "100kb" }));
 
-  app.use("/api", apiRouter);
+  app.use("/api", createApiRouter(auth));
   app.use(notFound);
   app.use(errorHandler(logger));
 

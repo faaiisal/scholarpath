@@ -6,9 +6,42 @@ import { createLogger } from "../src/utils/logger.js";
 import type { Env } from "../src/config/env.js";
 import { loadEnv } from "../src/config/env.js";
 
-// The adapter only calls the database when a request needs it, so construction
-// is safe with a stub. This test never opens a MongoDB connection.
-const stubDb = {} as unknown as Db;
+// Better Auth's MongoDB adapter creates its field indexes eagerly at
+// construction time: for every unique/indexed field it runs
+// `db.collection(model).createIndex(...)` inside a floating promise. With a
+// bare `{}` stub that call throws, and because it is not awaited it surfaces as
+// an unhandled rejection. These tests exercise HTTP routing only and must never
+// touch MongoDB Atlas, so they pass a stub that implements just enough of the
+// driver for construction: `collection(name)` returns a collection whose
+// `createIndex` resolves. No socket is ever opened.
+//
+// Data methods (find/insert/update/delete) are deliberately NOT implemented, so
+// if a future test accidentally tries to read or write, it fails loudly with
+// "is not a function" instead of silently passing against fake data.
+function stubCollection() {
+  return {
+    createIndex: async () => "stub-index",
+    // Touched only if createIndex rejects; kept so the adapter's error path can
+    // resolve instead of throwing again. Returns no indexes.
+    listIndexes: () => ({ toArray: async () => [] as unknown[] }),
+  };
+}
+
+function stubDb(): Db {
+  const collections = new Map<string, ReturnType<typeof stubCollection>>();
+  return {
+    collection(name: string) {
+      let collection = collections.get(name);
+      if (!collection) {
+        collection = stubCollection();
+        collections.set(name, collection);
+      }
+      return collection;
+    },
+  } as unknown as Db;
+}
+
+const testDb = stubDb();
 
 function testEnv(overrides: Record<string, string> = {}): Env {
   return loadEnv({
@@ -24,7 +57,7 @@ function testEnv(overrides: Record<string, string> = {}): Env {
 async function withApp<T>(run: (baseUrl: string) => Promise<T>): Promise<T> {
   const env = testEnv();
   const logger = createLogger("error");
-  const auth = createAuth({ db: stubDb, env });
+  const auth = createAuth({ db: testDb, env });
   const app = createApp({ env, logger, auth });
   const server = app.listen(0, "127.0.0.1");
   await new Promise<void>((resolve) => server.once("listening", () => resolve()));

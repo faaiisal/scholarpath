@@ -29,6 +29,47 @@ export const ProgrammeSchema = z.object({
   status: z.enum(["interested", "applying", "submitted", "rejected", "archived", "none"]).default("none"),
 });
 
+// Create: same fields as ProgrammeSchema, but reject unknown keys instead of
+// silently stripping them (Zod strips unknown keys by default).
+export const ProgrammeCreateSchema = ProgrammeSchema.strict();
+
+// Update: an explicit allowlist of editable fields. Every field is optional, and
+// — unlike ProgrammeSchema — NONE has a default. That matters because Zod applies
+// defaults even after `.partial()`, which would reset any omitted field to its
+// default on every update. `.strict()` rejects unknown keys such as a
+// client-supplied `id` or `sources`, preventing mass assignment.
+export const ProgrammeUpdateSchema = z
+  .object({
+    acronym: z.string().min(1),
+    name: z.string().min(1),
+    countries: z.array(z.string()),
+    consortium: z.array(z.string()),
+    urls: z.object({ official: z.string().optional(), application: z.string().optional() }),
+    intakeYear: z.number().int(),
+    applicationOpen: z.string(),
+    applicationDeadline: z.string(),
+    deadlineTimezone: z.string().min(1),
+    courseStart: z.string(),
+    courseEnd: z.string(),
+    requirements: z.array(z.string()),
+    englishPolicy: z.string(),
+    funding: z.string(),
+    documents: z.array(z.string()),
+    selectionCriteria: z.array(z.string()),
+    contact: z.string(),
+    verificationStatus: z.enum([
+      "verified_official_2027_call",
+      "official_page_found_2027_unconfirmed",
+      "user_supplied",
+      "needs_review",
+      "demo",
+    ]),
+    notes: z.string(),
+    status: z.enum(["interested", "applying", "submitted", "rejected", "archived", "none"]),
+  })
+  .partial()
+  .strict();
+
 export const ProfileUpdateSchema = z.object({
   name: z.string().optional(),
   nationality: z.string().optional(),

@@ -1,8 +1,13 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
+
+import { Button } from "@workspace/ui/components/button"
+import { Card } from "@workspace/ui/components/card"
 
 import { PasswordInput } from "@/components/auth/password-input"
 import { SignInForm } from "@/components/auth/sign-in-form"
+import logo from "@/app/assets/scholarpath-Logo.png"
 import { Navbar } from "@/components/landing/Navbar"
 import { Footer } from "@/components/landing/Footer"
 
@@ -12,40 +17,16 @@ export const metadata: Metadata = {
     "Access your scholarship applications, transcript evaluations, and verified deadlines in your ScholarPath applicant workspace.",
 }
 
-const spotlight = [
-  {
-    icon: "verified",
-    iconBg: "bg-primary-container",
-    iconFg: "text-on-primary-container",
-    title: "100% Curated Consortia Grants",
-    body: "Direct institutional feeds with zero third-party speculation or phantom listings.",
-  },
-  {
-    icon: "auto_read_pause",
-    iconBg: "bg-tertiary-container",
-    iconFg: "text-on-tertiary-container",
-    title: "Instant Transcript Pre-Audit",
-    body: "Automated ECTS & GPA standardization matching Erasmus Mundus, Fulbright, and DAAD protocols.",
-  },
-  {
-    icon: "lock_clock",
-    iconBg: "bg-surface-container-highest",
-    iconFg: "text-on-surface",
-    title: "Zero-Knowledge Student Vault",
-    body: "Recommendation letters and transcripts secured with military-grade client-side encryption.",
-  },
-]
+// Screenshot 1 input style: plain white field, thin neutral border, no leading
+// icon. Focus uses the brand yellow so the form still feels like ScholarPath.
+const inputClass =
+  "w-full rounded-lg border border-[#dcdad4] bg-white px-3.5 py-2.5 font-body-md text-body-md text-on-surface transition-colors placeholder:text-[#a3a19a] focus:border-[#c9b400] focus:outline-none focus:ring-2 focus:ring-[#f5d90a]/35"
 
-const consortiumAvatars = [
-  { label: "EU", className: "bg-primary-container text-on-primary-container" },
-  { label: "DA", className: "bg-tertiary text-on-tertiary" },
-  { label: "OX", className: "bg-surface-container-highest text-on-surface" },
-  { label: "+8", className: "bg-inverse-primary text-on-primary-fixed-variant" },
-]
+const labelClass = "font-body-sm text-body-sm font-semibold text-on-surface"
 
 function GoogleIcon() {
   return (
-    <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -68,7 +49,7 @@ function GoogleIcon() {
 
 function MicrosoftIcon() {
   return (
-    <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
       <path fill="#F25022" d="M2 2h9.5v9.5H2z" />
       <path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
       <path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
@@ -79,276 +60,152 @@ function MicrosoftIcon() {
 
 export default function SignInPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-surface font-body-md text-body-md text-on-surface [color-scheme:light]">
+    <div className="flex min-h-screen flex-col bg-surface-container-low font-body-md text-body-md text-on-surface [color-scheme:light]">
       <Navbar />
 
-      <main className="w-full flex-1 bg-surface pt-16">
-        <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-12 lg:py-12">
-          <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-12 lg:gap-12">
-            {/* Left panel: spotlight & trust (hidden below 768px) */}
-            <div className="relative hidden flex-col justify-between overflow-hidden rounded-xl bg-inverse-surface p-8 text-inverse-on-surface shadow-xl md:col-span-5 md:flex lg:p-10">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-primary-container/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 -left-20 size-64 rounded-full bg-tertiary-container/10 blur-2xl" />
-
-              <div className="relative z-10 flex flex-col">
-                <div className="mb-8 inline-flex items-center gap-space-xs self-start rounded-full bg-surface-container-lowest/10 px-3 py-1.5 backdrop-blur-md">
-                  <span className="size-2 animate-pulse rounded-full bg-primary-container" />
-                  <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">
-                    Intake 2027&ndash;2028 Window Active
-                  </span>
-                </div>
-
-                <h2 className="mb-4 font-headline-xl text-headline-xl-mobile tracking-tight text-surface-container-lowest lg:text-headline-xl">
-                  Accelerate your verified scholarship pathway.
-                </h2>
-                <p className="mb-8 font-body-lg text-body-lg text-surface-dim">
-                  Manage your credentials, AI-matched transcript prerequisites, and deadlines across 450+ global
-                  academic consortia in a singular, auditable vault.
+      {/* pt-16 offsets the fixed header; the inner py-12 keeps the 48px gap
+          above and below the card on both auth pages. */}
+      <main className="flex flex-1 justify-center px-4 pt-16">
+        <div className="w-full max-w-[480px] py-12">
+          <Card className="gap-0 rounded-2xl border border-[#e7e5e0] bg-white p-0 shadow-[0_1px_3px_rgba(0,0,0,0.05)] ring-0">
+            <div className="p-6 sm:p-8">
+              {/* Brand + heading */}
+              <div className="mb-7 flex flex-col items-center text-center">
+                <Link
+                  href="/"
+                  className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5d90a]"
+                >
+                  <Image src={logo} alt="ScholarPath" priority className="h-8 w-auto" />
+                </Link>
+                <h1 className="mt-5 text-[28px] font-bold leading-tight tracking-tight text-on-surface">
+                  Welcome back
+                </h1>
+                <p className="mt-1.5 font-body-md text-body-md text-[#6b6a63]">
+                  Sign in to your ScholarPath workspace.
                 </p>
-
-                <div className="mb-8 space-y-4">
-                  {spotlight.map((item) => (
-                    <div
-                      key={item.title}
-                      className="flex items-start gap-space-md rounded-lg bg-surface-container-lowest/5 p-4 backdrop-blur-sm"
-                    >
-                      <span
-                        className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${item.iconBg} ${item.iconFg}`}
-                      >
-                        <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                          {item.icon}
-                        </span>
-                      </span>
-                      <div className="min-w-0">
-                        <h4 className="font-title-md text-title-md text-surface-container-lowest">{item.title}</h4>
-                        <p className="mt-0.5 font-body-sm text-body-sm text-surface-dim">{item.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
 
-              <div className="relative z-10 mt-4 rounded-lg bg-surface-container-lowest/5 p-4 pt-6">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-label-sm text-label-sm uppercase tracking-wider text-surface-dim">
-                    Active Consortium Activity
-                  </span>
-                  <span className="font-label-sm text-label-sm font-bold text-tertiary-fixed">Live Sync</span>
-                </div>
-                <div className="mb-3 flex items-center gap-space-sm">
-                  <div className="flex -space-x-2">
-                    {consortiumAvatars.map((avatar) => (
-                      <span
-                        key={avatar.label}
-                        className={`flex size-7 items-center justify-center rounded-full font-label-md text-label-md shadow-sm ${avatar.className}`}
-                      >
-                        {avatar.label}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="truncate font-body-sm text-body-sm text-surface-dim">
-                    1,420 grants verified this morning
-                  </span>
-                </div>
-                <div className="flex h-8 w-full items-center">
-                  <svg
-                    className="h-full w-full overflow-visible text-primary-container"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    viewBox="0 0 200 30"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M0 24 C 20 22, 40 28, 60 18 C 80 8, 100 20, 120 14 C 140 8, 160 12, 180 4 L 200 7"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeWidth={2.5}
-                    />
-                    <path
-                      className="text-primary-container/10"
-                      d="M0 24 C 20 22, 40 28, 60 18 C 80 8, 100 20, 120 14 C 140 8, 160 12, 180 4 L 200 7 L 200 30 L 0 30 Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </div>
+              {/* Federated sign-in */}
+              <div className="mb-5 flex flex-col gap-2.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-full justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white font-body-sm text-body-sm font-semibold text-on-surface hover:bg-surface-container-low hover:text-on-surface dark:border-[#e3e1dc] dark:bg-white dark:hover:bg-surface-container-low dark:hover:text-on-surface"
+                >
+                  <GoogleIcon />
+                  <span>Continue with Google</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-full justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white font-body-sm text-body-sm font-semibold text-on-surface hover:bg-surface-container-low hover:text-on-surface dark:border-[#e3e1dc] dark:bg-white dark:hover:bg-surface-container-low dark:hover:text-on-surface"
+                >
+                  <MicrosoftIcon />
+                  <span>Continue with Microsoft</span>
+                </Button>
               </div>
-            </div>
 
-            {/* Right panel: sign-in form */}
-            <div className="flex flex-col justify-center md:col-span-7">
-              <div className="rounded-xl bg-surface-container-lowest p-8 shadow-sm lg:p-12">
-                <div className="mb-6 flex flex-col justify-between gap-space-sm sm:flex-row sm:items-center">
-                  <div>
-                    <span className="font-label-md text-label-md uppercase tracking-wider text-[#5f5e5e]">
-                      Applicant Workspace
-                    </span>
-                    <h1 className="mt-0.5 font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface lg:text-headline-lg">
-                      Sign in to ScholarPath
-                    </h1>
-                  </div>
-                  <div className="self-start rounded-full bg-secondary-container px-3 py-1 font-label-sm text-label-sm font-semibold text-on-secondary-container sm:self-center">
-                    Cycle: 2027&ndash;2028 Academic Intake
-                  </div>
+              {/* Divider */}
+              <div className="relative mb-5 flex items-center justify-center">
+                <div className="h-px w-full bg-surface-container" />
+                <span className="absolute bg-white px-3 font-label-sm text-[11px] font-medium uppercase tracking-[0.08em] text-[#8a887f]">
+                  Or continue with email
+                </span>
+              </div>
+
+              {/* Credentials: same fields, names and handler as before */}
+              <SignInForm className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="email" className={labelClass}>
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="m@example.com"
+                    className={inputClass}
+                  />
                 </div>
 
-                <p className="mb-8 font-body-md text-body-md text-[#5f5e5e]">
-                  Access your applications, transcript evaluations, and verified deadlines.
-                </p>
-
-                {/* Federated sign-in */}
-                <div className="mb-6 grid grid-cols-1 gap-space-sm sm:grid-cols-2">
-                  <button
-                    type="button"
-                    className="flex items-center justify-center gap-space-sm rounded-lg bg-surface-container-low px-4 py-3 transition-all hover:bg-surface-container"
-                  >
-                    <GoogleIcon />
-                    <span className="font-title-md text-title-md text-on-surface">Continue with Google</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="flex items-center justify-center gap-space-sm rounded-lg bg-surface-container-low px-4 py-3 transition-all hover:bg-surface-container"
-                  >
-                    <MicrosoftIcon />
-                    <span className="font-title-md text-title-md text-on-surface">Continue With Microsoft</span>
-                  </button>
-                </div>
-
-                {/* Divider */}
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-surface-container-high" />
-                  <span className="whitespace-nowrap text-center font-body-sm text-body-sm text-[#5f5e5e]">
-                    Or continue with institutional or personal email
-                  </span>
-                  <div className="h-px flex-1 bg-surface-container-high" />
-                </div>
-
-                {/* Credentials */}
-                <SignInForm className="space-y-5">
-                  <div>
-                    <label htmlFor="email" className="mb-1.5 block font-title-md text-title-md text-on-surface">
-                      Email address
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <label htmlFor="password" className={labelClass}>
+                      Password
                     </label>
-                    <div className="relative flex items-center">
-                      <span
-                        className="material-symbols-outlined pointer-events-none absolute left-3.5 text-[20px] text-[#5f5e5e]"
-                        aria-hidden="true"
-                      >
-                        mail
-                      </span>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        placeholder="e.g. faisal.ahmed@example.com"
-                        className="w-full rounded-lg bg-surface-container-low py-3 pl-11 pr-4 font-body-md text-body-md text-on-surface outline-none transition-all placeholder:text-[#5f5e5e] focus:bg-surface-container-lowest focus:ring-2 focus:ring-on-surface"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label htmlFor="password" className="font-title-md text-title-md text-on-surface">
-                        Password
-                      </label>
-                      <Link
-                        href="#"
-                        className="font-body-sm text-body-sm font-medium text-[#6c5e00] transition-colors hover:underline"
-                      >
-                        Forgot password?
-                      </Link>
-                    </div>
-                    <div className="relative flex items-center">
-                      <PasswordInput
-                        id="password"
-                        name="password"
-                        autoComplete="current-password"
-                        placeholder="••••••••••••"
-                        inputClassName="w-full rounded-lg bg-surface-container-low py-3 pl-11 pr-11 font-body-md text-body-md text-on-surface outline-none transition-all placeholder:text-[#5f5e5e] focus:bg-surface-container-lowest focus:ring-2 focus:ring-on-surface"
-                        iconClassName="pointer-events-none absolute left-3.5 text-[20px] text-[#5f5e5e]"
-                        toggleClassName="absolute right-3.5 p-1 text-[#5f5e5e] transition-colors hover:text-on-surface"
-                        toggleIconClassName="text-[20px]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-1">
-                    <label className="group flex cursor-pointer select-none items-center gap-space-sm">
-                      <input
-                        type="checkbox"
-                        name="remember_me"
-                        defaultChecked
-                        className="size-4 cursor-pointer rounded accent-[#6c5e00]"
-                      />
-                      <span className="font-body-sm text-body-sm text-on-surface-variant transition-colors group-hover:text-on-surface">
-                        Remember this device for 30 days
-                      </span>
-                    </label>
-                    <div className="group relative inline-flex cursor-pointer items-center">
-                      <span
-                        className="material-symbols-outlined text-[18px] text-[#5f5e5e] hover:text-on-surface"
-                        aria-hidden="true"
-                      >
-                        help_outline
-                      </span>
-                      <div className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 w-56 rounded-lg bg-inverse-surface p-2.5 font-body-sm text-body-sm font-normal text-inverse-on-surface opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100">
-                        Tokens expire automatically if hardware signature or geographical IP changes abruptly.
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="flex w-full items-center justify-center gap-space-sm rounded-full bg-primary-container px-6 py-3.5 font-title-lg text-title-lg font-bold text-on-surface shadow-sm transition-all hover:brightness-95 active:scale-[0.98]"
+                    <Link
+                      href="#"
+                      className="font-body-sm text-body-sm font-medium text-[#6c5e00] underline underline-offset-2 transition-colors hover:text-on-surface"
                     >
-                      <span>Sign In to Workspace</span>
-                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                        arrow_forward
-                      </span>
-                    </button>
+                      Forgot password?
+                    </Link>
                   </div>
-                </SignInForm>
-
-                <div className="pt-6 text-center">
-                  <span className="font-body-md text-body-md text-[#5f5e5e]">
-                    Don&apos;t have a ScholarPath account?{" "}
-                  </span>
-                  <Link
-                    href="/sign-up"
-                    className="ml-1 font-title-md text-title-md font-bold text-on-surface hover:underline"
-                  >
-                    Create free account
-                  </Link>
+                  <div className="relative">
+                    <PasswordInput
+                      id="password"
+                      name="password"
+                      autoComplete="current-password"
+                      placeholder="••••••••••••"
+                      inputClassName={`${inputClass} pr-10`}
+                      iconClassName="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] opacity-0"
+                      toggleClassName="absolute right-3 top-1/2 -translate-y-1/2 text-[#8a887f] transition-colors hover:text-on-surface"
+                      toggleIconClassName="text-[18px]"
+                    />
+                  </div>
                 </div>
 
-                <div className="mt-8 flex flex-col items-start gap-space-md rounded-xl bg-surface-container-low p-4 sm:flex-row sm:items-center">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container">
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                      security
+                <div className="flex items-center justify-between pt-1">
+                  <label className="group flex cursor-pointer select-none items-center gap-2.5">
+                    <input
+                      type="checkbox"
+                      name="remember_me"
+                      defaultChecked
+                      className="size-4 cursor-pointer rounded accent-[#6c5e00]"
+                    />
+                    <span className="font-body-sm text-body-sm text-[#6b6a63] transition-colors group-hover:text-on-surface">
+                      Remember this device for 30 days
                     </span>
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1 flex flex-wrap items-center gap-2">
-                      <span className="font-title-md text-title-md font-semibold text-on-surface">
-                        Private &amp; Confidential Vault
-                      </span>
-                      <span className="rounded bg-tertiary px-2 py-0.5 font-label-sm text-label-sm font-semibold text-on-tertiary">
-                        FERPA Aligned
-                      </span>
-                      <span className="rounded bg-surface-container-high px-2 py-0.5 font-label-sm text-label-sm font-semibold text-on-surface-variant">
-                        GDPR Verified
-                      </span>
+                  </label>
+                  <div className="group relative inline-flex cursor-pointer items-center">
+                    <span
+                      className="material-symbols-outlined text-[18px] text-[#8a887f] hover:text-on-surface"
+                      aria-hidden="true"
+                    >
+                      help_outline
+                    </span>
+                    <div className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 w-56 rounded-lg bg-inverse-surface p-2.5 font-body-sm text-body-sm font-normal text-inverse-on-surface opacity-0 shadow-xl transition-opacity duration-200 group-hover:opacity-100">
+                      Tokens expire automatically if hardware signature or geographical IP changes abruptly.
                     </div>
-                    <p className="font-body-sm text-body-sm text-[#5f5e5e]">
-                      Your uploaded transcripts, statements, and identity documents are stored in client-side isolated
-                      vaults. We never monetize or distribute student data.
-                    </p>
                   </div>
                 </div>
-              </div>
+
+                {/* Primary action: brand yellow from the current palette */}
+                <Button
+                  type="submit"
+                  className="mt-2 h-11 w-full gap-2 rounded-lg bg-primary-container font-body-sm text-body-sm font-bold text-on-surface shadow-sm hover:bg-[#e8ce09] focus-visible:border-[#b8a400] focus-visible:ring-[#f5d90a]/40"
+                >
+                  <span>Sign in</span>
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </Button>
+
+                {/* Switch to sign up */}
+                <div className="pb-1 pt-1 text-center">
+                  <p className="font-body-md text-body-md text-[#6b6a63]">
+                    Don&apos;t have an account?{" "}
+                    <Link
+                      href="/sign-up"
+                      className="font-body-md text-body-md font-semibold text-on-surface underline underline-offset-2 hover:text-[#6c5e00]"
+                    >
+                      Sign up
+                    </Link>
+                  </p>
+                </div>
+              </SignInForm>
             </div>
-          </div>
+          </Card>
         </div>
       </main>
 

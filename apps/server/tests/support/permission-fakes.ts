@@ -1,6 +1,6 @@
 import type { ClientSession } from "mongodb";
 
-import type { Account, Role } from "../../src/auth/account.js";
+import type { Account, AccountStatus, Role } from "../../src/auth/account.js";
 import {
   AuditPersistenceError,
   type AccountLookup,
@@ -10,6 +10,7 @@ import {
   type AuditLogRepository,
   type RevokeAssignmentInput,
   type TransactionRunner,
+  type TransactionalAccountLookup,
   type UpsertAssignmentInput,
 } from "../../src/permissions/assignment.js";
 
@@ -152,17 +153,65 @@ export class TestTransactionRunner implements TransactionRunner {
   }
 }
 
-export class MemoryAccountLookup implements AccountLookup {
+export class MemoryAccountLookup
+  implements AccountLookup, TransactionalAccountLookup
+{
   private readonly users = new Map<
     string,
     { id: string; role: Role; accountStatus: string }
+  >();
+  private readonly transactionPatches = new Map<
+    string,
+    { role?: Role; accountStatus?: string }
   >();
 
   set(user: { id: string; role: Role; accountStatus: string }): void {
     this.users.set(user.id, { ...user });
   }
 
+  // Simulates a change committed between initial validation and the
+  // transaction snapshot. Used only by unit tests; it does not emulate
+  // MongoDB isolation or write-conflict behavior.
+  setTransactionPatch(
+    id: string,
+    patch: { role?: Role; accountStatus?: string }
+  ): void {
+    this.transactionPatches.set(id, { ...patch });
+  }
+
+  clearTransactionPatches(): void {
+    this.transactionPatches.clear();
+  }
+
   async findById(id: string) {
     return this.users.get(id) ?? null;
+  }
+
+  async findByIdInTransaction(id: string) {
+    const user = this.users.get(id);
+    if (!user) return null;
+    const patch = this.transactionPatches.get(id);
+    const role = patch?.role ?? user.role;
+    const accountStatus = patch?.accountStatus ?? user.accountStatus;
+    if (
+      (role !== "applicant" && role !== "admin" && role !== "super_admin") ||
+      (accountStatus !== "pending_verification" &&
+        accountStatus !== "active" &&
+        accountStatus !== "suspended" &&
+        accountStatus !== "deactivated")
+    ) {
+      return null;
+    }
+    return { role, accountStatus: accountStatus as AccountStatus };
+  }
+}
+
+export class FakeUpdateUserRole {
+  calls: Array<{ userId: string; role: string }> = [];
+  shouldFail = false;
+
+  async update(userId: string, role: string): Promise<void> {
+    this.calls.push({ userId, role });
+    if (this.shouldFail) throw new Error("update failed");
   }
 }

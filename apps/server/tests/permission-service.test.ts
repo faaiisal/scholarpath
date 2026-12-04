@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createPermissionService, PermissionServiceError } from "../src/permissions/service.js";
 import {
   fakeAccount,
+  FakeUpdateUserRole,
   MemoryAccountLookup,
   MemoryAssignmentRepository,
   MemoryAuditRepository,
@@ -14,11 +15,14 @@ function setup() {
   const audit = new MemoryAuditRepository();
   const transactions = new TestTransactionRunner(assignments, audit);
   const accounts = new MemoryAccountLookup();
+  const updateUserRole = new FakeUpdateUserRole();
   const service = createPermissionService({
     assignments,
     audit,
     transactions,
     accounts,
+    transactionalAccounts: accounts,
+    updateUserRole: updateUserRole.update.bind(updateUserRole),
   });
 
   const superAdmin = fakeAccount("super-1", "super_admin");
@@ -63,6 +67,7 @@ describe("permission service", () => {
 
   beforeEach(() => {
     ctx = setup();
+    ctx.accounts.clearTransactionPatches();
   });
 
   describe("grant", () => {
@@ -200,6 +205,49 @@ describe("permission service", () => {
       );
     });
 
+    it("revalidates and aborts when the target is suspended inside the transaction", async () => {
+      ctx.accounts.setTransactionPatch(ctx.admin.id, {
+        accountStatus: "suspended",
+      });
+
+      await expectServiceError(
+        ctx.service.grant(ctx.superAdmin, ctx.input),
+        "target_not_active",
+        409
+      );
+
+      expect(await ctx.assignments.listActiveByUser(ctx.admin.id)).toHaveLength(0);
+      expect(ctx.audit.entries).toHaveLength(0);
+    });
+
+    it("revalidates and aborts when the target is deactivated inside the transaction", async () => {
+      ctx.accounts.setTransactionPatch(ctx.admin.id, {
+        accountStatus: "deactivated",
+      });
+
+      await expectServiceError(
+        ctx.service.grant(ctx.superAdmin, ctx.input),
+        "target_not_active",
+        409
+      );
+
+      expect(await ctx.assignments.listActiveByUser(ctx.admin.id)).toHaveLength(0);
+      expect(ctx.audit.entries).toHaveLength(0);
+    });
+
+    it("revalidates and aborts when the target role changed inside the transaction", async () => {
+      ctx.accounts.setTransactionPatch(ctx.admin.id, { role: "applicant" });
+
+      await expectServiceError(
+        ctx.service.grant(ctx.superAdmin, ctx.input),
+        "target_not_admin",
+        400
+      );
+
+      expect(await ctx.assignments.listActiveByUser(ctx.admin.id)).toHaveLength(0);
+      expect(ctx.audit.entries).toHaveLength(0);
+    });
+
     it("fails closed when audit insertion fails", async () => {
       ctx.audit.failNextAppend = true;
 
@@ -279,6 +327,40 @@ describe("permission service", () => {
         "self_management_forbidden",
         403
       );
+    });
+
+    it("aborts revoke when the target is suspended inside the transaction", async () => {
+      await ctx.service.grant(ctx.superAdmin, ctx.input);
+      ctx.accounts.setTransactionPatch(ctx.admin.id, {
+        accountStatus: "suspended",
+      });
+
+      await expectServiceError(
+        ctx.service.revoke(ctx.superAdmin, ctx.input),
+        "target_not_active",
+        409
+      );
+
+      expect(await ctx.service.hasActiveAssignment(ctx.admin.id, "applicants.read")).toBe(true);
+      expect(ctx.audit.entries.map((entry) => entry.action)).toEqual([
+        "permission.grant",
+      ]);
+    });
+
+    it("aborts revoke when the target role changed inside the transaction", async () => {
+      await ctx.service.grant(ctx.superAdmin, ctx.input);
+      ctx.accounts.setTransactionPatch(ctx.admin.id, { role: "applicant" });
+
+      await expectServiceError(
+        ctx.service.revoke(ctx.superAdmin, ctx.input),
+        "target_not_admin",
+        400
+      );
+
+      expect(await ctx.service.hasActiveAssignment(ctx.admin.id, "applicants.read")).toBe(true);
+      expect(ctx.audit.entries.map((entry) => entry.action)).toEqual([
+        "permission.grant",
+      ]);
     });
 
     it("fails closed when audit insertion fails during revoke", async () => {

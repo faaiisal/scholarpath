@@ -4,6 +4,7 @@ import { getTestInstance } from "better-auth/test";
 
 import {
   buildAuthOptions,
+  type SendResetPassword,
   type SendVerificationEmail,
 } from "../../src/auth/auth.js";
 import { loadEnv, type Env } from "../../src/config/env.js";
@@ -71,15 +72,23 @@ function uniqueEmail(label: string): string {
   return `${label}-${counter}-${Date.now()}@example.test`;
 }
 
-export async function createAuthHarness() {
+export async function createAuthHarness(
+  options: { sendResetPassword?: SendResetPassword } = {}
+) {
   const env = testEnv();
   const sent: SentVerification[] = [];
+  const sentReset: SentVerification[] = [];
   const sendVerificationEmail: SendVerificationEmail = async (data) => {
     sent.push(data as unknown as SentVerification);
   };
+  const sendResetPassword: SendResetPassword =
+    options.sendResetPassword ??
+    (async (data) => {
+      sentReset.push(data as unknown as SentVerification);
+    });
 
   const instance = await getTestInstance(
-    buildAuthOptions({ env, sendVerificationEmail }),
+    buildAuthOptions({ env, sendVerificationEmail, sendResetPassword }),
     { disableTestUser: true }
   );
   const auth = instance.auth;
@@ -137,6 +146,7 @@ export async function createAuthHarness() {
     env,
     auth,
     sent,
+    sentReset,
     createUser,
     signIn,
     sessionUser,

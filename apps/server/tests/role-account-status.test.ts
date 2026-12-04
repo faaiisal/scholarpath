@@ -147,6 +147,11 @@ async function setStatus(userId: string, status: string | null): Promise<void> {
   );
 }
 
+async function findUser(userId: string): Promise<TestUser | null> {
+  const ctx = await auth.$context;
+  return (await ctx.internalAdapter.findUserById(userId)) as unknown as TestUser | null;
+}
+
 async function setRole(userId: string, role: string | null): Promise<void> {
   const ctx = await auth.$context;
   await ctx.internalAdapter.updateUser(
@@ -278,9 +283,10 @@ describe("account status foundation", () => {
 
     await verifyUser(sentAt(0).token);
 
-    const session = await sessionUser(cookie);
-    expect(session?.emailVerified).toBe(true);
-    expect(session?.accountStatus).toBe("suspended");
+    const account = await findUser(user.id);
+    expect(account?.emailVerified).toBe(true);
+    expect(account?.accountStatus).toBe("suspended");
+    expect(await sessionUser(cookie)).toBeUndefined();
   });
 
   it("does not reactivate a deactivated account when its email is verified", async () => {
@@ -289,9 +295,10 @@ describe("account status foundation", () => {
 
     await verifyUser(sentAt(0).token);
 
-    const session = await sessionUser(cookie);
-    expect(session?.emailVerified).toBe(true);
-    expect(session?.accountStatus).toBe("deactivated");
+    const account = await findUser(user.id);
+    expect(account?.emailVerified).toBe(true);
+    expect(account?.accountStatus).toBe("deactivated");
+    expect(await sessionUser(cookie)).toBeUndefined();
   });
 
   it("does not let an applicant change their own account status", async () => {

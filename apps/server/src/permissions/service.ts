@@ -1,3 +1,4 @@
+import type { ClientSession } from "mongodb";
 import type { Account } from "../auth/account.js";
 import type { Logger } from "../utils/logger.js";
 import {
@@ -7,6 +8,7 @@ import {
   type AssignmentRepository,
   type AuditLogRepository,
   type TransactionRunner,
+  type TransactionalAccountLookup,
 } from "./assignment.js";
 import {
   isPermission,
@@ -58,11 +60,24 @@ export interface RevokeResult {
   assignment: AdminPermissionAssignment;
 }
 
+export interface PromoteAdminInput extends RequestMetadata {
+  targetUserId: string;
+  reason: string;
+}
+
+export interface PromoteAdminResult {
+  userId: string;
+  previousRole: "applicant";
+  newRole: "admin";
+}
+
 export interface PermissionService {
   hasActiveAssignment(userId: string, permission: Permission): Promise<boolean>;
+  effectivePermissions(account: Account): Promise<Permission[]>;
   grant(actor: Account, input: GrantPermissionInput): Promise<GrantResult>;
   revoke(actor: Account, input: RevokePermissionInput): Promise<RevokeResult>;
   listActive(actor: Account, targetUserId: string): Promise<AdminPermissionAssignment[]>;
+  promoteAdmin(actor: Account, input: PromoteAdminInput): Promise<PromoteAdminResult>;
 }
 
 interface PermissionServiceDeps {
@@ -70,6 +85,12 @@ interface PermissionServiceDeps {
   audit: AuditLogRepository;
   transactions: TransactionRunner;
   accounts: AccountLookup;
+  transactionalAccounts: TransactionalAccountLookup;
+  updateUserRole: (
+    userId: string,
+    role: "applicant" | "admin" | "super_admin",
+    session: ClientSession
+  ) => Promise<void>;
   logger?: Logger;
 }
 
@@ -120,11 +141,11 @@ function validatePermission(value: string): Permission {
   return value;
 }
 
-async function requireAdminTarget(
-  accounts: AccountLookup,
-  targetUserId: string
-) {
-  const target = await accounts.findById(targetUserId);
+// Shared by pre-transaction validation and in-transaction revalidation so both
+// paths return the same error response for the same account state.
+function assertEligibleTarget(
+  target: { role: string; accountStatus: string } | null
+): void {
   if (!target) {
     throw new PermissionServiceError("account_not_found", 404, "Account not found.");
   }
@@ -135,7 +156,20 @@ async function requireAdminTarget(
       "Permissions can only be assigned to an admin account."
     );
   }
-  return target;
+  if (target.accountStatus !== "active") {
+    throw new PermissionServiceError(
+      "target_not_active",
+      409,
+      "Permissions can only be changed for an active admin account."
+    );
+  }
+}
+
+async function loadInitialTarget(
+  accounts: AccountLookup,
+  targetUserId: string
+): Promise<void> {
+  assertEligibleTarget(await accounts.findById(targetUserId));
 }
 
 export function createPermissionService({
@@ -143,6 +177,8 @@ export function createPermissionService({
   audit,
   transactions,
   accounts,
+  transactionalAccounts,
+  updateUserRole,
   logger,
 }: PermissionServiceDeps): PermissionService {
   // No fallback path exists: a mutation is only reported as successful after
@@ -175,6 +211,15 @@ export function createPermissionService({
       return assignment !== null;
     },
 
+    async effectivePermissions(account) {
+      if (account.role === "super_admin") {
+        return [...SUPER_ADMIN_AUDIT_PERMISSIONS];
+      }
+      if (account.role !== "admin") return [];
+      const rows = await assignments.listActiveByUser(account.id);
+      return rows.map((row) => row.permission);
+    },
+
     async grant(actor, input) {
       requireSuperAdmin(actor);
       const permission = validatePermission(input.permission);
@@ -190,17 +235,17 @@ export function createPermissionService({
         );
       }
       const reason = validateReason(input.reason);
-      const target = await requireAdminTarget(accounts, targetUserId);
-      if (target.accountStatus !== "active") {
-        throw new PermissionServiceError(
-          "target_not_active",
-          409,
-          "Permissions can only be granted to an active admin account."
-        );
-      }
+      await loadInitialTarget(accounts, targetUserId);
 
       try {
         return await transactions.run(async (session) => {
+          // Revalidate inside the transaction, using the same session as the
+          // assignment write and audit insert. A target changed after the
+          // initial check must not receive a mutation or a success audit.
+          assertEligibleTarget(
+            await transactionalAccounts.findByIdInTransaction(targetUserId, session)
+          );
+
           const existing = await assignments.findOne(targetUserId, permission, session);
           const previousState =
             existing === null
@@ -261,10 +306,16 @@ export function createPermissionService({
         );
       }
       const reason = validateReason(input.reason);
-      await requireAdminTarget(accounts, targetUserId);
+      await loadInitialTarget(accounts, targetUserId);
 
       try {
         return await transactions.run(async (session) => {
+          // Same transaction-scoped revalidation as grant. Revocation also
+          // requires the target to still be an active admin.
+          assertEligibleTarget(
+            await transactionalAccounts.findByIdInTransaction(targetUserId, session)
+          );
+
           const revoked = await assignments.revoke(
             {
               userId: targetUserId,
@@ -315,8 +366,87 @@ export function createPermissionService({
       if (!id) {
         throw new PermissionServiceError("invalid_request", 400, "Target is required.");
       }
-      await requireAdminTarget(accounts, id);
+      await loadInitialTarget(accounts, id);
       return assignments.listActiveByUser(id);
+    },
+
+    async promoteAdmin(actor, input) {
+      requireSuperAdmin(actor);
+      const targetUserId = input.targetUserId.trim();
+      if (!targetUserId) {
+        throw new PermissionServiceError("invalid_request", 400, "Target is required.");
+      }
+      if (actor.id === targetUserId) {
+        throw new PermissionServiceError(
+          "self_management_forbidden",
+          403,
+          "You cannot promote yourself."
+        );
+      }
+      const reason = validateReason(input.reason);
+
+      // Pre-validation: target must exist and be an active, verified applicant.
+      const initial = await accounts.findById(targetUserId);
+      if (!initial) {
+        throw new PermissionServiceError("account_not_found", 404, "Account not found.");
+      }
+      if (initial.role !== "applicant") {
+        throw new PermissionServiceError(
+          "target_not_applicant",
+          400,
+          "Only applicant accounts can be promoted to admin."
+        );
+      }
+      if (initial.accountStatus !== "active") {
+        throw new PermissionServiceError(
+          "target_not_active",
+          409,
+          "Target account must be active to be promoted."
+        );
+      }
+
+      try {
+        return await transactions.run(async (session: ClientSession) => {
+          // Revalidate inside the transaction using the same session.
+          const target = await transactionalAccounts.findByIdInTransaction(
+            targetUserId,
+            session
+          );
+          assertEligibleTarget(target);
+          if (target?.role !== "applicant") {
+            throw new PermissionServiceError(
+              "target_not_applicant",
+              400,
+              "Only applicant accounts can be promoted to admin."
+            );
+          }
+
+          // Update the role on the Better Auth user document.
+          await updateUserRole(targetUserId, "admin", session);
+
+          await audit.append(
+            {
+              actorId: actor.id,
+              actorRole: actor.role,
+              actorPermissions: [...SUPER_ADMIN_AUDIT_PERMISSIONS],
+              action: "admin.promote",
+              targetType: "user",
+              targetId: targetUserId,
+              outcome: "success",
+              reason,
+              metadata: { previousRole: "applicant", newRole: "admin" },
+              ip: input.ip,
+              userAgent: input.userAgent,
+              createdAt: new Date(),
+            },
+            session
+          );
+
+          return { userId: targetUserId, previousRole: "applicant", newRole: "admin" };
+        });
+      } catch (err) {
+        return failure(err);
+      }
     },
   };
 }

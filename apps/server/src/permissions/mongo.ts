@@ -1,18 +1,24 @@
 import {
   MongoServerError,
+  ObjectId,
   type ClientSession,
   type Db,
   type Document,
 } from "mongodb";
 
-import { parseAccount } from "../auth/account.js";
+import { isAccountStatus, isRole, parseAccount } from "../auth/account.js";
 import type { Auth } from "../auth/auth.js";
 import type { Logger } from "../utils/logger.js";
-import type { AccountLookup } from "./assignment.js";
+import type {
+  AccountLookup,
+  AccountState,
+  TransactionalAccountLookup,
+} from "./assignment.js";
 import { isPermission, type Permission } from "./registry.js";
 
 export const ASSIGNMENT_COLLECTION = "adminPermissionAssignment";
 export const AUDIT_COLLECTION = "auditLog";
+export const USER_COLLECTION = "user";
 
 interface AssignmentDocument extends Document {
   userId: string;
@@ -178,9 +184,46 @@ export class MongoTransactionRunner {
 
   run<T>(fn: (session: ClientSession) => Promise<T>): Promise<T> {
     return this.db.client.withSession((session) =>
-      session.withTransaction(() => fn(session))
+      session.withTransaction(() => fn(session), {
+        // Snapshot reads make the revalidation, assignment write, and audit
+        // insert observe one consistent view. Majority writes ensure the
+        // committed audit record is durable before success is reported.
+        readConcern: { level: "snapshot" },
+        writeConcern: { w: "majority" },
+      })
     );
   }
+}
+
+// Reads Better Auth's `user` document with the mutation's ClientSession so a
+// demotion or status change committed before the transaction snapshot is
+// observed before any assignment write.
+export function createMongoTransactionalAccountLookup(
+  db: Db
+): TransactionalAccountLookup {
+  const users = db.collection<Document>(USER_COLLECTION);
+
+  return {
+    async findByIdInTransaction(userId, session): Promise<AccountState | null> {
+      const candidateFilters: Document[] = [];
+      if (ObjectId.isValid(userId)) {
+        candidateFilters.push({ _id: new ObjectId(userId) });
+      }
+      candidateFilters.push({ id: userId });
+
+      let user: Document | null = null;
+      for (const filter of candidateFilters) {
+        user = await users.findOne(filter, { session });
+        if (user) break;
+      }
+      if (!user) return null;
+
+      const role = user.role;
+      const accountStatus = user.accountStatus;
+      if (!isRole(role) || !isAccountStatus(accountStatus)) return null;
+      return { role, accountStatus };
+    },
+  };
 }
 
 // Resolves the target account through the same Better Auth adapter that owns

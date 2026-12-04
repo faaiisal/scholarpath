@@ -11,6 +11,10 @@ export type SendVerificationEmail = NonNullable<
   NonNullable<BetterAuthOptions["emailVerification"]>["sendVerificationEmail"]
 >;
 
+export type SendResetPassword = NonNullable<
+  NonNullable<BetterAuthOptions["emailAndPassword"]>["sendResetPassword"]
+>;
+
 export interface AuthDeps {
   db: Db;
   env: Env;
@@ -19,6 +23,7 @@ export interface AuthDeps {
   // does not attempt to send sign-up verification emails, so sign-up still works
   // but accounts remain pending_verification until a provider is approved.
   sendVerificationEmail?: SendVerificationEmail;
+  sendResetPassword?: SendResetPassword;
 }
 
 // Shared options so tests can exercise the exact same fields, hooks and
@@ -26,6 +31,7 @@ export interface AuthDeps {
 export function buildAuthOptions({
   env,
   sendVerificationEmail,
+  sendResetPassword,
 }: Omit<AuthDeps, "db">): BetterAuthOptions {
   const isProduction = env.NODE_ENV === "production";
 
@@ -44,6 +50,16 @@ export function buildAuthOptions({
     // written to MongoDB by the adapter above.
     emailAndPassword: {
       enabled: true,
+      minPasswordLength: 8,
+      maxPasswordLength: 128,
+      ...(sendResetPassword
+        ? {
+            sendResetPassword,
+            resetPasswordTokenExpiresIn: 3600,
+            // Better Auth deletes server-held sessions after a successful reset.
+            revokeSessionsOnPasswordReset: true,
+          }
+        : {}),
     },
     // Extra profile fields collected on the sign-up form. Better Auth validates
     // and the MongoDB adapter stores them on the `user` document.
@@ -91,6 +107,18 @@ export function buildAuthOptions({
             // legacy records with no status are never reactivated this way.
             if (!context) return;
             if (typeof user.id !== "string") return;
+
+            // A suspended or deactivated account must not keep usable sessions.
+            // Requirement checks still fail closed on every request; this removes
+            // the server-side session records as defence in depth.
+            if (
+              user.accountStatus === "suspended" ||
+              user.accountStatus === "deactivated"
+            ) {
+              await context.context.internalAdapter.deleteUserSessions(user.id);
+              return;
+            }
+
             if (user.emailVerified !== true) return;
             if (user.accountStatus !== "pending_verification") return;
 
@@ -108,15 +136,21 @@ export function buildAuthOptions({
           emailVerification: {
             sendVerificationEmail,
             sendOnSignUp: true,
+            expiresIn: 3600,
           },
         }
       : {}),
   };
 }
 
-export function createAuth({ db, env, sendVerificationEmail }: AuthDeps) {
+export function createAuth({
+  db,
+  env,
+  sendVerificationEmail,
+  sendResetPassword,
+}: AuthDeps) {
   return betterAuth({
-    ...buildAuthOptions({ env, sendVerificationEmail }),
+    ...buildAuthOptions({ env, sendVerificationEmail, sendResetPassword }),
     database: mongodbAdapter(db),
   });
 }

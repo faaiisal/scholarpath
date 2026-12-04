@@ -77,22 +77,50 @@ beforeAll(async () => {
   assignments = new MemoryAssignmentRepository();
   audit = new MemoryAuditRepository();
   transactions = new TestTransactionRunner(assignments, audit);
+  const accountLookup = {
+    async findById(id: string) {
+      const ctx = await harness.auth.$context;
+      const user = await ctx.internalAdapter.findUserById(id);
+      if (!user) return null;
+      const record = user as unknown as Record<string, unknown>;
+      return {
+        id: String(user.id),
+        role: record.role as "applicant" | "admin" | "super_admin",
+        accountStatus: String(record.accountStatus),
+      };
+    },
+  };
   service = createPermissionService({
     assignments,
     audit,
     transactions,
-    accounts: {
-      async findById(id) {
-        const ctx = await harness.auth.$context;
-        const user = await ctx.internalAdapter.findUserById(id);
-        if (!user) return null;
-        const record = user as unknown as Record<string, unknown>;
+    accounts: accountLookup,
+    // The integration harness has no Mongo user collection. This delegate is
+    // an honest test double: it re-reads the same Better Auth state, but it
+    // does not emulate MongoDB snapshot isolation or write conflicts.
+    transactionalAccounts: {
+      async findByIdInTransaction(id, _session) {
+        const account = await accountLookup.findById(id);
+        if (
+          !account ||
+          (account.role !== "applicant" &&
+            account.role !== "admin" &&
+            account.role !== "super_admin") ||
+          (account.accountStatus !== "pending_verification" &&
+            account.accountStatus !== "active" &&
+            account.accountStatus !== "suspended" &&
+            account.accountStatus !== "deactivated")
+        ) {
+          return null;
+        }
         return {
-          id: String(user.id),
-          role: record.role as "applicant" | "admin" | "super_admin",
-          accountStatus: String(record.accountStatus),
+          role: account.role,
+          accountStatus: account.accountStatus,
         };
       },
+    },
+    updateUserRole: async (_userId, _role, _session) => {
+      // No-op for middleware tests; role changes are not exercised here.
     },
   });
 

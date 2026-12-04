@@ -1,5 +1,5 @@
 import type { ClientSession } from "mongodb";
-import type { Role } from "../auth/account.js";
+import type { AccountStatus, Role } from "../auth/account.js";
 import type { Permission } from "./registry.js";
 
 // A single row per (userId, permission). Revocation is soft: the row remains
@@ -69,16 +69,20 @@ export type AuditAction =
   | "permission.grant"
   | "permission.revoke"
   | "permission.grant.denied"
-  | "permission.revoke.denied";
+  | "permission.revoke.denied"
+  | "applicant_data.read"
+  | "applicant_data.update"
+  | "super_admin.bootstrap"
+  | "admin.promote";
 
 export type AuditOutcome = "success" | "denied" | "failure";
 
 export interface AuditLogEntryInput {
   actorId: string;
-  actorRole: Role;
+  actorRole: Role | "system";
   actorPermissions: Permission[];
   action: AuditAction;
-  targetType: "user" | "permission_assignment";
+  targetType: "user" | "permission_assignment" | "applicant_record";
   targetId: string;
   permission?: Permission;
   outcome: AuditOutcome;
@@ -108,10 +112,25 @@ export interface TransactionRunner {
   run<T>(fn: (session: ClientSession) => Promise<T>): Promise<T>;
 }
 
+export interface AccountState {
+  role: Role;
+  accountStatus: AccountStatus;
+}
+
 export interface AccountLookup {
   findById(userId: string): Promise<{
     id: string;
     role: Role;
     accountStatus: string;
   } | null>;
+}
+
+// Reads target eligibility from the database using the same ClientSession as
+// the assignment mutation and audit insert. This closes the gap where a
+// target could be suspended or demoted after pre-transaction validation.
+export interface TransactionalAccountLookup {
+  findByIdInTransaction(
+    userId: string,
+    session: ClientSession
+  ): Promise<AccountState | null>;
 }

@@ -1,12 +1,33 @@
 import { config as loadDotenv } from "dotenv";
 import { fileURLToPath } from "node:url";
 import type { Server } from "node:http";
+import { ObjectId } from "mongodb";
 import mongoose from "mongoose";
 import { loadEnv } from "./config/env.js";
 import { createLogger } from "./utils/logger.js";
+import {
+  createResendEmailSender,
+  passwordResetEmail,
+  verificationEmail,
+} from "./email/sender.js";
 import { createApp } from "./app.js";
 import { connectMongo, disconnectMongo } from "./database/mongo.js";
 import { createAuth } from "./auth/auth.js";
+import {
+  createApplicantRepositories,
+  ensureApplicantIndexes,
+} from "./domain/mongo.js";
+import { createApplicantServices } from "./domain/services.js";
+import { createPermissionService } from "./permissions/service.js";
+import {
+  createAuthAccountLookup,
+  createMongoTransactionalAccountLookup,
+  ensurePermissionIndexes,
+  MongoAssignmentRepository,
+  MongoAuditLogRepository,
+  MongoTransactionRunner,
+  USER_COLLECTION,
+} from "./permissions/mongo.js";
 
 // Load apps/server/.env relative to this file, not the working directory.
 // Turborepo and npm can start the process from different folders.
@@ -28,6 +49,18 @@ async function main() {
   }
 
   const logger = createLogger(env.LOG_LEVEL);
+  const emailConfigured = Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
+  if (env.NODE_ENV === "production" && !emailConfigured) {
+    fail(
+      "Email delivery is required in production. Set RESEND_API_KEY and EMAIL_FROM."
+    );
+    return;
+  }
+  if (!emailConfigured) {
+    logger.warn("email_delivery_not_configured", {
+      detail: "Verification and password reset emails will not be sent.",
+    });
+  }
 
   try {
     // Fail fast: the API does not start without a database connection.
@@ -42,8 +75,58 @@ async function main() {
   }
 
   // Database is connected above, so mongoose.connection.db is ready here.
-  const auth = createAuth({ db: mongoose.connection.db!, env });
-  const app = createApp({ env, logger, auth });
+  const db = mongoose.connection.db!;
+
+  // Idempotent index creation only. No backfill, migration, or data rewrite.
+  await ensurePermissionIndexes(db, logger);
+  await ensureApplicantIndexes(db, logger);
+
+  const sender = emailConfigured
+    ? createResendEmailSender({
+        apiKey: env.RESEND_API_KEY!,
+        from: env.EMAIL_FROM!,
+        logger,
+      })
+    : null;
+  const auth = createAuth({
+    db,
+    env,
+    ...(sender
+      ? {
+          sendVerificationEmail: async ({ user, url }) =>
+            verificationEmail(sender, { email: user.email, name: user.name, url }),
+          sendResetPassword: async ({ user, url }) =>
+            passwordResetEmail(sender, { email: user.email, name: user.name, url }),
+        }
+      : {}),
+  });
+  const transactions = new MongoTransactionRunner(db);
+  const audit = new MongoAuditLogRepository(db);
+  const permissionService = createPermissionService({
+    assignments: new MongoAssignmentRepository(db),
+    audit: new MongoAuditLogRepository(db),
+    transactions,
+    accounts: createAuthAccountLookup(auth),
+    transactionalAccounts: createMongoTransactionalAccountLookup(db),
+    updateUserRole: async (userId, role, session) => {
+      const result = await db.collection(USER_COLLECTION).updateOne(
+        { _id: new ObjectId(userId) },
+        { $set: { role, updatedAt: new Date() } },
+        { session }
+      );
+      if (result.modifiedCount !== 1) {
+        throw new Error("Failed to update user role.");
+      }
+    },
+    logger,
+  });
+  const applicantServices = createApplicantServices({
+    repos: createApplicantRepositories(db),
+    transactions,
+    audit,
+    permissionService,
+  });
+  const app = createApp({ env, logger, auth, permissionService, applicantServices });
   const server: Server = app.listen(env.PORT, () => {
     logger.info("server_started", { port: env.PORT, env: env.NODE_ENV });
   });

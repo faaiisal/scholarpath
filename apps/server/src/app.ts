@@ -7,6 +7,8 @@ import type { Logger } from "./utils/logger.js";
 import type { Auth } from "./auth/auth.js";
 import { requestLogger } from "./middleware/request-logger.js";
 import { errorHandler, notFound } from "./middleware/error-handler.js";
+import type { ApplicantServices } from "./domain/services.js";
+import type { PermissionService } from "./permissions/service.js";
 import { createApiRouter } from "./routes/index.js";
 
 export interface AppDeps {
@@ -14,9 +16,20 @@ export interface AppDeps {
   logger: Logger;
   // Created by the caller after the database is connected.
   auth: Auth;
+  // Injected by the caller. When absent, the permission-management routes are
+  // not mounted at all (fail closed). Production always supplies it.
+  permissionService?: PermissionService;
+  // Applicant domain services. Routes are not mounted when absent.
+  applicantServices?: ApplicantServices;
 }
 
-export function createApp({ env, logger, auth }: AppDeps) {
+export function createApp({
+  env,
+  logger,
+  auth,
+  permissionService,
+  applicantServices,
+}: AppDeps) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -35,7 +48,7 @@ export function createApp({ env, logger, auth }: AppDeps) {
 
   app.use(express.json({ limit: "100kb" }));
 
-  app.use("/api", createApiRouter(auth));
+  app.use("/api", createApiRouter(auth, permissionService, applicantServices));
   app.use(notFound);
   app.use(errorHandler(logger));
 

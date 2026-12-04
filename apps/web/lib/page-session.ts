@@ -17,5 +17,14 @@ export async function getPageSession(): Promise<AuthSession | null> {
 export async function requirePageSession(): Promise<AuthSession> {
   const session = await getPageSession();
   if (!session) redirect("/sign-in");
+  if (session.user.accountStatus === "pending_verification") {
+    redirect("/verify-email");
+  }
+  if (
+    session.user.accountStatus === "suspended" ||
+    session.user.accountStatus === "deactivated"
+  ) {
+    redirect("/account-status");
+  }
   return session;
 }

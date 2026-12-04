@@ -18,6 +18,8 @@ type PasswordInputProps = {
   toggleClassName?: string
   /** Classes for the toggle glyph. */
   toggleIconClassName?: string
+  value?: string
+  onChange?: (value: string) => void
 }
 
 // Client-only password field: leading icon + input + show/hide toggle.
@@ -34,6 +36,8 @@ export function PasswordInput({
   icon = "lock",
   toggleClassName = "absolute right-3 top-1/2 -translate-y-1/2 text-[#5f5e5e] transition-colors hover:text-on-surface",
   toggleIconClassName = "text-[18px]",
+  value,
+  onChange,
 }: PasswordInputProps) {
   const [visible, setVisible] = useState(false)
 
@@ -49,6 +53,8 @@ export function PasswordInput({
         autoComplete={autoComplete}
         placeholder={placeholder}
         className={inputClassName}
+        value={value}
+        onChange={onChange ? (event) => onChange(event.target.value) : undefined}
       />
       <button
         type="button"

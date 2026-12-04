@@ -38,6 +38,19 @@ const EnvSchema = z.object({
   // Reserved for the auth phase. Optional now so the server starts without them.
   BETTER_AUTH_SECRET: z.string().optional(),
   BETTER_AUTH_URL: optionalUrl,
+
+  // Transactional email. Values are validated by EMAIL_FROM below but never logged.
+  RESEND_API_KEY: z.string().trim().optional(),
+  EMAIL_FROM: z.string().trim().optional(),
+
+  // Dedicated MongoDB integration-test database only. There is deliberately no
+  // fallback to MONGODB_URI/MONGODB_DB.
+  TEST_MONGODB_URI: z.string().trim().optional(),
+  TEST_MONGODB_DB: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{1,63}$/, "must be a 1 to 63 character database name")
+    .optional(),
 });
 
 export type Env = z.infer<typeof EnvSchema> & {

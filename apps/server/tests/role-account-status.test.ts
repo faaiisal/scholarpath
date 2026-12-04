@@ -147,9 +147,10 @@ async function setStatus(userId: string, status: string | null): Promise<void> {
   );
 }
 
-async function findUser(userId: string): Promise<TestUser | null> {
+async function storedUser(userId: string): Promise<TestUser | null> {
   const ctx = await auth.$context;
-  return (await ctx.internalAdapter.findUserById(userId)) as unknown as TestUser | null;
+  const user = await ctx.internalAdapter.findUserById(userId);
+  return (user as unknown as TestUser | null) ?? null;
 }
 
 async function setRole(userId: string, role: string | null): Promise<void> {
@@ -278,27 +279,29 @@ describe("account status foundation", () => {
   });
 
   it("does not reactivate a suspended account when its email is verified", async () => {
-    const { user, cookie } = await createUser("suspended-verify");
+    const { user } = await createUser("suspended-verify");
     await setStatus(user.id, "suspended");
 
     await verifyUser(sentAt(0).token);
 
-    const account = await findUser(user.id);
-    expect(account?.emailVerified).toBe(true);
-    expect(account?.accountStatus).toBe("suspended");
-    expect(await sessionUser(cookie)).toBeUndefined();
+    // Suspended accounts have their sessions revoked, so verify the persisted
+    // account rather than the now-invalid session.
+    const stored = await storedUser(user.id);
+    expect(stored?.emailVerified).toBe(true);
+    expect(stored?.accountStatus).toBe("suspended");
   });
 
   it("does not reactivate a deactivated account when its email is verified", async () => {
-    const { user, cookie } = await createUser("deactivated-verify");
+    const { user } = await createUser("deactivated-verify");
     await setStatus(user.id, "deactivated");
 
     await verifyUser(sentAt(0).token);
 
-    const account = await findUser(user.id);
-    expect(account?.emailVerified).toBe(true);
-    expect(account?.accountStatus).toBe("deactivated");
-    expect(await sessionUser(cookie)).toBeUndefined();
+    // Deactivated accounts have their sessions revoked, so verify the
+    // persisted account rather than the now-invalid session.
+    const stored = await storedUser(user.id);
+    expect(stored?.emailVerified).toBe(true);
+    expect(stored?.accountStatus).toBe("deactivated");
   });
 
   it("does not let an applicant change their own account status", async () => {

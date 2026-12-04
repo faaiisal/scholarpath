@@ -45,11 +45,14 @@ export async function closeServer(server: Server): Promise<void> {
   });
 }
 
+// Shared with tests that need to construct a verification token directly.
+export const TEST_SECRET = "test-secret-value-that-is-at-least-32-chars-long";
+
 export function testEnv(): Env {
   return loadEnv({
     NODE_ENV: "test",
     LOG_LEVEL: "error",
-    BETTER_AUTH_SECRET: "test-secret-value-that-is-at-least-32-chars-long",
+    BETTER_AUTH_SECRET: TEST_SECRET,
     MONGODB_URI: "mongodb://127.0.0.1:27017",
   });
 }

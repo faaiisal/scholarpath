@@ -45,7 +45,7 @@ const EnvSchema = z.object({
 
   // Dedicated MongoDB integration-test database only. There is deliberately no
   // fallback to MONGODB_URI/MONGODB_DB.
-  TEST_MONGODB_URI: z.string().trim().optional(),
+  TEST_MONGODB_URI: optionalUrl,
   TEST_MONGODB_DB: z
     .string()
     .trim()

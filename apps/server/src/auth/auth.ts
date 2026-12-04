@@ -39,6 +39,15 @@ export function buildAuthOptions({
     throw new Error("BETTER_AUTH_SECRET is required in production. Set it in apps/server/.env.");
   }
 
+  // Verification links are built from baseURL. Without an explicit public API
+  // origin, a proxied request could produce a link that points at an internal
+  // host and never reaches the browser.
+  if (isProduction && !env.BETTER_AUTH_URL) {
+    throw new Error(
+      "BETTER_AUTH_URL is required in production so verification links resolve to the public API origin. Set it in apps/server/.env."
+    );
+  }
+
   return {
     secret: env.BETTER_AUTH_SECRET,
     // Only include baseURL when configured; Better Auth can otherwise infer it

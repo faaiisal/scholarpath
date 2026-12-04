@@ -1,0 +1,24 @@
+# Cloudflare Pages / Workers configuration for ScholarPath frontend
+# See https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "scholarpath-web"
+compatibility_date = "2026-12-05"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+main = ".open-next/worker.js"
+assets = { directory = ".open-next/assets", binding = "ASSETS" }
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "scholarpath-web"
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "scholarpath-web-opennext-cache"
+
+[images]
+binding = "IMAGES"
+
+[vars]
+# Frontend build-time environment
+NEXT_PUBLIC_API_URL = "https://api.epyra.agency"

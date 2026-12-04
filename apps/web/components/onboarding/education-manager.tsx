@@ -539,6 +539,12 @@ export function EducationManager({
                     </p>
                   </div>
                   <div className="flex gap-2">
+                    <Link
+                      href={`/education/${item.id}`}
+                      className="text-[10px] font-bold uppercase text-tertiary hover:underline"
+                    >
+                      Courses
+                    </Link>
                     <button
                       type="button"
                       onClick={() => handleEdit(item.id)}

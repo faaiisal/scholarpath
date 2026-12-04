@@ -1,68 +1,51 @@
-"use client"
+"use client";
 
-import { Navbar } from "@/components/landing/Navbar"
-import { Footer } from "@/components/landing/Footer"
-import { getAuthenticatedAccount } from "@/lib/auth-state"
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
+
+import AdminShellAccessDenied from "./admin-access-denied";
+import DashboardShell, { type DashboardRole } from "@/components/dashboard/dashboard-shell";
+import { getAuthenticatedAccount } from "@/lib/auth-state";
 
 export default function AdminWrapper({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  const [authorized, setAuthorized] = useState<boolean | null>(null)
+  const [account, setAccount] = useState<{
+    role: DashboardRole;
+    name: string;
+    email: string;
+  } | null>(null);
+  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
-    let cancelled = false
+    let cancelled = false;
     getAuthenticatedAccount()
-      .then((account) => {
-        if (!cancelled) {
-          setAuthorized(
-            !!account &&
-              (account.role === "admin" || account.role === "super_admin")
-          )
+      .then((value) => {
+        if (!cancelled && value && (value.role === "admin" || value.role === "super_admin")) {
+          setAccount({
+            role: value.role,
+            name: value.name,
+            email: value.email,
+          });
         }
+        if (!cancelled) setChecked(true);
       })
       .catch(() => {
-        if (!cancelled) {
-          // If we cannot reach the API (e.g. during build time), default to
-          // unauthorized so the page does not crash during prerendering.
-          setAuthorized(false)
-        }
-      })
+        if (!cancelled) setChecked(true);
+      });
     return () => {
-      cancelled = true
-    }
-  }, [])
+      cancelled = true;
+    };
+  }, []);
 
-  if (authorized === null) {
-    return null
-  }
+  if (!checked) return null;
 
-  if (!authorized) {
-    return (
-      <div className="flex min-h-screen flex-col bg-surface-container-low text-on-surface">
-        <Navbar />
-        <main className="flex-1 flex items-center justify-center px-4">
-          <div className="rounded-xl border border-surface-container-high bg-white p-8 shadow-sm sm:p-8 text-center">
-            <h1 className="text-2xl font-bold">Access Denied</h1>
-            <p className="mt-2 text-[#6b6a63]">
-              Admin privileges are required to view this page.
-            </p>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    )
-  }
+  if (!account) return <AdminShellAccessDenied />;
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-container-low text-on-surface">
-      <Navbar />
-      <main className="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        {children}
-      </main>
-      <Footer />
-    </div>
-  )
+    <DashboardShell role={account.role} name={account.name} email={account.email}>
+      {children}
+    </DashboardShell>
+  );
 }

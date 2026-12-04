@@ -4,6 +4,8 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 
 import { authClient } from "@/lib/auth-client"
+import { frontendCallbackURL } from "@/lib/auth-callback"
+import { redirectPathForAccount } from "@/lib/auth-redirect"
 import { getAuthenticatedAccount } from "@/lib/auth-state"
 
 // Client wrapper for the sign-in form.
@@ -52,7 +54,7 @@ export function SignInForm({
         email,
         password,
         rememberMe,
-        callbackURL: "/",
+        callbackURL: frontendCallbackURL("/dashboard"),
       })
 
       if (signInError) {
@@ -70,16 +72,12 @@ export function SignInForm({
         setError("We could not verify your account state. Please sign in again.")
         return
       }
-      if (account.accountStatus === "pending_verification") {
-        router.push("/verify-email")
-      } else if (
-        account.accountStatus === "suspended" ||
-        account.accountStatus === "deactivated"
-      ) {
-        router.push("/account-status")
-      } else {
-        router.push("/")
+      const destination = redirectPathForAccount(account)
+      if (!destination) {
+        setError("This account state is not recognised. Please contact support.")
+        return
       }
+      router.push(destination)
       router.refresh()
     } catch {
       setError("We could not reach the server. Please check your connection and try again.")

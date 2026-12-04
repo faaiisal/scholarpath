@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createEmailVerificationToken } from "better-auth/api";
 
 import {
   createResendEmailSender,
@@ -6,7 +7,7 @@ import {
   verificationEmail,
 } from "../src/email/sender.js";
 import { createLogger } from "../src/utils/logger.js";
-import { createAuthHarness } from "./support/auth-harness.js";
+import { createAuthHarness, TEST_SECRET } from "./support/auth-harness.js";
 
 function tokenFrom(url: string): string {
   const match = url.match(/\/reset-password\/([^?]+)/);
@@ -134,5 +135,96 @@ describe("authentication email workflows", () => {
     const session = await harness.sessionUser(user.cookie);
     expect(session?.emailVerified).toBe(true);
     expect(session?.accountStatus).toBe("active");
+  });
+
+  it("puts an absolute frontend callback in the verification link", async () => {
+    const harness = await createAuthHarness();
+    const callbackURL = "https://web.example.test/verify-email?verified=1";
+    const user = await harness.createUser("absolute-callback", { callbackURL });
+
+    expect(user.user.accountStatus).toBe("pending_verification");
+    expect(harness.sent).toHaveLength(1);
+    const link = new URL(harness.sent[0]!.url);
+    expect(link.pathname).toMatch(/\/api\/auth\/verify-email$/);
+    expect(link.searchParams.get("token")).toBeTruthy();
+    expect(link.searchParams.get("callbackURL")).toBe(callbackURL);
+  });
+
+  it("activates the account when the link is verified without a browser session", async () => {
+    const harness = await createAuthHarness();
+    const { email } = await harness.createUser("no-session-verify");
+
+    // No cookies are supplied: Better Auth verifies from the token alone.
+    await harness.verifyUser(harness.sent[0]!.token);
+
+    const ctx = await harness.auth.$context;
+    const stored = await ctx.internalAdapter.findUserByEmail(email);
+    expect(stored?.user.emailVerified).toBe(true);
+    expect(
+      (stored?.user as unknown as { accountStatus?: string }).accountStatus
+    ).toBe("active");
+  });
+
+  it("does not activate an account for an invalid or expired token", async () => {
+    const harness = await createAuthHarness();
+    const { user, email } = await harness.createUser("bad-token");
+
+    await expect(
+      harness.auth.api.verifyEmail({ query: { token: "not-a-verification-token" } })
+    ).rejects.toThrow();
+
+    const expired = await createEmailVerificationToken(
+      TEST_SECRET,
+      email,
+      undefined,
+      -1,
+      { userId: user.id }
+    );
+    await expect(
+      harness.auth.api.verifyEmail({ query: { token: expired } })
+    ).rejects.toThrow();
+
+    const ctx = await harness.auth.$context;
+    const stored = await ctx.internalAdapter.findUserByEmail(email);
+    expect(stored?.user.emailVerified).toBe(false);
+    expect(
+      (stored?.user as unknown as { accountStatus?: string }).accountStatus
+    ).toBe("pending_verification");
+  });
+
+  it("does not reveal whether an address exists when resending without a session", async () => {
+    const harness = await createAuthHarness();
+    const { email } = await harness.createUser("anonymous-resend");
+    expect(harness.sent).toHaveLength(1);
+    const callbackURL = "https://web.example.test/verify-email?verified=1";
+
+    const unknown = await harness.auth.api.sendVerificationEmail({
+      body: { email: `missing-${Date.now()}@example.test`, callbackURL },
+    });
+    expect(unknown.status).toBe(true);
+    expect(harness.sent).toHaveLength(1);
+
+    const known = await harness.auth.api.sendVerificationEmail({
+      body: { email, callbackURL },
+    });
+    expect(known.status).toBe(true);
+    expect(harness.sent).toHaveLength(2);
+    expect(new URL(harness.sent[1]!.url).searchParams.get("callbackURL")).toBe(
+      callbackURL
+    );
+  });
+
+  it("ends the session on sign-out", async () => {
+    const harness = await createAuthHarness();
+    const { email, password } = await harness.createUser("signout-flow");
+    const cookie = await harness.signIn(email, password);
+    expect(await harness.sessionUser(cookie)).not.toBeNull();
+
+    await harness.auth.api.signOut({
+      headers: new Headers({ cookie }),
+    });
+
+    // The test harness returns undefined when getSession has no session.
+    expect(await harness.sessionUser(cookie)).toBeFalsy();
   });
 });

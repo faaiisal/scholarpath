@@ -35,6 +35,40 @@ const inputClass =
 const labelClass = "font-body-sm text-body-sm font-semibold text-on-surface"
 const hintClass = "font-body-sm text-body-sm font-normal text-[#8a887f]"
 
+function GoogleIcon() {
+  return (
+    <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+      />
+    </svg>
+  )
+}
+
+function MicrosoftIcon() {
+  return (
+    <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#F25022" d="M2 2h9.5v9.5H2z" />
+      <path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
+      <path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
+      <path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
+    </svg>
+  )
+}
+
 export default async function SignUpPage() {
   const session = await getPageSession()
 
@@ -69,6 +103,144 @@ export default async function SignUpPage() {
                 Start discovering verified fully funded scholarships and
                 evaluating your coursework compatibility.
               </p>
+            </div>
+
+            {/* Account role (display only: public sign-up always creates applicants).
+                Admin / Super Admin are assigned by ScholarPath, so they are not
+                selectable here and no role value is sent to the API. */}
+            <div className="mb-5">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <span className="font-label-sm text-[11px] font-semibold tracking-[0.08em] text-[#5f5e5e] uppercase">
+                  Select account role
+                </span>
+                <span className="font-body-sm text-body-sm text-[#8a887f]">
+                  Selected: Applicant
+                </span>
+              </div>
+              <div
+                role="radiogroup"
+                aria-label="Account role"
+                className="grid grid-cols-3 gap-2.5"
+              >
+                <label className="flex cursor-pointer flex-col rounded-lg border-2 border-on-surface bg-white p-3 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#b8a400]">
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface"
+                      aria-hidden="true"
+                    >
+                      school
+                    </span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-on-surface"
+                      aria-hidden="true"
+                    >
+                      radio_button_checked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Applicant
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="applicant"
+                    defaultChecked
+                    className="sr-only"
+                  />
+                </label>
+
+                <label
+                  aria-disabled="true"
+                  title="Admin accounts are assigned by ScholarPath."
+                  className="flex cursor-not-allowed flex-col rounded-lg border border-[#e3e1dc] bg-white p-3"
+                >
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface-variant"
+                      aria-hidden="true"
+                    >
+                      apartment
+                    </span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-[#b8b4a8]"
+                      aria-hidden="true"
+                    >
+                      radio_button_unchecked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Admin
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="admin"
+                    disabled
+                    className="sr-only"
+                  />
+                </label>
+
+                <label
+                  aria-disabled="true"
+                  title="Super Admin accounts are assigned by ScholarPath."
+                  className="flex cursor-not-allowed flex-col rounded-lg border border-[#e3e1dc] bg-white p-3"
+                >
+                  <span className="flex items-start justify-between">
+                    <span
+                      className="material-symbols-outlined text-[22px] text-on-surface-variant"
+                      aria-hidden="true"
+                    >
+                      admin_panel_settings
+                    </span>
+                    <span
+                      className="material-symbols-outlined text-[18px] text-[#b8b4a8]"
+                      aria-hidden="true"
+                    >
+                      radio_button_unchecked
+                    </span>
+                  </span>
+                  <span className="mt-2 font-body-sm text-body-sm font-semibold text-on-surface">
+                    Super-Admin
+                  </span>
+                  <input
+                    type="radio"
+                    name="account_role"
+                    value="super_admin"
+                    disabled
+                    className="sr-only"
+                  />
+                </label>
+              </div>
+              <p className="mt-2 font-body-sm text-body-sm text-[#8a887f]">
+                Admin and Super Admin roles are assigned by ScholarPath. Public
+                sign-up creates an applicant account.
+              </p>
+            </div>
+
+            {/* Federated sign-up */}
+            <div className="mb-5 flex flex-col gap-2.5">
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white px-4 py-2.5 font-body-sm text-body-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low active:scale-[0.99]"
+              >
+                <GoogleIcon />
+                <span>Continue with Google</span>
+              </button>
+              <button
+                type="button"
+                className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[#e3e1dc] bg-white px-4 py-2.5 font-body-sm text-body-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low active:scale-[0.99]"
+              >
+                <MicrosoftIcon />
+                <span>Continue with Microsoft</span>
+              </button>
+            </div>
+
+            {/* Divider */}
+            <div className="relative mb-5 flex items-center justify-center">
+              <div className="h-px w-full bg-surface-container" />
+              <span className="absolute bg-surface-container-lowest px-3 font-label-sm text-[11px] font-medium tracking-[0.08em] text-[#8a887f] uppercase">
+                Or continue with email
+              </span>
             </div>
 
             {/* Registration form: same fields, same names, same handler */}

@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 
 import { authClient } from "@/lib/auth-client"
+import { frontendCallbackURL } from "@/lib/auth-callback"
 
 // Client wrapper for the sign-up form.
 //
@@ -69,7 +70,9 @@ export function SignUpForm({
         password,
         fieldOfStudy: fieldOfStudy || undefined,
         deadlineAlerts,
-          callbackURL: "/verify-email",
+        // Better Auth redirects to this URL verbatim after verification. It
+        // must be absolute so the browser lands on the web app, not the API.
+        callbackURL: frontendCallbackURL("/verify-email?verified=1"),
       })
 
       if (signUpError) {

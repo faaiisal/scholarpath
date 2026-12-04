@@ -11,6 +11,16 @@ export default defineConfig({
   // Next's tsconfig uses `jsx: preserve`; the React plugin supplies the
   // transform needed to import page components in tests.
   plugins: [react()],
-  test: { environment: "node" },
+  test: {
+    environment: "node",
+    exclude: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/.next/**",
+      "**/.open-next/**",
+      "**/standalone/**",
+    ],
+  },
   resolve: { alias: { "@": here } },
 });

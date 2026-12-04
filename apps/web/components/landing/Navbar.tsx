@@ -9,14 +9,39 @@ import { ChevronDown, LogOut, Menu, UserRound, X } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { authClient } from "@/lib/auth-client"
+import { getAuthenticatedAccount } from "@/lib/auth-state"
 import logo from "@/app/assets/scholarpath-Logo.png"
 
-const navLinks = [
+const publicLinks = [
   { href: "/", label: "Home" },
   { href: "/#scholarships", label: "Scholarships" },
   { href: "/#universities", label: "Universities" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#about", label: "About" },
+]
+
+const applicantLinks = [
+  { href: "/dashboard", label: "Applicant Dashboard" },
+  { href: "/profile", label: "My Profile" },
+  { href: "/education", label: "Education" },
+  { href: "/applications", label: "My Applications" },
+  { href: "/documents", label: "My Documents" },
+]
+
+const adminLinks = [
+  { href: "/admin/dashboard", label: "Admin Dashboard" },
+  { href: "/admin/applicants", label: "Applicants" },
+  { href: "/admin/applications", label: "Applications" },
+  { href: "/admin/documents", label: "Document Review" },
+]
+
+const superAdminLinks = [
+  { href: "/admin/dashboard", label: "Admin Dashboard" },
+  { href: "/admin/applicants", label: "Applicant Management" },
+  { href: "/admin/admins", label: "Admin Management" },
+  { href: "/admin/permissions", label: "Permission Management" },
+  { href: "/admin/audit", label: "Audit Logs" },
+  { href: "/admin/settings", label: "Platform Settings" },
 ]
 
 export function Navbar() {
@@ -26,22 +51,40 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
-  // Reads the current session from the API server (apps/server). While it is
-  // loading the logged-out chrome is shown, which matches the landing design.
   const { data: session } = authClient.useSession()
   const user = session?.user
+  const [permissions, setPermissions] = useState<string[]>([])
+  const [permissionsLoaded, setPermissionsLoaded] = useState(false)
+
+  // Fetch effective permissions for permission-based navigation.
+  // Falls back to role-based navigation if the call fails.
+  useEffect(() => {
+    if (!user) return
+    fetch(`${typeof window !== "undefined" ? window.location.origin : ""}/api/me/permissions`, {
+      credentials: "include",
+      cache: "no-store",
+    })
+      .then(async (res) => {
+        if (!res.ok) return []
+        const body = await res.json()
+        return body.permissions ?? []
+      })
+      .then((perms) => {
+        setPermissions(perms)
+        setPermissionsLoaded(true)
+      })
+      .catch(() => {
+        setPermissionsLoaded(true)
+      })
+  }, [user])
 
   useEffect(() => {
-    if (!menuOpen) {
-      return
-    }
-
+    if (!menuOpen) return
     function onPointerDown(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setMenuOpen(false)
       }
     }
-
     document.addEventListener("mousedown", onPointerDown)
     return () => document.removeEventListener("mousedown", onPointerDown)
   }, [menuOpen])
@@ -50,10 +93,31 @@ export function Navbar() {
     setMenuOpen(false)
     setOpen(false)
     await authClient.signOut()
+    router.push("/sign-in")
     router.refresh()
   }
 
   const initial = (user?.name ?? user?.email ?? "?").trim().charAt(0).toUpperCase()
+
+  const isApplicant = user?.role === "applicant"
+  const isAdmin = user?.role === "admin"
+  const isSuperAdmin = user?.role === "super_admin"
+
+  const roleLinks = isSuperAdmin
+    ? superAdminLinks
+    : isAdmin
+      ? adminLinks.filter((l) => {
+          // Permission-gated admin links
+          if (l.label === "Applicants") return permissions.includes("applicants.read")
+          if (l.label === "Applications")
+            return permissions.includes("applications.read")
+          if (l.label === "Document Review")
+            return permissions.includes("documents.review")
+          return true
+        })
+      : isApplicant
+        ? applicantLinks
+        : []
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-container-high bg-surface-container-lowest/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
@@ -64,7 +128,25 @@ export function Navbar() {
           </Link>
 
           <nav className="hidden items-center gap-space-sm md:flex" aria-label="Main">
-            {navLinks.map((link) => {
+            {publicLinks.map((link) => {
+              const active = link.href === pathname
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "whitespace-nowrap rounded-full px-space-md py-space-xs transition-colors",
+                    active
+                      ? "bg-surface-container-low font-title-md text-title-md text-on-surface"
+                      : "font-body-md text-body-md text-on-surface-variant hover:text-on-surface"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+            {roleLinks.map((link) => {
               const active = link.href === pathname
               return (
                 <Link
@@ -101,6 +183,9 @@ export function Navbar() {
                 <span className="max-w-[9rem] truncate font-title-md text-title-md text-on-surface">
                   {user.name}
                 </span>
+                <span className="ml-1 truncate font-body-sm text-body-sm text-[#6c5e00]">
+                  ({user.role})
+                </span>
                 <ChevronDown
                   className={cn("size-4 text-on-surface-variant transition-transform", menuOpen && "rotate-180")}
                   aria-hidden="true"
@@ -115,11 +200,14 @@ export function Navbar() {
                   <div className="border-b border-surface-container-high px-4 py-3">
                     <p className="truncate font-title-md text-title-md text-on-surface">{user.name}</p>
                     <p className="truncate font-body-sm text-body-sm text-[#5f5e5e]">{user.email}</p>
-                    {user.fieldOfStudy ? (
-                      <p className="mt-1 truncate font-label-sm text-label-sm text-[#5f5e5e]">
-                        {user.fieldOfStudy}
+                    <p className="mt-1 truncate font-label-sm text-label-sm text-[#5f5e5e]">
+                      Role: {user.role}
+                    </p>
+                    {user.accountStatus && user.accountStatus !== "active" && (
+                      <p className="mt-1 truncate font-label-sm text-label-sm text-[#b85e00]">
+                        Status: {user.accountStatus}
                       </p>
-                    ) : null}
+                    )}
                   </div>
                   <button
                     type="button"
@@ -176,7 +264,26 @@ export function Navbar() {
         )}
       >
         <nav className="flex flex-col gap-space-xs px-margin py-space-md" aria-label="Mobile">
-          {navLinks.map((link) => {
+          {publicLinks.map((link) => {
+            const active = link.href === pathname
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "rounded-full px-space-md py-space-sm font-body-md text-body-md whitespace-nowrap transition-colors",
+                  active
+                    ? "bg-surface-container-low text-on-surface"
+                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+                )}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
+          {roleLinks.map((link) => {
             const active = link.href === pathname
             return (
               <Link
@@ -205,6 +312,9 @@ export function Navbar() {
                   <div className="min-w-0">
                     <p className="truncate font-title-md text-title-md text-on-surface">{user.name}</p>
                     <p className="truncate font-body-sm text-body-sm text-[#5f5e5e]">{user.email}</p>
+                    <p className="mt-1 truncate font-label-sm text-label-sm text-[#6c5e00]">
+                      Role: {user.role}
+                    </p>
                   </div>
                 </div>
                 <button

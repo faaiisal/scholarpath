@@ -69,7 +69,7 @@ export function SignUpForm({
         password,
         fieldOfStudy: fieldOfStudy || undefined,
         deadlineAlerts,
-        callbackURL: "/",
+          callbackURL: "/verify-email",
       })
 
       if (signUpError) {
@@ -77,8 +77,9 @@ export function SignUpForm({
         return
       }
 
-      // Account created and a session was established; go to the home page.
-      router.push("/")
+      // Public registration creates a pending-verification applicant. The
+      // verification page explains the required next step.
+      router.push("/verify-email")
       router.refresh()
     } catch {
       setError("We could not reach the server. Please check your connection and try again.")

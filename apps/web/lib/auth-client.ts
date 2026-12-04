@@ -39,6 +39,8 @@ export const authClient = createAuthClient({
       user: {
         fieldOfStudy: { type: "string", required: false },
         deadlineAlerts: { type: "boolean", required: false },
+        role: { type: "string", required: false },
+        accountStatus: { type: "string", required: false },
       },
     }),
   ],

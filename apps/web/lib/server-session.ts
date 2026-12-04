@@ -12,6 +12,12 @@ export interface SessionUser {
   id: string;
   email?: string;
   name?: string;
+  role?: "applicant" | "admin" | "super_admin";
+  accountStatus?:
+    | "pending_verification"
+    | "active"
+    | "suspended"
+    | "deactivated";
 }
 
 export interface AuthSession {
@@ -60,7 +66,28 @@ export async function getSessionFromCookie(cookie: string | null): Promise<AuthS
     if (data && typeof data === "object" && "user" in data) {
       const user = (data as { user?: unknown }).user;
       if (user && typeof user === "object" && typeof (user as { id?: unknown }).id === "string") {
-        return { user: user as SessionUser };
+        const record = user as Record<string, unknown>;
+        const sessionUser: SessionUser = {
+          id: record.id as string,
+          email: typeof record.email === "string" ? record.email : undefined,
+          name: typeof record.name === "string" ? record.name : undefined,
+        };
+        if (
+          record.role === "applicant" ||
+          record.role === "admin" ||
+          record.role === "super_admin"
+        ) {
+          sessionUser.role = record.role;
+        }
+        if (
+          record.accountStatus === "pending_verification" ||
+          record.accountStatus === "active" ||
+          record.accountStatus === "suspended" ||
+          record.accountStatus === "deactivated"
+        ) {
+          sessionUser.accountStatus = record.accountStatus;
+        }
+        return { user: sessionUser };
       }
     }
     return null;

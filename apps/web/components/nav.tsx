@@ -10,7 +10,11 @@ const links = [
   { href: "/sources", label: "Sources & Audit" },
 ];
 
-export function Nav() {
+export function Nav({
+  role,
+}: {
+  role?: "applicant" | "admin" | "super_admin"
+}) {
   const pathname = usePathname();
   return (
     <nav className="border-b bg-background">
@@ -18,6 +22,15 @@ export function Nav() {
         <Link href="/" className="mr-2 text-sm font-bold tracking-tight">
           ScholarPath
         </Link>
+        {role ? (
+          <span className="rounded-md border px-2 py-1 text-xs text-muted-foreground">
+            {role === "super_admin"
+              ? "Super Admin"
+              : role === "admin"
+                ? "Admin"
+                : "Applicant"}
+          </span>
+        ) : null}
         {links.map((l) => (
           <Link
             key={l.href}

@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 
 import { authClient } from "@/lib/auth-client"
+import { getAuthenticatedAccount } from "@/lib/auth-state"
 
 // Client wrapper for the sign-in form.
 //
@@ -55,12 +56,30 @@ export function SignInForm({
       })
 
       if (signInError) {
-        setError(signInError.message ?? "Invalid email or password.")
+        const code = signInError.code?.toLowerCase() ?? ""
+        if (code.includes("email") && code.includes("verif")) {
+          setError("Please verify your email address before signing in.")
+        } else {
+          setError("Invalid email or password.")
+        }
         return
       }
 
-      // Signed in; go to the home page.
-      router.push("/")
+      const account = await getAuthenticatedAccount()
+      if (!account) {
+        setError("We could not verify your account state. Please sign in again.")
+        return
+      }
+      if (account.accountStatus === "pending_verification") {
+        router.push("/verify-email")
+      } else if (
+        account.accountStatus === "suspended" ||
+        account.accountStatus === "deactivated"
+      ) {
+        router.push("/account-status")
+      } else {
+        router.push("/")
+      }
       router.refresh()
     } catch {
       setError("We could not reach the server. Please check your connection and try again.")

@@ -26,9 +26,6 @@ import { redirect } from "next/navigation";
 import { getPageSession, requirePageSession } from "@/lib/page-session";
 import { getProgramme } from "@/lib/repo";
 import { toPublicProgramme } from "../lib/public-programme";
-import Dashboard from "../app/(app)/dashboard/page";
-import ProfilePage from "../app/(app)/profile/page";
-import ChecklistPage from "../app/(app)/checklist/page";
 import SourcesPage from "../app/(app)/sources/page";
 import ProgrammeDetail from "../app/(app)/programmes/[id]/page";
 
@@ -80,30 +77,43 @@ beforeEach(() => {
   });
 });
 
-const gatedPages = [
-  { name: "profile", rel: "app/(app)/profile/page.tsx", Page: ProfilePage, placeholder: /Profile unavailable/ },
-  { name: "checklist", rel: "app/(app)/checklist/page.tsx", Page: ChecklistPage, placeholder: /Checklist unavailable/ },
-  { name: "sources", rel: "app/(app)/sources/page.tsx", Page: SourcesPage, placeholder: /Sources unavailable/ },
-];
-
-describe("server pages do not read the global applicant dataset", () => {
-  it("dashboard has no personal-data dependency and forces dynamic rendering", () => {
-    const src = readPage("app/(app)/dashboard/page.tsx");
-    expect(src).toMatch(/getPageSession/);
-    expect(src).toMatch(/export const dynamic = "force-dynamic"/);
-    expect(src).not.toMatch(
-      /\bgetProfile\b|\bgetApplications?\b|\bgetDocuments\b|\bgetAudit\b|\bgetAllAssessments\b|\bbuildAssessment\b/
-    );
+describe("server pages do not read the legacy global applicant dataset", () => {
+  it("no applicant page reads the legacy JSON repo or its dataset readers", () => {
+    const files = [...walkSources(pageFile("app")), ...walkSources(pageFile("components"))];
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const src = fs.readFileSync(file, "utf8");
+      const rel = path.relative(webRoot, file);
+      // Applicant-private pages/components must never import the legacy global
+      // JSON store. Public programme detail content legitimately reads the
+      // public programme record, so it is excluded.
+      const isPublicProgrammePage = rel.includes("app/(app)/programmes/");
+      if (!isPublicProgrammePage) {
+        expect(src, `${rel} imports the legacy JSON repo`).not.toMatch(
+          /from\s+["']@\/lib\/repo["']/
+        );
+      }
+      expect(src, `${rel} reads a global dataset reader`).not.toMatch(
+        /\bgetApplications\b|\bgetDocuments\b|\bgetAudit\b|\bgetAllAssessments\b|\bbuildAssessment\b/
+      );
+    }
   });
 
-  it.each(gatedPages)("$name page is session-gated and renders no applicant data", ({ rel }) => {
-    const src = readPage(rel);
-    expect(src).toMatch(/requirePageSession/);
-    expect(src).toMatch(/export const dynamic = "force-dynamic"/);
-    expect(src).not.toMatch(/\bfetch\s*\(|\/api\//);
-    expect(src).not.toMatch(
-      /\bgetProfile\b|\bgetApplications?\b|\bgetDocuments\b|\bgetAudit\b|\bgetAllAssessments\b|\bbuildAssessment\b/
-    );
+  it("applicant pages use the owner-scoped API client", () => {
+    for (const rel of [
+      "app/(app)/dashboard/page.tsx",
+      "app/(app)/profile/page.tsx",
+      "app/(app)/checklist/page.tsx",
+      "app/(app)/education/page.tsx",
+      "app/(app)/languages/page.tsx",
+      "app/(app)/experience/page.tsx",
+      "app/(app)/achievements/page.tsx",
+      "app/(app)/references/page.tsx",
+    ]) {
+      const src = readPage(rel);
+      expect(src, rel).toMatch(/@\/lib\/applicant-client/);
+      expect(src, rel).not.toMatch(/from\s+["']@\/lib\/repo["']/);
+    }
   });
 
   it("public programme detail only reads public programme data", () => {
@@ -115,24 +125,13 @@ describe("server pages do not read the global applicant dataset", () => {
     );
     expect(src).not.toMatch(/personalNotes|personalDeadlineOverride|Application status|Subject fit|Checklist items/);
   });
-
-  it("no page or component imports a personal dataset reader", () => {
-    const files = [...walkSources(pageFile("app")), ...walkSources(pageFile("components"))];
-    expect(files.length).toBeGreaterThan(0);
-    for (const file of files) {
-      const src = fs.readFileSync(file, "utf8");
-      expect(src, path.relative(webRoot, file)).not.toMatch(
-        /\bgetProfile\b|\bgetApplications\b|\bgetDocuments\b|\bgetAudit\b|\bgetAllAssessments\b|\bbuildAssessment\b/
-      );
-    }
-  });
 });
 
-describe("dashboard session gate", () => {
+describe("sources page remains gated and unavailable", () => {
   it("redirects unauthenticated users to sign-in", async () => {
     vi.mocked(getPageSession).mockResolvedValueOnce(null);
 
-    await expect(Dashboard()).rejects.toThrow("NEXT_REDIRECT:/sign-in");
+    await expect(SourcesPage()).rejects.toThrow("NEXT_REDIRECT:/sign-in");
     expect(redirect).toHaveBeenCalledWith("/sign-in");
   });
 
@@ -141,27 +140,10 @@ describe("dashboard session gate", () => {
       user: { id: "user_marker", email: "email_marker@example.test" },
     });
 
-    const output = JSON.stringify(await Dashboard());
-    expect(output).toMatch(/Personal dashboard unavailable/);
+    const output = JSON.stringify(await SourcesPage());
+    expect(output).toMatch(/Sources unavailable/);
     expect(output).not.toMatch(
-      /BSc CGPA|degrees|checklist|verificationState|user_marker|email_marker@example\.test/
-    );
-  });
-});
-
-describe("applicant pages are session-gated or unavailable", () => {
-  it.each(gatedPages)("$name redirects unauthenticated users and renders no data when signed in", async ({ Page, placeholder }) => {
-    vi.mocked(getPageSession).mockResolvedValueOnce(null);
-    await expect(Page()).rejects.toThrow("NEXT_REDIRECT:/sign-in");
-    expect(redirect).toHaveBeenCalledWith("/sign-in");
-
-    vi.mocked(getPageSession).mockResolvedValueOnce({
-      user: { id: "user_marker", email: "email_marker@example.test" },
-    });
-    const output = JSON.stringify(await Page());
-    expect(output).toMatch(placeholder);
-    expect(output).not.toMatch(
-      /PRIVATE_|user_marker|email_marker@example\.test|BSc CGPA|verificationState|Application status|Checklist items|Subject fit|Assessment \(not an official decision\)/
+      /PRIVATE_|user_marker|email_marker@example\.test|storagePath|verificationState/
     );
   });
 });

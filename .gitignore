@@ -15,7 +15,12 @@ coverage
 
 # next.js
 .next/
+apps/web/.next/
 out/
+
+# opennext cloudflare output
+.open-next/
+apps/web/.open-next/
 
 # production
 build

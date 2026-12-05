@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#6c5e00","error":"#ba1a1a","secondary-container":"#e2dfde","inverse-surface":"#303031","tertiary":"#006c48","outline-variant":"#cec7ab","on-primary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#e3e2e2","surface-container-high":"#e9e8e7","surface-container-low":"#f5f3f3","inverse-on-surface":"#f2f0f0","surface-container":"#efeded","primary-fixed":"#ffe327","on-error":"#ffffff","tertiary-fixed-dim":"#78d9aa","secondary":"#5f5e5e","on-surface":"#1b1c1c","tertiary-container":"#8aecbb","primary":"#6c5e00","on-background":"#1b1c1c","background":"#fbf9f9","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-primary-container":"#6b5e00","surface-bright":"#fbf9f9","secondary-fixed-dim":"#c8c6c5","on-primary-fixed-variant":"#514700","on-tertiary":"#ffffff","on-surface-variant":"#4b4732","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","outline":"#7d775f","tertiary-fixed":"#94f6c4","surface-dim":"#dbdad9","on-secondary-fixed-variant":"#474746","on-tertiary-container":"#006c48","on-tertiary-fixed":"#002113","on-primary-fixed":"#211c00","surface":"#fbf9f9","primary-fixed-dim":"#e1c700","on-secondary-fixed":"#1c1b1b","inverse-primary":"#e1c700","primary-container":"#f5d90a","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#005236","surface-variant":"#e3e2e2"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-tablet":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem",gutter:"1.25rem","gutter-desktop":"1.5rem","margin-desktop":"2rem",margin:"1rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"title-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["15px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center gap-space-sm"><img alt="ScholarPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD5RF4azfN9etyV0C6Ef5VjeaQiTHu4QVocZ7Y4qF8huv7c9GQ5oq4aoDFJHvPj7fiQbNFCReShLUnkGRhoAG2TJ2pr-r5orKBniURHDsIQpyVMRn7bogKxbs3NrQk7DA92QNgJj0y4Mip2F9idYQIKCf_aVQNbQNTt4g8oE2VRvcQoCtABjWxkrRdUtSChl__jOlgCdW4htpnns1EGyTx0osZyuRo8JLVCVwozBCp6"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface">ScholarPath</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MAIN</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="dashboard-overview" href="#"><span class="font-body-sm text-body-sm">Overview</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="explore-scholarships" href="#"><span class="font-body-sm text-body-sm">Explore Scholarships</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">1.2k</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-shortlist" href="#"><span class="font-body-sm text-body-sm">My Shortlist</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">18</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-applications" href="#"><span class="font-body-sm text-body-sm">My Applications</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="deadlines" href="#"><span class="font-body-sm text-body-sm">Deadlines</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">4</span></a></nav></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary"><span>SCHOLARSHIP PROGRAMMES</span><span class="material-symbols-outlined text-[16px]">expand_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="erasmus-mundus" href="#"><span class="font-body-sm text-body-sm">Erasmus Mundus</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">EMJMD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="daad-germany" href="#"><span class="font-body-sm text-body-sm">DAAD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="commonwealth" href="#"><span class="font-body-sm text-body-sm">Commonwealth</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stipendium-hungaricum" href="#"><span class="font-body-sm text-body-sm">Stipendium Hungaricum</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="australia-awards" href="#"><span class="font-body-sm text-body-sm">Australia Awards</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="gks-korea" href="#"><span class="font-body-sm text-body-sm">Global Korea (GKS)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="mext-japan" href="#"><span class="font-body-sm text-body-sm">MEXT Japan</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="chevening" href="#"><span class="font-body-sm text-body-sm">Chevening</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="csc-china" href="#"><span class="font-body-sm text-body-sm">Chinese Govt (CSC)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="other-scholarships" href="#"><span class="font-body-sm text-body-sm">Other Scholarships</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MY ACADEMIC PROFILE</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="personal-information" href="#"><span class="font-body-sm text-body-sm">Personal Information</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="degrees-and-qualifications" href="#"><span class="font-body-sm text-body-sm">Degrees &amp; Qualifications</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcript-and-courses" href="#"><span class="font-body-sm text-body-sm">Transcript &amp; Courses</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="profile-match-ai" href="#"><span class="font-body-sm text-body-sm">Profile Match (AI)</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="english-proficiency" href="#"><span class="font-body-sm text-body-sm">English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">DOCUMENTS &amp; APPLICATIONS</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="all-documents" href="#"><span class="font-body-sm text-body-sm">All Documents</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="consortium-dossier-export-and-final-review-scholarpath" href="#"><span class="font-body-sm text-body-sm">Consortium Dossier &amp; Review</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="interactive-sop-editor-and-ai-rubric-scorer-scholarpath" href="#"><span class="font-body-sm text-body-sm">SOP Editor &amp; AI Rubric</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="referee-management-and-lor-nudge-hub" href="#"><span class="font-body-sm text-body-sm">Referee Management &amp; LOR Nudge Hub</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">Active</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="interview-tracker-and-technical-assessment" href="#"><span class="font-body-sm text-body-sm">Interview Tracker</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">Stage 7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="live-oral-defense-room" href="#"><span class="font-body-sm text-body-sm">Live Oral Defense Room</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>DEAI Live</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stage-8-scholarship-award-selection-result-hub" href="#"><span class="font-body-sm text-body-sm">Stage 8: Award &amp; Selection Result Hub</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">New</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcripts-and-degrees" href="#"><span class="font-body-sm text-body-sm">Transcripts &amp; Degrees</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="cv-and-sop-vault" href="#"><span class="font-body-sm text-body-sm">CV &amp; SOP Vault</span></a></nav></div><div class="space-y-space-xs pb-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">ACCOUNT</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="settings" href="#"><span class="font-body-sm text-body-sm">Settings</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="font-body-sm text-body-sm">Help &amp; Support</span></a></nav></div></div><div class="p-space-sm bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] m-space-xs rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/><div class="min-w-0"><p class="font-title-md text-title-md truncate text-on-surface leading-tight">Faisal Ahmed</p><p class="font-label-sm text-label-sm text-secondary truncate">Master's Applicant (2027–2028)</p></div></div><button class="text-secondary hover:text-on-surface transition-colors p-1" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface">Scholarship Decisions &amp; Results</span><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Intake 2027–2028</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary rounded-xl pl-10 pr-12 py-2 font-body-sm text-body-sm outline-none focus:ring-1 focus:ring-inverse-surface" placeholder="Search 1,200+ scholarships, Erasmus programmes, universities..." type="text"/><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">⌘K</div></div></div><div class="flex items-center gap-space-md"><button class="relative p-1.5 text-secondary hover:text-on-surface transition-colors rounded-full" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">verified</span><span>Verified</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive & State Controller Script -->
+<script>
+    function toggleChecklistItem(el) {
+      const checkbox = el.querySelector('input[type="checkbox"]');
+      const title = el.querySelector('.item-title');
+      const badge = el.querySelector('.item-status');
+      if (checkbox) {
+        checkbox.checked = !checkbox.checked;
+        if (checkbox.checked) {
+          title.classList.add('line-through', 'text-secondary');
+          badge.textContent = 'Purchased';
+          badge.className = 'item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold';
+        } else {
+          title.classList.remove('line-through', 'text-secondary');
+          badge.textContent = 'Pending';
+          badge.className = 'item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium';
+        }
+      }
+    }
+
+    function filterRetailer(tierId) {
+      const buttons = document.querySelectorAll('.retailer-tab-btn');
+      const cards = document.querySelectorAll('.retailer-card');
+      buttons.forEach(b => {
+        b.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'font-semibold');
+        b.classList.add('bg-surface-container-low', 'text-secondary');
+      });
+      const activeBtn = document.getElementById('tab-' + tierId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-surface-container-low', 'text-secondary');
+        activeBtn.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'font-semibold');
+      }
+      cards.forEach(c => {
+        if (tierId === 'all' || c.dataset.tier === tierId) {
+          c.style.display = 'flex';
+        } else {
+          c.style.display = 'none';
+        }
+      });
+    }
+  </script>
+<!-- Main Content Canvas -->
+<div class="px-margin-desktop py-space-lg space-y-space-xl">
+<!-- 1. Breadcrumb, Header & Action Bar -->
+<div class="flex flex-col gap-space-md">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-md text-label-md text-secondary">
+<a class="hover:text-on-surface transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-on-surface transition-colors" href="#">Relocation Hub</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-on-surface transition-colors" href="#">Stage 9: Onboarding</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Finnish Winter Gear Shopping Guide</span>
+</nav>
+<!-- Header Title & Subtitle + Action CTA Row -->
+<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-4xl">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold mb-1">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span>
+<span>Otaniemi &amp; Helsinki Region Survival Protocols</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+            Finnish Winter Gear &amp; Sub-Zero Procurement Guide
+          </h1>
+<p class="font-body-lg text-body-lg text-secondary">
+            Strategic local purchasing playbook for Erasmus Mundus scholar <strong class="text-on-surface font-semibold">Faisal Ahmed</strong>. Avoid 12kg airline overweight fees on your August flight to Helsinki-Vantaa by buying high-grade thermal gear locally before temperatures drop into sub-zero Baltic sea chills (-5°C to -25°C).
+          </p>
+</div>
+<!-- Quick Primary Actions -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0 self-start">
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-95 transition-all font-label-md text-label-md font-semibold shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Plan (.PDF)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface hover:opacity-90 transition-all font-label-md text-label-md font-semibold shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">route</span>
+<span>HSL Transit Overlay</span>
+</button>
+<button class="inline-flex items-center gap-1.5 p-2.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. Top Telemetry Metrics Ribbon (4 Cards Bento) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Budget Target -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Target Budget</span>
+<span class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">€350 – €550</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Funded via €1,000 upfront EACEA installation grant; eliminates €160+ airline excess baggage.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container w-[45%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">45% of Grant</span>
+</div>
+</div>
+<!-- Card 2: Wind Chill & Temperature -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Temp Rating Tested</span>
+<span class="w-8 h-8 rounded-full bg-tertiary-container/30 flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">severe_cold</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">-5°C to -25°C</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Calibrated for Otaniemi peninsula sea winds &amp; humid Gulf of Finland maritime freezing drafts.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs inline-flex items-center gap-1.5 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Nordic ISO Standards Met</span>
+</div>
+</div>
+<!-- Card 3: Student Card Frank Discounts -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Frank App Status</span>
+<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">10% – 15% Off</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Valid via AYY / Frank Student Digital Pass across Stadium, Partioaitta &amp; selected thrift hubs.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>AYY Student Union Card Verified</span>
+</div>
+</div>
+<!-- Card 4: Timing Window -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Optimal Window</span>
+<span class="w-8 h-8 rounded-full bg-error-container/40 flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Sep 15 – Oct 30</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Pre-freeze replenishment phase. Prevents November size depletion &amp; harsh cold snaps.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs inline-flex items-center gap-1 text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">alarm</span>
+<span>48 Days Until First Ground Frost</span>
+</div>
+</div>
+</div>
+<!-- 3. Key Editorial Callout: Luggage Strategy vs Local Procurement -->
+<div class="rounded-xl bg-surface-container-low p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">luggage</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-title-lg text-title-lg text-on-surface">The "Buy in Helsinki" Weight Arbitrage Logic</h2>
+<p class="font-body-md text-body-md text-secondary max-w-3xl">
+            Heavy arctic parkas and snow boots weigh 6.5kg–9kg combined, taking up 40% of standard 23kg airline luggage allowances. Non-Nordic winter coats purchased in sub-tropical climates typically fail Finnish wind-chill &amp; slush testings. Procuring authentic Nordic gear locally in Espoo/Helsinki with student status guarantees tested materials while freeing luggage space for thesis credentials, academic certificates, and personal effects.
+          </p>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">-12.4 kg Saved</span>
+<span class="font-label-sm text-label-sm text-secondary">Average flight baggage load reduction</span>
+</div>
+</div>
+<!-- 4. Interactive Retailer Matrix: 3 Sourcing Channels -->
+<div class="space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Helsinki &amp; Espoo Retail Sourcing Matrix</h2>
+<p class="font-body-sm text-body-sm text-secondary">Select between performance-grade technical specialists, high-volume hypermarkets, and authentic Nordic second-hand thrift stores.</p>
+</div>
+<!-- Channel Filters -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container-low self-start">
+<button class="retailer-tab-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-inverse-surface text-inverse-on-surface font-semibold transition-all" id="tab-all" onclick="filterRetailer('all')">All Sourcing (3)</button>
+<button class="retailer-tab-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-secondary hover:text-on-surface transition-all" id="tab-tier-1" onclick="filterRetailer('tier-1')">Tier 1: Technical</button>
+<button class="retailer-tab-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-secondary hover:text-on-surface transition-all" id="tab-tier-2" onclick="filterRetailer('tier-2')">Tier 2: Hypermarkets</button>
+<button class="retailer-tab-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-secondary hover:text-on-surface transition-all" id="tab-tier-3" onclick="filterRetailer('tier-3')">Tier 3: Vintage Thrift</button>
+</div>
+</div>
+<!-- 3-Tier Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Tier 1 Card -->
+<div class="retailer-card rounded-xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm space-y-space-md hover:shadow-md transition-shadow" data-tier="tier-1">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface font-semibold">Tier 1 • High Performance</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">€€€</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Technical &amp; Outdoor Specialists</h3>
+<p class="font-body-sm text-body-sm text-secondary">Partioaitta &amp; Scandinavian Outdoor</p>
+</div>
+<div class="h-36 rounded-lg overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="A clean modern Scandinavian outdoor gear store interior in Helsinki with racks of premium dark green and navy arctic jackets and warm timber shelves displaying technical snow boots and backpacks under gentle Nordic morning light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyjNNytG5_98Xs5Y635GBCaJMxmFjzi5Q6SbT6pySEDUwckQXGEMM5lwXrmbDOKU28f1MlEEe6RTtSvaOR7LUYO5FjLI6gFj8urS5BobNgEko4CxmBG7d88hfxORLcntS8YZYdQwZclNFHA9-VyMyotKTNl1XwfNJyQZBV5JawUJQwsBz6XRa5ar69EuaQHtwh2TXYKG-vCAJLBUq3VJgg8T9WPIOrXbr2Kl4ui1k')"></div>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">
+                Yrjönkatu &amp; Ainoa Mall
+              </div>
+</div>
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Prime Target:</strong> Sub-zero down parkas (-25°C) &amp; Vibram Arctic Grip boots</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Key Brands:</strong> Fjällräven, Haglöfs, Icebug, Helly Hansen</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Student Privilege:</strong> 10% Frank App Discount at check-out</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Transit from Otaniemi</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">5 mins via Metro (Tapiola)</span>
+</div>
+</div>
+</div>
+<!-- Tier 2 Card -->
+<div class="retailer-card rounded-xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm space-y-space-md hover:shadow-md transition-shadow" data-tier="tier-2">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Tier 2 • Value Champion</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">€ – €€</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Nordic Department Stores &amp; Outlets</h3>
+<p class="font-body-sm text-body-sm text-secondary">Prisma, Tokmanni &amp; Stadium Outlet</p>
+</div>
+<div class="h-36 rounded-lg overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="A spacious Finnish hypermarket department display in Prisma Sello showing shelves of warm wool socks, thermal fleeces, winter beanies, and pedestrian safety reflectors illuminated by crisp functional Scandinavian store lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtzdmcuPDKRAyFaCMzSVmVDfay63TmR2J6jteVGRj03E7DVnMNpi-mt6EUuMHYvoFdF24JugnAh-hfjEQflGGaz0f_Y1URrruiqV40E98PTYv4UE-vDFU-wh7_GnIvmISbnHQMOgZ6wKwes9L469mJb4quYFbZ9NmsGJ-KwZPHGeE2vH0spzYi6OAa3GH_krmNKTyweRUyghs_Q3bYstPbNkcluuBUrU7xGBeKdUw')"></div>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">
+                Prisma Sello &amp; Kaari
+              </div>
+</div>
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Prime Target:</strong> Thermal fleeces, wool socks, cleats (liukuesteet)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Key Brands:</strong> House Merino, Everest, Luhta, Icepeak</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Pricing Reality:</strong> 40-60% lower than technical boutiques</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Transit from Otaniemi</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">12 mins (Light Rail 15)</span>
+</div>
+</div>
+</div>
+<!-- Tier 3 Card -->
+<div class="retailer-card rounded-xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm space-y-space-md hover:shadow-md transition-shadow" data-tier="tier-3">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container font-semibold">Tier 3 • Sustainable &amp; Eco</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">€</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Nordic Thrift &amp; Vintage Chains</h3>
+<p class="font-body-sm text-body-sm text-secondary">UFF, Fida &amp; Kierrätyskeskus</p>
+</div>
+<div class="h-36 rounded-lg overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="Chic Nordic second-hand boutique in Kamppi Helsinki with racks of heavyweight Icelandic pure wool knitted sweaters, wool scarves, and vintage winter coats under warm ambient museum lights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWhLd4MkWTRRa2o2o4cJEpyHknk89q3AhfNzoGcwW76_iHF3NiBqtgo6geZgaTX5rLMvafIh3_CflPYlLIeEidoMmEkWUDmFMPfwrAbtX4aj_5OxOyPHdKZ6tZreO-gBiCD0EQtXSIQ3XsUKsGmc1IqfV6COl39PmSIFeXXqLSk61kjCEDJ0unopXpVsi5gvmw8fLOnL2uU9ETKMRkPTTfvT0_d6MyjRhutwgRpe0')"></div>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">
+                Kamppi &amp; Nihtisilta Espoo
+              </div>
+</div>
+<div class="space-y-space-xs pt-1">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Prime Target:</strong> 100% Scandinavian wool knitwear (Islanninvillapaita)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Price Spectrum:</strong> Heavy pure wool knits for €15 – €35</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span><strong>Pro-Tip:</strong> Special €1 – €4 clearance campaign weeks every season</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Transit from Otaniemi</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">11 mins via Metro (Kamppi)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. 4-Pillar Comprehensive Checklist & Price Allocator -->
+<div class="space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">4-Pillar Sub-Zero Survival Checklist</h2>
+<p class="font-body-sm text-body-sm text-secondary">Click any item to mark completed. Sourced prices calculated based on current Helsinki student benchmarks.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-secondary">Checklist Completion:</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">0 / 8 Acquired</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Pillar A: Outerwear -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">shower</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Pillar A: Outer Parka Shield</h3>
+<p class="font-label-sm text-label-sm text-secondary">Water column &gt; 10,000mm &amp; wind-stop shell</p>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">€140 – €220</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Item 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Everest Parka or Luhta Arctic Coat</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Synthetic filling / down blend with faux-fur storm tunnel hood. Protects against -25°C gusts on Otaniemi coastal bridge.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Recommended: Stadium / Sello</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €149</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Emergency Rain / Wind Shell (Hardshell)</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Thin 2.5-layer Gore-Tex packable jacket for autumn sleet (räntä) and wet snow transitions.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Recommended: Tokmanni / Prisma</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €39</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pillar B: Footwear & Black Ice Traction -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">hiking</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Pillar B: Footwear &amp; Ice Grip</h3>
+<p class="font-label-sm text-label-sm text-secondary">Insulated boots + Otaniemi black-ice defense</p>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">€85 – €140</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Item 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Pomar or Merrell Thermo Winter Boots</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">High-cut ankle support, waterproof membrane, and deep tread pattern. Crucial for freezing slush.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Recommended: Scandinavian Outdoor / Prisma</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €99</span>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Slip-on Shoe Spikes (Liukuesteet)</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Removable tungsten carbide ice spikes for rubber soles. Essential on Otaniemi campus walkways in January.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Clas Ohlson (Sello Mall)</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €14.90</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pillar C: Thermal Base & Mid-Layers -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Pillar C: 3-Layer Thermal Engine</h3>
+<p class="font-label-sm text-label-sm text-secondary">100% Merino wool &amp; Scandinavian knitwear</p>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">€70 – €110</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Item 5 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Merino Base Set (200–250 g/m²)</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Breathable top + long johns. Avoid synthetic cotton blends that trap perspiration and induce hypothermia.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Prisma House Merino Line</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €49.90</span>
+</div>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Second-Hand Icelandic Wool Sweater</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Pure Finnish or Icelandic virgin wool (Villapaita). Extremely warm mid-layer for lecture halls &amp; library.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">UFF Vintage Kamppi / Hakaniemi</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €24.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pillar D: Safety & Nordic Accessories -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Pillar D: Nordic Accessories &amp; Law</h3>
+<p class="font-label-sm text-label-sm text-secondary">Pedestrian law compliance &amp; dark winter wellbeing</p>
+</div>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">€45 – €75</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Item 7 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">CE Pedestrian Reflectors (Heijastin)</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5"><strong>MANDATORY by Finnish Road Traffic Act (Tieliikennelaki):</strong> Pedestrians must carry reflectors during darkness. Clip onto jacket zippers.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Prisma or Aalto Info Desk</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €4.50</span>
+</div>
+</div>
+</div>
+<!-- Item 8 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex items-start gap-space-sm" onclick="toggleChecklistItem(this)">
+<input class="mt-1 h-4 w-4 rounded accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<p class="item-title font-body-sm text-body-sm font-semibold text-on-surface truncate">Vitamin D3 (4000 IU) &amp; Fleece Beanie</p>
+<span class="item-status font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Essential for high-latitude winter lethargy (kaamos) with only 5.5 hours daylight in Dec–Jan.</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant">Yliopiston Apteekki (Tapiola)</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Est. €26.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. Otaniemi & Greater Helsinki Transit Routing Guide (3 Pre-mapped Itineraries) -->
+<div class="space-y-space-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Otaniemi Departure Routes for Gear Procurement</h2>
+<p class="font-body-sm text-body-sm text-secondary">Optimized HSL transit routes directly from Aalto University Metro Station (AB Zone).</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Route 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container/40 text-on-error-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">subway</span>
+<span>Metro Eastbound</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">11 Minutes</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Route 1: Kamppi &amp; Downtown</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Aalto University ➔ Kamppi Station. Step out directly into Kamppi Center for Partioaitta flagships, Stadium, and UFF vintage on Fredrikinkatu.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">place</span>
+<span class="text-secondary">Key Hub:</span>
+<span class="font-semibold truncate">Partioaitta Yrjönkatu (Downtown)</span>
+</div>
+</div>
+<!-- Route 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">subway</span>
+<span>Metro Westbound</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">2 Minutes (1 Stop)</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Route 2: Tapiola Ainoa Mall</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Aalto University ➔ Tapiola (Ainoa Shopping Center). Immediate indoor access to Stadium, Intersport, Stockmann, and Yliopiston Apteekki without braving the cold.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">place</span>
+<span class="text-secondary">Key Hub:</span>
+<span class="font-semibold truncate">Ainoa Mall (Level 2 Outdoor Wing)</span>
+</div>
+</div>
+<!-- Route 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">tram</span>
+<span>Light Rail 15</span>
+</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">12 Minutes</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Route 3: Sello Mall (Raide-Jokeri)</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Take the new teal high-speed tram direct from Maarinsolmu/Otaniemi to Leppävaara. Access Finland’s largest Prisma hypermarket and Clas Ohlson.
+            </p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">place</span>
+<span class="text-secondary">Key Hub:</span>
+<span class="font-semibold truncate">Prisma Sello (Open 24/7)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 7. Bottom Integration Bar / Action Footer -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Collaborate with your Otaniemi Student Buddy</h4>
+<p class="font-body-sm text-body-sm text-secondary">Share this list with Liisa Virtanen (AYY / ESN Aalto Peer Advisor) to coordinate your first weekend shopping trip.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share with Liisa</span>
+</button>
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-95 transition-all font-label-md text-label-md font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span>Set Oct 10 Reminder</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

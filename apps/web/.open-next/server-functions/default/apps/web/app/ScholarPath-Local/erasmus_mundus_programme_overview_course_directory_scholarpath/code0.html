@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#6c5e00","error":"#ba1a1a","secondary-container":"#e2dfde","inverse-surface":"#303031","tertiary":"#006c48","outline-variant":"#cec7ab","on-primary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#e3e2e2","surface-container-high":"#e9e8e7","surface-container-low":"#f5f3f3","inverse-on-surface":"#f2f0f0","surface-container":"#efeded","primary-fixed":"#ffe327","on-error":"#ffffff","tertiary-fixed-dim":"#78d9aa","secondary":"#5f5e5e","on-surface":"#1b1c1c","tertiary-container":"#8aecbb","primary":"#6c5e00","on-background":"#1b1c1c","background":"#fbf9f9","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-primary-container":"#6b5e00","surface-bright":"#fbf9f9","secondary-fixed-dim":"#c8c6c5","on-primary-fixed-variant":"#514700","on-tertiary":"#ffffff","on-surface-variant":"#4b4732","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","outline":"#7d775f","tertiary-fixed":"#94f6c4","surface-dim":"#dbdad9","on-secondary-fixed-variant":"#474746","on-tertiary-container":"#006c48","on-tertiary-fixed":"#002113","on-primary-fixed":"#211c00","surface":"#fbf9f9","primary-fixed-dim":"#e1c700","on-secondary-fixed":"#1c1b1b","inverse-primary":"#e1c700","primary-container":"#f5d90a","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#005236","surface-variant":"#e3e2e2"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-tablet":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem",gutter:"1.25rem","gutter-desktop":"1.5rem","margin-desktop":"2rem",margin:"1rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"title-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["15px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center gap-space-sm"><img alt="ScholarPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD5RF4azfN9etyV0C6Ef5VjeaQiTHu4QVocZ7Y4qF8huv7c9GQ5oq4aoDFJHvPj7fiQbNFCReShLUnkGRhoAG2TJ2pr-r5orKBniURHDsIQpyVMRn7bogKxbs3NrQk7DA92QNgJj0y4Mip2F9idYQIKCf_aVQNbQNTt4g8oE2VRvcQoCtABjWxkrRdUtSChl__jOlgCdW4htpnns1EGyTx0osZyuRo8JLVCVwozBCp6"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface">ScholarPath</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MAIN</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="dashboard-overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-sm text-body-sm">Overview</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="explore-scholarships" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">travel_explore</span><span class="font-body-sm text-body-sm">Explore Scholarships</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">1.2k</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-shortlist" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-sm text-body-sm">My Shortlist</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">18</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-applications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">assignment_turned_in</span><span class="font-body-sm text-body-sm">My Applications</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="deadlines" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">schedule</span><span class="font-body-sm text-body-sm">Deadlines</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">4</span></a></nav></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary"><span>SCHOLARSHIP PROGRAMMES</span><span class="material-symbols-outlined text-[16px]">expand_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="erasmus-mundus" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">public</span><span class="font-body-sm text-body-sm">Erasmus Mundus</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">EMJMD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="daad-germany" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm">DAAD</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="commonwealth" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">flag</span><span class="font-body-sm text-body-sm">Commonwealth</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stipendium-hungaricum" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">account_balance</span><span class="font-body-sm text-body-sm">Stipendium Hungaricum</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="australia-awards" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">award_star</span><span class="font-body-sm text-body-sm">Australia Awards</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="gks-korea" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">language</span><span class="font-body-sm text-body-sm">Global Korea (GKS)</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="mext-japan" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">stars</span><span class="font-body-sm text-body-sm">MEXT Japan</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="chevening" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">military_tech</span><span class="font-body-sm text-body-sm">Chevening</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="csc-china" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">local_library</span><span class="font-body-sm text-body-sm">Chinese Govt (CSC)</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="other-scholarships" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm">Other Scholarships</span></div></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MY ACADEMIC PROFILE</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="personal-information" href="#"><span class="material-symbols-outlined text-[18px]">person</span><span class="font-body-sm text-body-sm">Personal Information</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="degrees-and-qualifications" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-sm text-body-sm">Degrees &amp; Qualifications</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcript-and-courses" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-sm text-body-sm">Transcript &amp; Courses</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="profile-match-ai" href="#"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-body-sm text-body-sm">Profile Match (AI)</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="english-proficiency" href="#"><span class="material-symbols-outlined text-[18px]">record_voice_over</span><span class="font-body-sm text-body-sm">English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">DOCUMENTS</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="all-documents" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-body-sm text-body-sm">All Documents</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcripts-and-degrees" href="#"><span class="material-symbols-outlined text-[18px]">history_edu</span><span class="font-body-sm text-body-sm">Transcripts &amp; Degrees</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="cv-and-sop-vault" href="#"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-sm text-body-sm">CV &amp; SOP Vault</span></a></nav></div><div class="space-y-space-xs pb-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">ACCOUNT</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="material-symbols-outlined text-[18px]">help_center</span><span class="font-body-sm text-body-sm">Help &amp; Support</span></a></nav></div></div><div class="p-space-sm bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] m-space-xs rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/><div class="min-w-0"><p class="font-title-md text-title-md truncate text-on-surface leading-tight">Faisal Ahmed</p><p class="font-label-sm text-label-sm text-secondary truncate">Master's Applicant (2027–2028)</p></div></div><button class="text-secondary hover:text-on-surface transition-colors p-1" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface">Dashboard Overview</span><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Intake 2027–2028</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary rounded-xl pl-10 pr-12 py-2 font-body-sm text-body-sm outline-none focus:ring-1 focus:ring-inverse-surface" placeholder="Search 1,200+ scholarships, Erasmus programmes, universities..." type="text"/><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">⌘K</div></div></div><div class="flex items-center gap-space-md"><button class="relative p-1.5 text-secondary hover:text-on-surface transition-colors rounded-full" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">verified</span><span>Verified</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="p-space-lg space-y-space-lg max-w-[1520px] mx-auto w-full">
+<!-- 1. Breadcrumbs & Top Meta Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<nav class="flex items-center gap-2 font-label-md text-label-md text-secondary">
+<a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+          Home
+        </a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-on-surface transition-colors" href="#">Scholarship Programmes</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">Erasmus Mundus Joint Masters (EMJM)</span>
+</nav>
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+          Official EACEA Framework Partner Sync
+        </div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[15px]">event_available</span>
+          Intake 2027–2028 Open Window
+        </div>
+</div>
+</div>
+<!-- Header Hero Canvas & Quick Action Toolbar -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-xl shadow-sm space-y-space-md relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-gradient-to-br from-primary-container/20 to-transparent blur-2xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md relative z-10">
+<div class="max-w-4xl space-y-space-xs">
+<div class="inline-flex items-center gap-1.5 font-label-sm text-label-sm font-semibold tracking-wider text-secondary uppercase">
+<span class="material-symbols-outlined text-[16px] text-tertiary">public</span>
+            European Union Flagship Excellence Initiative
+          </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-none">
+            Erasmus Mundus Joint Masters <span class="text-secondary font-normal">(EMJM)</span>
+</h1>
+<p class="font-body-md text-body-md text-secondary leading-relaxed pt-1">
+            Distinguished European Commission-funded Master's programmes delivered by international university consortia across at least three European countries. Full scholarship packages cover 100% tuition, monthly stipends, travel, and worldwide health insurance.
+          </p>
+</div>
+<!-- Quick actions -->
+<div class="flex flex-wrap items-center gap-space-xs shrink-0">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" href="https://ec.europa.eu/programmes/erasmus-plus/opportunities/individuals/students/erasmus-mundus-joint-master-degrees_en" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            Official EACEA Catalogue
+          </a>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">compare_arrows</span>
+            Compare Shortlisted (<span class="font-semibold">2</span>)
+          </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+            EMJM 2027 Guide (PDF)
+          </button>
+<div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">checklist_rtl</span>
+            Coursework Pre-Audit: Active
+          </div>
+</div>
+</div>
+</div>
+<!-- 2. Funding Architecture & Strategic Pillars (4-card Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface">Full Institutional Grant</div>
+<div class="font-headline-md text-headline-md text-tertiary font-bold tracking-tight">€1,400 <span class="font-label-md text-label-md text-secondary font-normal">/ month</span></div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Tax-free living allowance guaranteed for up to 24 months (€33,600 total), plus 100% waiver of tuition, institutional charges, and laboratory fees directly disbursed to consortia.
+          </p>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+          Zero Institutional Out-of-Pocket
+        </div>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[22px]">swap_horizontal_circle</span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface">Multi-Country Mobility</div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">2 to 3 <span class="font-label-md text-label-md text-secondary font-normal">EU Nations</span></div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Mandatory integrated mobility track. Study semesters in distinct top European universities with accredited European Joint or Multiple Master's Degrees (120 ECTS).
+          </p>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">school</span>
+          Accredited Double / Joint Degrees
+        </div>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[22px]">flight_takeoff</span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface">Travel &amp; Installation</div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Up to €4,000 <span class="font-label-md text-label-md text-secondary font-normal">allowances</span></div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Up to €3,000 per academic year travel support plus a €1,000 one-off arrival installation grant, along with worldwide 24/7 comprehensive health and repatriation insurance.
+          </p>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">health_and_safety</span>
+          Comprehensive Travel &amp; Health Cover
+        </div>
+</div>
+<!-- Pillar 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-space-xs">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div class="font-title-lg text-title-lg text-on-surface">Second Master's Policy</div>
+<div class="font-headline-md text-headline-md text-tertiary font-bold tracking-tight">100% Eligible <span class="font-label-md text-label-md text-secondary font-normal">(Confirmed)</span></div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Holding an existing Master's degree (such as Faisal's PMSCS from Jahangirnagar) <strong>does NOT disqualify</strong> applicants from full EMJM scholarship awards.
+          </p>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+          PMSCS Credential Enhances Profile
+        </div>
+</div>
+</div>
+<!-- Consortium Governance Summary Banner -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-space-md lg:p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-sm max-w-4xl">
+<div class="p-2.5 rounded-xl bg-primary-container text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<div class="space-y-1">
+<h2 class="font-title-lg text-title-lg font-semibold tracking-tight text-surface-container-lowest">
+            How EMJM Consortia Operate: Independent Joint Admission Boards
+          </h2>
+<p class="font-body-sm text-body-sm text-surface-dim leading-relaxed">
+            Erasmus Mundus is not a single university or single unified application. It is an umbrella initiative of <strong>190+ independent academic consortia</strong>. Each consortium possesses its own faculty review committee, specific prerequisite criteria, application portal, and selection quota under centralized EU funding regulations. You can apply to up to <strong>3 consortia simultaneously</strong> each cycle.
+          </p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-space-sm self-stretch md:self-auto justify-end">
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-surface-dim">Faisal's Application Quota</div>
+<div class="font-title-md text-title-md font-bold text-primary-container">0 of 3 Applied</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-low/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">pie_chart</span>
+</div>
+</div>
+</div>
+<!-- 3. Tabbed Navigation Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-1.5 shadow-sm flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex flex-wrap items-center gap-1" role="tablist">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-inverse-surface text-inverse-on-surface font-title-md text-title-md shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">apps</span>
+          Available Programmes &amp; Directory
+          <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">194</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container-low font-title-md text-title-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">moving</span>
+          Consortium Mobility Rules &amp; ECTS
+        </button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container-low font-title-md text-title-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">pie_chart</span>
+          Country Quota &amp; 10% Nationality Cap
+          <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container-low font-title-md text-title-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+          Application Roadmap &amp; Deadlines
+        </button>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+        Last synced with EACEA database 2h ago
+      </div>
+</div>
+<!-- Nationality Cap Callout Box for Bangladesh Applicants -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">info</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<strong>Nationality Cap Rule Reminder:</strong> Under EACEA grant provisions, no single partner country nationality (e.g., Bangladesh) may receive more than <strong>10%</strong> of the total available scholarships within a single EMJM consortium intake cohort (typically 2 to 3 seats maximum per programme). Applying early with a verified coursework syllabus audit substantially improves shortlist ranking.
+        </div>
+</div>
+<a class="font-label-md text-label-md text-on-surface underline shrink-0 hover:text-primary" href="#">Learn more</a>
+</div>
+<!-- 4. Course Directory Search & Faceted Filter Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm space-y-space-md">
+<!-- Main Search Input Row -->
+<div class="flex flex-col lg:flex-row items-center gap-space-sm">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl pl-11 pr-10 py-3 font-body-md text-body-md outline-none focus:ring-1 focus:ring-inverse-surface placeholder:text-secondary" placeholder="Search Erasmus Mundus programmes by name, university, track, or subject (e.g., Artificial Intelligence, Cybersecurity)..." type="text" value="Computer Science, Intelligent Systems &amp; Data"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs w-full lg:w-auto shrink-0">
+<div class="relative flex-1 lg:flex-none">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-title-md text-title-md rounded-xl pl-4 pr-10 py-3 outline-none cursor-pointer hover:bg-surface-container transition-colors">
+<option selected="">Sort by: Academic Compatibility (Highest)</option>
+<option>Sort by: Deadline (Soonest)</option>
+<option>Sort by: Grant Size / Mobility Value</option>
+<option>Sort by: Consortia Lead University Rank</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="flex items-center bg-surface-container-low p-1 rounded-xl shrink-0">
+<button class="p-2 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-2 rounded-lg text-secondary hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">view_agenda</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Faceted Category Chips & AI Match Filter -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold mr-1">Discipline:</span>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+            All (194)
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-label-md font-semibold shadow-sm flex items-center gap-1" type="button">
+<span>Computer Science &amp; AI</span>
+<span class="px-1.5 py-0.2 rounded-full bg-primary-container text-on-primary-container text-label-sm">24</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span>Engineering &amp; Robotics</span>
+<span class="text-secondary">(18)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span>Data Science</span>
+<span class="text-secondary">(12)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span>Environmental Sciences</span>
+<span class="text-secondary">(15)</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span>Public Policy</span>
+<span class="text-secondary">(8)</span>
+</button>
+</div>
+<!-- Target profile toggle -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-container/20 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+<span>Matched to Faisal's CSE/PMSCS Profile (7 High Match)</span>
+</div>
+</div>
+<!-- Secondary filter bar (Countries & Deadlines) -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs text-secondary font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-on-surface">Consortium Countries:</span>
+<div class="flex flex-wrap items-center gap-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Finland 🇫🇮</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Sweden 🇸🇪</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">France 🇫🇷</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Germany 🇩🇪</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Italy 🇮🇹</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Spain 🇪🇸</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Belgium 🇧🇪</span>
+<span class="text-secondary hover:underline cursor-pointer">+14 more</span>
+</div>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<span class="font-semibold text-on-surface">Closing Window:</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-semibold">Closing in 30 Days (8)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">Closing in 60 Days (26)</span>
+</div>
+</div>
+</div>
+<!-- 5. Searchable EMJM Programme Course Cards (2-column high-fidelity grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Card 1: DEAI (Top Match) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">DEAI</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                  94% Match · Exceptional Compatibility
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                DEAI — Data Engineering and Artificial Intelligence
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-primary-tint transition-colors" title="Saved to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇫🇮</span> Univ. of Helsinki (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇸🇪</span> KTH Royal Inst. of Technology</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇫🇷</span> Univ. Grenoble Alpes</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Double Degree MSc (120 ECTS)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">100% Waiver + €1,400/mo</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>BUBT &amp; Jahangirnagar Sync:</strong> Advanced Algorithms, Discrete Math &amp; ML transcripts verified.</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">language</span>
+<span>IELTS 6.5 or verified Medium of Instruction (MOI) institutional certificate accepted.</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+              Jan 15, 2025 (14 days left)
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Portal: EACEA Direct</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold hover:opacity-95 transition-all shadow-sm" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 2: EDISS -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">EDISS</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                  88% Match · Strong Alignment
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                EDISS — Engineering of Data-intensive Intelligent Software Systems
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-primary-tint transition-colors" title="Saved to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇫🇮</span> Åbo Akademi (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇮🇹</span> Univ. of L'Aquila</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇸🇪</span> Mälardalen Univ.</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇪🇸</span> Univ. Balearic Islands</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Multiple Degree MSc (120 ECTS)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">Waiver + €1.4k/mo + €4k Inst.</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>Coursework Sync:</strong> Distributed Systems, Software Eng. &amp; DBMS satisfied.</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">school</span>
+<span>CGPA &gt; 2.5/4.0 criteria met; IELTS 6.5 overall (no band below 6.0 required).</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Feb 01, 2025 (32 days left)
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">Abo Akademi Portal</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold hover:opacity-95 transition-all shadow-sm" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 3: EMECS -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">EMECS</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                  91% Match · High Fit
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                EMECS — European Master in Embedded Computing Systems
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-primary-tint transition-colors" title="Saved to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇩🇪</span> TU Kaiserslautern (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇳🇴</span> NTNU</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇬🇧</span> Univ. of Southampton</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇮🇹</span> Politecnico di Torino</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Joint European MSc (120 ECTS)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">€1,400/mo + Health + Travel</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>Coursework Sync:</strong> Embedded System Engineering (Grade A-) in PMSCS matched.</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">terminal</span>
+<span>Strong C/C++ background and Computer Architecture credits confirmed.</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Jan 25, 2025 (24 days left)
+            </span>
+<span class="font-label-sm text-label-sm text-secondary">TUK Portal</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md font-semibold hover:opacity-95 transition-all shadow-sm" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 4: BDMA -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">BDMA</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">tune</span>
+                  85% Match · Solid Fit
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                BDMA — Big Data Management and Analytics
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface transition-colors" title="Add to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]">star_outline</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇧🇪</span> ULB Brussels (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇪🇸</span> UPC Barcelona</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇩🇪</span> TU Berlin</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇫🇷</span> CentraleSupélec</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Joint Master MSc in Big Data</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">Full Erasmus Award (€1,400/mo)</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>Coursework Sync:</strong> Data Mining &amp; Database Systems verified.</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>Calculus &amp; Linear Algebra grade minimum B equivalent satisfied.</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+              Jan 10, 2025 (10 days left — Urgent)
+            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-title-md text-title-md font-semibold hover:bg-on-surface transition-all" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 5: CYBER -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">CYBER</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                  82% Match · Compatible
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                CYBER — European Master in Cybersecurity
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface transition-colors" title="Add to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]">star_outline</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇫🇷</span> Univ. of Rennes (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇱🇺</span> Univ. of Luxembourg</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇮🇹</span> Free Univ. of Bozen-Bolzano</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Double MSc in Cybersecurity</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">Full EU Grant + Mobility Funds</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>Coursework Sync:</strong> Computer Ethics &amp; Cyber Law (A+), Networks verified.</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-secondary">vpn_key</span>
+<span>Foundational Cryptography and Operating Systems syllabus documented.</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Feb 15, 2025 (45 days left)
+            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-title-md text-title-md font-semibold hover:bg-on-surface transition-all" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 6: MIR -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
+<div class="space-y-space-sm">
+<!-- Card Header & Badges -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold tracking-wide">MIR</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">swap_calls</span>
+                  78% Match · Interdisciplinary
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary-tint transition-colors">
+                MIR — Marine and Maritime Intelligent Robotics
+              </h3>
+</div>
+<button class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-secondary hover:text-on-surface transition-colors" title="Add to Shortlist" type="button">
+<span class="material-symbols-outlined text-[20px]">star_outline</span>
+</button>
+</div>
+<!-- Consortia Universities Line -->
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Integrated Consortium Path:</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1"><span>🇫🇷</span> Univ. of Toulon (Lead)</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇳🇴</span> NTNU</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇵🇹</span> Univ. of Lisbon</span>
+<span class="text-outline-variant">→</span>
+<span class="flex items-center gap-1"><span>🇪🇸</span> Univ. of Jaén</span>
+</div>
+</div>
+<!-- Degree & Funding Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Accredited Qualification</div>
+<div class="font-title-md text-title-md text-on-surface">Joint Master MSc in Intelligent Robotics</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Verified Full Package</div>
+<div class="font-title-md text-title-md text-tertiary font-bold">Full Grant + Sea Mission Allowance</div>
+</div>
+</div>
+<!-- Academic Compatibility Details -->
+<div class="text-secondary font-body-sm text-body-sm space-y-1.5 pt-1">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span><strong>Coursework Sync:</strong> Object Oriented Programming &amp; Applied Math confirmed.</span>
+</div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px] text-secondary">help</span>
+<span>Autonomous Systems/Control Systems prerequisite audit recommended.</span>
+</div>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="pt-space-md border-t border-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Feb 28, 2025 (58 days left)
+            </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+              Compare
+            </button>
+<button class="px-4 py-2 rounded-full bg-inverse-surface text-inverse-on-surface font-title-md text-title-md font-semibold hover:bg-on-surface transition-all" type="button">
+              View Course Details
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. Bottom Strategic Guidance & Governance Disclaimer -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Strategy Box (2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm space-y-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">lightbulb</span>
+<h4 class="font-title-lg text-title-lg text-on-surface font-bold">
+            Maximizing Your EMJM Consortium Success (Strategic Guidance)
+          </h4>
+</div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+          Because Erasmus Mundus evaluation committees consist of distinct faculty members across differing European institutions, you must avoid generic statements of purpose. Craft tailored motivation letters reflecting the specific track specializations of the host laboratories (e.g., KTH vs Univ. of Helsinki).
+        </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-title-md text-title-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center font-bold">1</span>
+              Max 3 Programmes
+            </div>
+<p class="font-label-sm text-label-sm text-secondary">
+              Strategic spread across 3 complementary EMJM curricula to ensure maximum acceptance odds under nationality caps.
+            </p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-title-md text-title-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center font-bold">2</span>
+              Transcript Alignment
+            </div>
+<p class="font-label-sm text-label-sm text-secondary">
+              Upload official course outlines alongside transcripts to substantiate ECTS compatibility for BUBT and JU degrees.
+            </p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-1">
+<div class="font-title-md text-title-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center font-bold">3</span>
+              Academic Letters (LOR)
+            </div>
+<p class="font-label-sm text-label-sm text-secondary">
+              Ensure academic referees speak directly to your research endurance, thesis output, and capability to adapt internationally.
+            </p>
+</div>
+</div>
+</div>
+<!-- Governance & Disclaimer Card (1 col) -->
+<div class="bg-surface-container-low p-space-lg rounded-2xl flex flex-col justify-between space-y-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-2 text-secondary font-label-sm text-label-sm uppercase font-semibold">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+            Institutional EACEA Notice
+          </div>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+            Illustrative academic compatibility assessment based on submitted coursework transcripts and standard European Credit Transfer (ECTS) equivalents. Erasmus Mundus is funded by the European Commission EACEA. ScholarPath is an independent academic preparation platform and does not grant admissions or scholarships directly.
+          </p>
+</div>
+<div class="pt-space-sm text-secondary font-label-sm text-label-sm flex items-center justify-between">
+<span>Version: EACEA-2025.2</span>
+<a class="font-semibold text-on-surface hover:underline" href="#">Consortium Policy FAQ</a>
+</div>
+</div>
+</div>
+<!-- Pagination & Bottom Status -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md py-space-sm text-secondary font-label-md text-label-md">
+<div>
+        Showing <span class="font-semibold text-on-surface">1–6</span> of <span class="font-semibold text-on-surface">24</span> Computer Science &amp; Tech Programmes (<span class="font-semibold text-on-surface">194</span> Total EMJM Consortia)
+      </div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface shadow-sm transition-colors" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm flex items-center justify-center" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-colors" type="button">
+          3
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-colors" type="button">
+          4
+        </button>
+<span class="px-1 text-secondary">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface shadow-sm flex items-center justify-center transition-colors" type="button">
+          9
+        </button>
+<button class="p-2 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

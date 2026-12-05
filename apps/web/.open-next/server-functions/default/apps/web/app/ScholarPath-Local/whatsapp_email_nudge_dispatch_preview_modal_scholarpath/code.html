@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#6c5e00","error":"#ba1a1a","secondary-container":"#e2dfde","inverse-surface":"#303031","tertiary":"#006c48","outline-variant":"#cec7ab","on-primary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#e3e2e2","surface-container-high":"#e9e8e7","surface-container-low":"#f5f3f3","inverse-on-surface":"#f2f0f0","surface-container":"#efeded","primary-fixed":"#ffe327","on-error":"#ffffff","tertiary-fixed-dim":"#78d9aa","secondary":"#5f5e5e","on-surface":"#1b1c1c","tertiary-container":"#8aecbb","primary":"#6c5e00","on-background":"#1b1c1c","background":"#fbf9f9","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-primary-container":"#6b5e00","surface-bright":"#fbf9f9","secondary-fixed-dim":"#c8c6c5","on-primary-fixed-variant":"#514700","on-tertiary":"#ffffff","on-surface-variant":"#4b4732","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","outline":"#7d775f","tertiary-fixed":"#94f6c4","surface-dim":"#dbdad9","on-secondary-fixed-variant":"#474746","on-tertiary-container":"#006c48","on-tertiary-fixed":"#002113","on-primary-fixed":"#211c00","surface":"#fbf9f9","primary-fixed-dim":"#e1c700","on-secondary-fixed":"#1c1b1b","inverse-primary":"#e1c700","primary-container":"#f5d90a","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#005236","surface-variant":"#e3e2e2"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-tablet":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem",gutter:"1.25rem","gutter-desktop":"1.5rem","margin-desktop":"2rem",margin:"1rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"title-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["15px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center gap-space-sm"><img alt="ScholarPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD5RF4azfN9etyV0C6Ef5VjeaQiTHu4QVocZ7Y4qF8huv7c9GQ5oq4aoDFJHvPj7fiQbNFCReShLUnkGRhoAG2TJ2pr-r5orKBniURHDsIQpyVMRn7bogKxbs3NrQk7DA92QNgJj0y4Mip2F9idYQIKCf_aVQNbQNTt4g8oE2VRvcQoCtABjWxkrRdUtSChl__jOlgCdW4htpnns1EGyTx0osZyuRo8JLVCVwozBCp6"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface">ScholarPath</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MAIN</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="dashboard-overview" href="#"><span class="font-body-sm text-body-sm">Overview</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="explore-scholarships" href="#"><span class="font-body-sm text-body-sm">Explore Scholarships</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">1.2k</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-shortlist" href="#"><span class="font-body-sm text-body-sm">My Shortlist</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">18</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-applications" href="#"><span class="font-body-sm text-body-sm">My Applications</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="deadlines" href="#"><span class="font-body-sm text-body-sm">Deadlines</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">4</span></a></nav></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary"><span>SCHOLARSHIP PROGRAMMES</span><span class="material-symbols-outlined text-[16px]">expand_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="erasmus-mundus" href="#"><span class="font-body-sm text-body-sm">Erasmus Mundus</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">EMJMD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="daad-germany" href="#"><span class="font-body-sm text-body-sm">DAAD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="commonwealth" href="#"><span class="font-body-sm text-body-sm">Commonwealth</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stipendium-hungaricum" href="#"><span class="font-body-sm text-body-sm">Stipendium Hungaricum</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="australia-awards" href="#"><span class="font-body-sm text-body-sm">Australia Awards</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="gks-korea" href="#"><span class="font-body-sm text-body-sm">Global Korea (GKS)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="mext-japan" href="#"><span class="font-body-sm text-body-sm">MEXT Japan</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="chevening" href="#"><span class="font-body-sm text-body-sm">Chevening</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="csc-china" href="#"><span class="font-body-sm text-body-sm">Chinese Govt (CSC)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="other-scholarships" href="#"><span class="font-body-sm text-body-sm">Other Scholarships</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MY ACADEMIC PROFILE</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="personal-information" href="#"><span class="font-body-sm text-body-sm">Personal Information</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="degrees-and-qualifications" href="#"><span class="font-body-sm text-body-sm">Degrees &amp; Qualifications</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcript-and-courses" href="#"><span class="font-body-sm text-body-sm">Transcript &amp; Courses</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="profile-match-ai" href="#"><span class="font-body-sm text-body-sm">Profile Match (AI)</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="english-proficiency" href="#"><span class="font-body-sm text-body-sm">English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">DOCUMENTS &amp; APPLICATIONS</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="all-documents" href="#"><span class="font-body-sm text-body-sm">All Documents</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="interactive-sop-editor-and-ai-rubric-scorer-scholarpath" href="#"><span class="font-body-sm text-body-sm">SOP Editor &amp; AI Rubric</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="referee-management-and-lor-nudge-hub" href="#"><span class="font-body-sm text-body-sm">Referee Management &amp; LOR Nudge Hub</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">Active</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcripts-and-degrees" href="#"><span class="font-body-sm text-body-sm">Transcripts &amp; Degrees</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="cv-and-sop-vault" href="#"><span class="font-body-sm text-body-sm">CV &amp; SOP Vault</span></a></nav></div><div class="space-y-space-xs pb-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">ACCOUNT</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="settings" href="#"><span class="font-body-sm text-body-sm">Settings</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="font-body-sm text-body-sm">Help &amp; Support</span></a></nav></div></div><div class="p-space-sm bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] m-space-xs rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/><div class="min-w-0"><p class="font-title-md text-title-md truncate text-on-surface leading-tight">Faisal Ahmed</p><p class="font-label-sm text-label-sm text-secondary truncate">Master's Applicant (2027–2028)</p></div></div><button class="text-secondary hover:text-on-surface transition-colors p-1" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface">Dashboard Overview</span><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Intake 2027–2028</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary rounded-xl pl-10 pr-12 py-2 font-body-sm text-body-sm outline-none focus:ring-1 focus:ring-inverse-surface" placeholder="Search 1,200+ scholarships, Erasmus programmes, universities..." type="text"/><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">⌘K</div></div></div><div class="flex items-center gap-space-md"><button class="relative p-1.5 text-secondary hover:text-on-surface transition-colors rounded-full" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">verified</span><span>Verified</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full relative">
+<!-- BACKGROUND DASHBOARD CANVAS (Blurred under active modal) -->
+<div class="w-full px-margin-desktop py-space-xl space-y-space-xl filter blur-[3px] opacity-75 pointer-events-none select-none">
+<!-- Breadcrumb & Top Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm text-secondary font-label-md text-label-md">
+<span>Documents &amp; Applications</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-title-md">Referee Management &amp; LOR Nudge Hub</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> 1 Overdue &amp; 1 Imminent
+        </span>
+<button class="px-4 py-2 bg-inverse-surface text-inverse-on-surface rounded-full font-label-md text-label-md">
+          + Add New Recommender
+        </button>
+</div>
+</div>
+<!-- Overview Stats Bento Grid -->
+<div class="grid grid-cols-4 gap-gutter-desktop">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-secondary">ACTIVE PROGRAMMES REQUIRING LOR</span>
+<p class="font-headline-xl text-headline-xl text-on-surface mt-2">4 <span class="font-title-md text-title-md text-secondary">/ 6 Ready</span></p>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-tertiary h-full w-[66%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-secondary">TOTAL SUBMITTED LETTERS</span>
+<p class="font-headline-xl text-headline-xl text-tertiary mt-2">5 <span class="font-title-md text-title-md text-secondary">Verified</span></p>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 mt-3">
+<span class="material-symbols-outlined text-[14px]">verified</span> Institutional DKIM Passed
+        </span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-secondary">CRITICAL DEADLINES (&lt; 5 DAYS)</span>
+<p class="font-headline-xl text-headline-xl text-error mt-2">1 <span class="font-title-md text-title-md text-secondary">Pending</span></p>
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1 mt-3">
+<span class="material-symbols-outlined text-[14px]">alarm</span> Univ. of Helsinki (EMJMD)
+        </span>
+</div>
+<div class="bg-primary-container p-space-md rounded-xl shadow-sm flex flex-col justify-between text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase font-semibold">AI NUDGE OPTIMIZATION</span>
+<p class="font-headline-md text-headline-md font-bold mt-2">94% Response Rate</p>
+<span class="font-label-sm text-label-sm mt-3">Polite WhatsApp + SMTP Fallback active</span>
+</div>
+</div>
+<!-- Active LOR Table Context -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Target Scholarship Programmes &amp; Faculty Pipeline</h3>
+<span class="font-label-sm text-label-sm text-secondary">Academic Session: 2027–2028 Intake</span>
+</div>
+<!-- Row 1: Target Item (Rahman) -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-title-lg">
+            MR
+          </div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-title-md text-title-md text-on-surface">Prof. Dr. M. Rahman</h4>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm">High Urgency: 4d left</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Head of CSE, BUBT • Primary Undergrad Thesis Advisor</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Erasmus Mundus DEAI (Univ. of Helsinki)</span>
+<p class="font-body-sm text-body-sm text-error">Portal Lockout: Jan 12, 23:59 CET</p>
+</div>
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-sm">
+          Dispatch Urgent Nudge
+        </button>
+</div>
+<!-- Row 2: Submitted Item -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between opacity-80">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-title-lg">
+            AK
+          </div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-title-md text-title-md text-on-surface">Prof. Dr. Anwarul Kabir</h4>
+<span class="px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm">Letter Uploaded &amp; Sealed</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Professor, Dept. of Computer Science &amp; Engineering, JU</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-semibold text-on-surface">DAAD Helmut-Schmidt Programme</span>
+<p class="font-body-sm text-body-sm text-tertiary">Cryptographic Hash Verified • Dec 28</p>
+</div>
+<button class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label-md text-label-md" disabled="">
+          Completed
+        </button>
+</div>
+</div>
+</div>
+<!-- ACTIVE MODAL OVERLAY BACKDROP -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm z-50 flex items-center justify-center p-space-md overflow-y-auto">
+<!-- MODAL CONTAINER (max-w-4xl, bespoke academic styling) -->
+<div class="relative w-full max-w-[940px] bg-surface-container-lowest rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col">
+<!-- Top Accent Bar (Brand yellow indicator) -->
+<div class="h-1.5 w-full bg-primary-container"></div>
+<!-- MODAL HEADER -->
+<div class="px-space-lg pt-space-lg pb-space-md bg-surface-container-low/70 flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">Academic Nudge Dispatch &amp; Message Preview</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+              Urgency: High (4 Days to Lockout — Jan 12, 23:59 CET)
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+            Target: <strong class="text-on-surface">Dr. M. Rahman</strong> (Dept. Head, CSE — BUBT) • Reference for <span class="text-on-surface font-semibold">DEAI (Univ. of Helsinki, EMJMD)</span>
+</p>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">gavel</span> EACEA Audit Logged
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">shield</span> GDPR Blind-Reference Compliant
+            </span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">lock</span> Encrypted Consortium Token
+            </span>
+</div>
+</div>
+<!-- Close Button -->
+<button aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-secondary hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- CHANNEL SWITCHER TABS -->
+<div class="px-space-lg pt-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm p-1 bg-surface-container-low rounded-xl">
+<button class="flex-1 py-2 px-space-md rounded-lg font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2 bg-inverse-surface text-inverse-on-surface shadow-sm" id="tab-whatsapp">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
+<span>WhatsApp Direct (Instant Mobile Ping)</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">Rapid Response</span>
+</button>
+<button class="flex-1 py-2 px-space-md rounded-lg font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2 text-secondary hover:text-on-surface" id="tab-email">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Official SMTP Academic Email</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">SPF/DKIM</span>
+</button>
+<button class="flex-1 py-2 px-space-md rounded-lg font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2 text-secondary hover:text-on-surface" id="tab-dual">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+<span>Dual Multi-Channel Dispatch</span>
+</button>
+</div>
+</div>
+<!-- MODAL BODY: TWO-COLUMN DISPATCH CONFIGURATION & LIVE PREVIEWS -->
+<div class="p-space-lg grid grid-cols-12 gap-space-lg max-h-[580px] overflow-y-auto">
+<!-- LEFT COLUMN: CONFIGURATION, VARIABLES & ETIQUETTE -->
+<div class="col-span-5 space-y-space-md">
+<!-- Recipient Verified Card -->
+<div class="p-space-sm bg-surface-container-low rounded-xl space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Target Professor Faculty Identity</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">verified</span> Faculty Active
+              </span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">person</span>
+<span class="font-title-md text-title-md text-on-surface">Prof. Dr. M. Rahman</span>
+</div>
+<div class="flex items-center gap-2 text-secondary font-body-sm text-body-sm pl-6 truncate">
+<span>m.rahman@bubt.edu.bd</span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm pl-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-[16px]">call</span>
+<span class="font-semibold">+880 1711-XXXXXX</span>
+<span class="px-1.5 py-0.2 bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm rounded">BUBT SIM</span>
+</div>
+</div>
+<div class="pt-1">
+<div class="p-2 rounded bg-surface-container text-secondary font-label-sm text-label-sm flex items-center justify-between">
+<span class="truncate">Portal Token: EMJMD-DEAI-2025-APP-884102</span>
+<span class="text-tertiary font-bold ml-1">Valid (96h)</span>
+</div>
+</div>
+</div>
+<!-- Scenario Template Selector -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-secondary uppercase font-semibold block">Academic Scenario Tone Preset</label>
+<div class="space-y-1.5">
+<div class="p-2.5 rounded-xl bg-surface-container-highest cursor-pointer flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">radio_button_checked</span>
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Urgent Consortium Cutoff (72h Prior)</span>
+<span class="font-body-sm text-body-sm text-secondary">Strict deadline reminder with one-click portal link</span>
+</div>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">Recommended</span>
+</div>
+<div class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer flex items-center justify-between transition-colors opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">radio_button_unchecked</span>
+<div>
+<span class="font-body-md text-body-md text-on-surface">Gentle Progress Inquiry</span>
+<span class="font-label-sm text-label-sm text-secondary block">Ideal for 14+ days before lockout</span>
+</div>
+</div>
+</div>
+<div class="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer flex items-center justify-between transition-colors opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">radio_button_unchecked</span>
+<div>
+<span class="font-body-md text-body-md text-on-surface">Pre-filled Accomplishment Brief</span>
+<span class="font-label-sm text-label-sm text-secondary block">Includes bulleted achievements for easy drafting</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Variable Injection Tokens -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Injected Dynamic Parameters</label>
+<span class="font-label-sm text-label-sm text-tertiary">All 4 Injected</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 font-medium shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+                CGPA 3.84 / BUBT Valedictorian
+              </span>
+<span class="px-2 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 font-medium shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+                Thesis: Multimodal AI
+              </span>
+<span class="px-2 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 font-medium shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+                303 ECTS Equivalency
+              </span>
+<span class="px-2 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 font-medium shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+                1-Click SHA-256 Auth
+              </span>
+</div>
+</div>
+<!-- Academic Diplomacy Score (SVG Progress Ring Metric) -->
+<div class="p-space-sm bg-surface-container-low rounded-xl space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Faculty Etiquette &amp; Respect Index</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/40 text-on-tertiary-container font-label-sm text-label-sm font-bold">Optimal</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+<!-- SVG Score Gauge -->
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-title-md text-title-md font-bold text-on-surface leading-none">98</span>
+<span class="text-[9px] text-secondary">/100</span>
+</div>
+</div>
+<div class="space-y-0.5 text-on-surface">
+<p class="font-label-md text-label-md font-semibold">High Deference &amp; Frictionless Action</p>
+<p class="font-body-sm text-body-sm text-secondary leading-tight">
+                  Acknowledges faculty grading schedule; includes warm Islamic greeting appropriate for Bangladesh academic hierarchy.
+                </p>
+</div>
+</div>
+</div>
+<!-- Delivery Timing Selector -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-secondary uppercase font-semibold block">Scheduled Transmission</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-2.5 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-md text-label-md font-medium text-left flex items-center justify-between">
+<span>Send Immediately</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container">bolt</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium text-left flex items-center justify-between transition-colors">
+<div>
+<span class="block">09:30 AM Tomorrow</span>
+<span class="text-[10px] text-secondary">Dhaka Working Hours</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: REALISTIC LIVE MESSAGE PREVIEWS -->
+<div class="col-span-7 space-y-space-md flex flex-col justify-between">
+<div class="space-y-space-sm">
+<!-- View Selector bar -->
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">visibility</span>
+                Live Client Preview
+              </span>
+<div class="flex items-center gap-1 bg-surface-container p-0.5 rounded-lg text-secondary font-label-sm text-label-sm">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-lowest text-on-surface font-semibold shadow-sm" id="btn-show-wa">WhatsApp Client</button>
+<button class="px-2.5 py-1 rounded-md hover:text-on-surface" id="btn-show-email">Formal Email View</button>
+</div>
+</div>
+<!-- 1. WHATSAPP UI MOCKUP CONTAINER -->
+<div class="rounded-2xl overflow-hidden shadow-lg bg-[#efeae2] border border-surface-container-high" id="preview-whatsapp-container">
+<!-- WhatsApp Title Bar -->
+<div class="bg-[#075e54] text-white px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface font-bold text-title-md">
+                    MR
+                  </div>
+<div>
+<h5 class="font-title-md text-title-md leading-none text-white flex items-center gap-1.5">
+                      Dr. M. Rahman (BUBT CSE)
+                      <span class="material-symbols-outlined text-[14px] text-tertiary-fixed">verified</span>
+</h5>
+<span class="text-[11px] text-tertiary-fixed font-light">Online • Official Academic Recommender</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm text-white/90">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</div>
+</div>
+<!-- WhatsApp Chat Area -->
+<div class="p-space-md space-y-space-sm min-h-[340px] flex flex-col justify-end bg-gradient-to-b from-[#efeae2] to-[#e6dfd5]">
+<!-- Encryption Notice Badge -->
+<div class="self-center bg-[#ffeecd] text-[#54656f] px-3 py-1 rounded-lg text-[11px] text-center max-w-xs shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span>End-to-end encrypted dispatch verified by ScholarPath Academic Relay.</span>
+</div>
+<!-- Chat Bubble (Light Green) -->
+<div class="self-end max-w-[88%] bg-[#d9fdd3] text-[#111b21] p-space-sm rounded-2xl rounded-tr-none shadow-md space-y-2 relative">
+<p class="font-body-sm text-body-sm leading-relaxed">
+                    Respected Sir, As-salamu alaykum. I hope this message finds you well. This is <strong class="font-semibold">Faisal Ahmed</strong> (Undergrad Thesis Advisee, BUBT).
+                  </p>
+<p class="font-body-sm text-body-sm leading-relaxed">
+                    I am writing with heartfelt gratitude for agreeing to evaluate my candidature for the <strong class="font-semibold">Erasmus Mundus Joint Master in Data Engineering &amp; AI (DEAI — Univ. of Helsinki)</strong>.
+                  </p>
+<div class="p-2.5 rounded-xl bg-surface-container-lowest/80 space-y-1">
+<span class="font-label-sm text-label-sm text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                      Consortium Portal Lockout Notice:
+                    </span>
+<p class="font-body-sm text-body-sm text-secondary">
+                      The confidential referee portal reaches its server lockout on <strong class="text-on-surface">Sunday, Jan 12 at 23:59 CET</strong> (Monday 04:59 AM Dhaka Time).
+                    </p>
+</div>
+<p class="font-body-sm text-body-sm leading-relaxed">
+                    Your direct 1-click encrypted submission link:<br/>
+<a class="text-tertiary underline break-all font-mono text-[12px] font-medium" href="#">
+                      🔗 https://emjmd-portal.helsinki.fi/lor/auth?token=sha256:7f4a90e3...
+                    </a>
+</p>
+<p class="font-body-sm text-body-sm leading-relaxed">
+                    I have attached my thesis summary and updated CV below should you wish to review. Thank you immensely for your continuous guidance and mentorship.<br/>
+<span class="text-secondary text-[12px] italic">— Faisal Ahmed (Student ID: 18192103045)</span>
+</p>
+<!-- Attachment File Pill inside bubble -->
+<div class="p-2 bg-surface-container-lowest rounded-xl flex items-center justify-between gap-2 shadow-sm">
+<div class="flex items-center gap-2 overflow-hidden">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md truncate text-on-surface text-[12px]">Faisal_Thesis_Brief_BUBT.pdf</p>
+<p class="font-label-sm text-label-sm text-secondary">420 KB • Research Abstract Included</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[18px]">download</span>
+</div>
+<!-- WhatsApp Message Timestamp & double tick -->
+<div class="flex items-center justify-end gap-1 text-[10px] text-secondary pt-0.5">
+<span>15:45</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">done_all</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. EMAIL PREVIEW CONTAINER (HIDDEN INITIALLY, ACCESSIBLE VIA SCRIPT/TOGGLE) -->
+<div class="hidden rounded-2xl overflow-hidden shadow-lg bg-surface-container-lowest border border-surface-container-high" id="preview-email-container">
+<!-- Email Header Meta -->
+<div class="p-space-sm bg-surface-container-low space-y-1.5">
+<div class="flex items-center justify-between text-secondary font-label-sm text-label-sm">
+<span>From: <strong class="text-on-surface">Faisal Ahmed via ScholarPath</strong> &lt;nudge-relay@scholarpath.eu&gt;</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-semibold">DKIM-SIGNED</span>
+</div>
+<div class="text-secondary font-label-sm text-label-sm truncate">
+                  To: <span class="text-on-surface">Prof. Dr. M. Rahman &lt;m.rahman@bubt.edu.bd&gt;</span>
+</div>
+<div class="text-on-surface font-title-md text-title-md">
+                  Subject: <span class="text-error font-bold">[URGENT 72h]</span> Erasmus Mundus DEAI Recommendation Letter Cutoff (Jan 12) — Faisal Ahmed
+                </div>
+</div>
+<!-- Email Body Mockup -->
+<div class="p-space-md space-y-3 bg-surface-container-lowest text-on-surface max-h-[320px] overflow-y-auto font-body-sm text-body-sm">
+<!-- Consortium Banner Header -->
+<div class="p-3 rounded-xl bg-inverse-surface text-inverse-on-surface flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[24px]">school</span>
+<div>
+<p class="font-title-md text-title-md leading-tight text-surface-container-lowest">Erasmus+ EACEA Consortium</p>
+<p class="font-label-sm text-label-sm text-surface-container-highest">Master in Data Engineering &amp; AI (DEAI)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Helsinki Portal</span>
+</div>
+<p>Dear Professor Dr. M. Rahman,</p>
+<p>
+                  I hope this academic relay email finds you well. As the Jan 12 consortium deadline approaches, we kindly request the submission of your confidential reference evaluation for candidate <strong>Faisal Ahmed (ID: 18192103045)</strong>.
+                </p>
+<!-- High Impact Callout CTA inside email -->
+<div class="p-space-sm rounded-xl bg-surface-container-low text-center space-y-2">
+<p class="font-label-sm text-label-sm text-secondary">Unique One-Time Encrypted Submission Token</p>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md font-bold shadow-md" href="#">
+<span>Access Confidential Helsinki Upload Portal</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<p class="text-[11px] text-secondary">Token expiration: Jan 12, 2027 23:59 CET (Zero grace period policy)</p>
+</div>
+<p class="text-secondary text-[12px]">
+                  If you have already submitted this letter directly via the EACEA liaison office, please disregard this automated notification.
+                </p>
+</div>
+</div>
+</div>
+<!-- FALLBACK & BACKUP SAFEGUARD NOTICE (Always visible in bottom of right column) -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-sm mt-2">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">shield_person</span>
+<div class="space-y-0.5">
+<p class="font-label-md text-label-md font-bold text-on-surface">Automated Backup Referee Fallback Guard</p>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+                If unacknowledged within 48 hours (Jan 10, 23:59 CET), ScholarPath will automatically prompt you to activate Backup Referee: <strong class="text-on-surface">Prof. Dr. Anwarul Kabir</strong> (Jahangirnagar Univ.).
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL FOOTER ACTIONS -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<!-- Left Footer Action: Self-test dispatch -->
+<button class="px-4 py-2 rounded-full bg-surface-container-highest hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+<span>Test Dispatch to Self (+880 1790-XXXXXX)</span>
+</button>
+<!-- Right Footer Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-highest text-secondary hover:text-on-surface font-label-md text-label-md transition-colors">
+            Cancel / Keep Draft
+          </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy Message Text</span>
+</button>
+<!-- Primary Hero Accent Button -->
+<button class="px-6 py-2.5 rounded-full bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-headline-md text-headline-md font-bold flex items-center gap-2 shadow-md hover:scale-[0.99] active:scale-[0.97] transition-all">
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+<span>Dispatch Urgent Nudge</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction JS for preview tab toggling -->
+<script>
+    (function() {
+      const btnShowWa = document.getElementById('btn-show-wa');
+      const btnShowEmail = document.getElementById('btn-show-email');
+      const waContainer = document.getElementById('preview-whatsapp-container');
+      const emailContainer = document.getElementById('preview-email-container');
+      const tabWa = document.getElementById('tab-whatsapp');
+      const tabEmail = document.getElementById('tab-email');
+      const tabDual = document.getElementById('tab-dual');
+
+      function showWhatsApp() {
+        if(waContainer && emailContainer) {
+          waContainer.classList.remove('hidden');
+          emailContainer.classList.add('hidden');
+          btnShowWa.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm');
+          btnShowWa.classList.remove('text-secondary');
+          btnShowEmail.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm');
+          btnShowEmail.classList.add('text-secondary');
+        }
+      }
+
+      function showEmail() {
+        if(waContainer && emailContainer) {
+          emailContainer.classList.remove('hidden');
+          waContainer.classList.add('hidden');
+          btnShowEmail.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm');
+          btnShowEmail.classList.remove('text-secondary');
+          btnShowWa.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm');
+          btnShowWa.classList.add('text-secondary');
+        }
+      }
+
+      if(btnShowWa) btnShowWa.addEventListener('click', showWhatsApp);
+      if(btnShowEmail) btnShowEmail.addEventListener('click', showEmail);
+      if(tabWa) tabWa.addEventListener('click', showWhatsApp);
+      if(tabEmail) tabEmail.addEventListener('click', showEmail);
+      if(tabDual) tabDual.addEventListener('click', showWhatsApp);
+    })();
+  </script>
+</div></main></div></body></html>

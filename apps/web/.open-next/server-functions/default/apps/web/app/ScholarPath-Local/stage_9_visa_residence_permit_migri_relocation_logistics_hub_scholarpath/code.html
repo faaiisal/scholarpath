@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#6c5e00","error":"#ba1a1a","secondary-container":"#e2dfde","inverse-surface":"#303031","tertiary":"#006c48","outline-variant":"#cec7ab","on-primary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#e3e2e2","surface-container-high":"#e9e8e7","surface-container-low":"#f5f3f3","inverse-on-surface":"#f2f0f0","surface-container":"#efeded","primary-fixed":"#ffe327","on-error":"#ffffff","tertiary-fixed-dim":"#78d9aa","secondary":"#5f5e5e","on-surface":"#1b1c1c","tertiary-container":"#8aecbb","primary":"#6c5e00","on-background":"#1b1c1c","background":"#fbf9f9","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-primary-container":"#6b5e00","surface-bright":"#fbf9f9","secondary-fixed-dim":"#c8c6c5","on-primary-fixed-variant":"#514700","on-tertiary":"#ffffff","on-surface-variant":"#4b4732","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","outline":"#7d775f","tertiary-fixed":"#94f6c4","surface-dim":"#dbdad9","on-secondary-fixed-variant":"#474746","on-tertiary-container":"#006c48","on-tertiary-fixed":"#002113","on-primary-fixed":"#211c00","surface":"#fbf9f9","primary-fixed-dim":"#e1c700","on-secondary-fixed":"#1c1b1b","inverse-primary":"#e1c700","primary-container":"#f5d90a","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#005236","surface-variant":"#e3e2e2"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-tablet":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem",gutter:"1.25rem","gutter-desktop":"1.5rem","margin-desktop":"2rem",margin:"1rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"title-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["15px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center gap-space-sm"><img alt="ScholarPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD5RF4azfN9etyV0C6Ef5VjeaQiTHu4QVocZ7Y4qF8huv7c9GQ5oq4aoDFJHvPj7fiQbNFCReShLUnkGRhoAG2TJ2pr-r5orKBniURHDsIQpyVMRn7bogKxbs3NrQk7DA92QNgJj0y4Mip2F9idYQIKCf_aVQNbQNTt4g8oE2VRvcQoCtABjWxkrRdUtSChl__jOlgCdW4htpnns1EGyTx0osZyuRo8JLVCVwozBCp6"><span class="font-title-lg text-title-lg tracking-tight text-on-surface">ScholarPath</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MAIN</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="dashboard-overview" href="#"><span class="font-body-sm text-body-sm">Overview</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="explore-scholarships" href="#"><span class="font-body-sm text-body-sm">Explore Scholarships</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">1.2k</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-shortlist" href="#"><span class="font-body-sm text-body-sm">My Shortlist</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">18</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-applications" href="#"><span class="font-body-sm text-body-sm">My Applications</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="deadlines" href="#"><span class="font-body-sm text-body-sm">Deadlines</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">4</span></a></nav></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary"><span>SCHOLARSHIP PROGRAMMES</span><span class="material-symbols-outlined text-[16px]">expand_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="erasmus-mundus" href="#"><span class="font-body-sm text-body-sm">Erasmus Mundus</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">EMJMD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="daad-germany" href="#"><span class="font-body-sm text-body-sm">DAAD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="commonwealth" href="#"><span class="font-body-sm text-body-sm">Commonwealth</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stipendium-hungaricum" href="#"><span class="font-body-sm text-body-sm">Stipendium Hungaricum</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="australia-awards" href="#"><span class="font-body-sm text-body-sm">Australia Awards</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="gks-korea" href="#"><span class="font-body-sm text-body-sm">Global Korea (GKS)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="mext-japan" href="#"><span class="font-body-sm text-body-sm">MEXT Japan</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="chevening" href="#"><span class="font-body-sm text-body-sm">Chevening</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="csc-china" href="#"><span class="font-body-sm text-body-sm">Chinese Govt (CSC)</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="other-scholarships" href="#"><span class="font-body-sm text-body-sm">Other Scholarships</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MY ACADEMIC PROFILE</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="personal-information" href="#"><span class="font-body-sm text-body-sm">Personal Information</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="degrees-and-qualifications" href="#"><span class="font-body-sm text-body-sm">Degrees &amp; Qualifications</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcript-and-courses" href="#"><span class="font-body-sm text-body-sm">Transcript &amp; Courses</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="profile-match-ai" href="#"><span class="font-body-sm text-body-sm">Profile Match (AI)</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="english-proficiency" href="#"><span class="font-body-sm text-body-sm">English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">DOCUMENTS &amp; APPLICATIONS</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="all-documents" href="#"><span class="font-body-sm text-body-sm">All Documents</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="consortium-dossier-export-and-final-review-scholarpath" href="#"><span class="font-body-sm text-body-sm">Consortium Dossier &amp; Review</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="interactive-sop-editor-and-ai-rubric-scorer-scholarpath" href="#"><span class="font-body-sm text-body-sm">SOP Editor &amp; AI Rubric</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="referee-management-and-lor-nudge-hub" href="#"><span class="font-body-sm text-body-sm">Referee Management &amp; LOR Nudge Hub</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">Active</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="interview-tracker-and-technical-assessment" href="#"><span class="font-body-sm text-body-sm">Interview Tracker</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">Stage 7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="live-oral-defense-room" href="#"><span class="font-body-sm text-body-sm">Live Oral Defense Room</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>DEAI Live</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stage-8-scholarship-award-selection-result-hub" href="#"><span class="font-body-sm text-body-sm">Stage 8: Award &amp; Selection Result Hub</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">New</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcripts-and-degrees" href="#"><span class="font-body-sm text-body-sm">Transcripts &amp; Degrees</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="cv-and-sop-vault" href="#"><span class="font-body-sm text-body-sm">CV &amp; SOP Vault</span></a></nav></div><div class="space-y-space-xs pb-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">ACCOUNT</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="settings" href="#"><span class="font-body-sm text-body-sm">Settings</span></a><a class="flex items-center px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="font-body-sm text-body-sm">Help &amp; Support</span></a></nav></div></div><div class="p-space-sm bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] m-space-xs rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"><div class="min-w-0"><p class="font-title-md text-title-md truncate text-on-surface leading-tight">Faisal Ahmed</p><p class="font-label-sm text-label-sm text-secondary truncate">Master's Applicant (2027–2028)</p></div></div><button class="text-secondary hover:text-on-surface transition-colors p-1" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface">Scholarship Decisions &amp; Results</span><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Intake 2027–2028</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary rounded-xl pl-10 pr-12 py-2 font-body-sm text-body-sm outline-none focus:ring-1 focus:ring-inverse-surface" placeholder="Search 1,200+ scholarships, Erasmus programmes, universities..." type="text"><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">⌘K</div></div></div><div class="flex items-center gap-space-md"><button class="relative p-1.5 text-secondary hover:text-on-surface transition-colors rounded-full" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">verified</span><span>Verified</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full space-y-space-lg px-margin-desktop py-space-lg">
+<!-- Breadcrumbs & Status Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-2">
+<a class="font-label-sm text-label-sm text-secondary hover:text-on-surface transition-colors" href="#">Dashboard</a>
+<span class="text-secondary font-label-sm text-label-sm">/</span>
+<a class="font-label-sm text-label-sm text-secondary hover:text-on-surface transition-colors" href="#">Applications</a>
+<span class="text-secondary font-label-sm text-label-sm">/</span>
+<a class="font-label-sm text-label-sm text-secondary hover:text-on-surface transition-colors" href="#">Awarded Deliberation</a>
+<span class="text-secondary font-label-sm text-label-sm">/</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Stage 9: Visa, Residence Permit &amp; Relocation Logistics</span>
+</div>
+<!-- European Mobility Protocol Chip -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold shadow-sm w-fit">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span>Directive (EU) 2016/801 Active Protocol</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-bold text-[10px]">FAST-TRACK D-VISA</span>
+</div>
+</div>
+<!-- Header Banner Section -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="space-y-space-xs max-w-3xl z-10">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-1 rounded-md bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">Stage 09 / Final Transition</span>
+<span class="text-secondary font-label-sm text-label-sm">Candidate Ref: EMJM-DEAI-2025-084</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Visa, Residence Permit (Migri) &amp; Relocation Logistics Hub</h1>
+<p class="font-body-md text-body-md text-secondary leading-relaxed">
+        Official consular coordination, Finnish Immigration Service (<span class="font-semibold text-on-surface">Enter Finland / Migri</span>) fast-track biometric pipeline, HOAS Helsinki student studio placement, SEPA bank pre-verification, and intra-EU Schengen mobility dispatch for candidate <span class="font-semibold text-on-surface">Faisal Ahmed</span>.
+      </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm z-10 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_zip</span>
+<span>Consolidated Visa Dossier (.ZIP)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>VFS Checklist</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-md text-label-md font-bold transition-all shadow-md hover:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span>Migri Fast-Track Sync</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Metrics Ribbon (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Migri Status -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">MIGRI RESIDENCE PERMIT</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-md text-headline-md text-on-surface">D-Visa Fast-Track</div>
+<p class="font-body-sm text-body-sm text-secondary">Enter Finland Ref: <span class="font-mono text-on-surface font-semibold">OLE_OPIS-2025-99412</span></p>
+</div>
+<div class="pt-space-sm mt-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">event_available</span>
+<span>VFS Biometrics: Jun 12 · 10:30 IST</span>
+</div>
+</div>
+</div>
+<!-- Card 2: HOAS Student Housing -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">HOAS STUDENT HOUSING</span>
+<span class="material-symbols-outlined text-primary text-[20px]">apartment</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-md text-headline-md text-on-surface">Queue: Priority Tier 1</div>
+<p class="font-body-sm text-body-sm text-secondary">Kamppi / Otaniemi Studio (#4 in queue)</p>
+</div>
+<div class="pt-space-sm mt-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary-container/40 text-on-primary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">key</span>
+<span>Allocation: July 1–5, 2025</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Health Insurance -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">MANDATORY INSURANCE</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">health_and_safety</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-md text-headline-md text-on-surface">€100,000 Zero Excess</div>
+<p class="font-body-sm text-body-sm text-secondary truncate">Allianz Worldwide Care · Consortium Policy</p>
+</div>
+<div class="pt-space-sm mt-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span>Policy #AZ-EMJM-2025-884102</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Mobility Countdown -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">MOBILITY COUNTDOWN</span>
+<span class="material-symbols-outlined text-on-surface text-[20px]">flight_takeoff</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-md text-headline-md text-on-surface">78 Days to Helsinki</div>
+<p class="font-body-sm text-body-sm text-secondary">DAC → HEL · Target Arrival: Aug 18, 2025</p>
+</div>
+<div class="pt-space-sm mt-space-xs">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">luggage</span>
+<span>Travel Grant: €1,500 Released</span>
+</div>
+</div>
+</div>
+</div><div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm space-y-space-sm"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">bolt</span><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">STAGE 9 QUICK-LAUNCH TOOLS &amp; MODALS</span></div><span class="font-label-sm text-label-sm text-secondary">6 Relocation Utilities</span></div><div class="flex flex-wrap items-center gap-space-sm"><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">luggage</span><span>Pre-Departure Packing &amp; Briefing</span></button><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">thermostat</span><span>Seasonal Packing Comparison</span></button><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">scale</span><span>Luggage Weight Calculator (59kg)</span></button><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">ac_unit</span><span>Finnish Winter Gear Guide</span></button><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-md text-label-md font-semibold transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px]">draw</span><span>HOAS Lease Signing</span></button><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[16px] text-tertiary">account_balance</span><span>DVV &amp; OP Pankki SEPA Setup</span></button></div></div>
+<!-- Interactive Dual-Country European Mobility Route Banner -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-space-lg shadow-md relative overflow-hidden">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-lg relative z-10">
+<!-- Stage Year 1: Finland -->
+<div class="flex items-start gap-space-md flex-1">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest text-inverse-surface flex items-center justify-center font-bold text-title-lg shrink-0 shadow">
+          FI
+        </div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">YEAR 1 (2025–2026)</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/70">60 ECTS</span>
+</div>
+<div class="font-title-lg text-title-lg text-inverse-on-surface">University of Helsinki + Nokia Bell Labs</div>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80">
+            Helsinki, Finland · Primary Residence Permit under <strong class="text-primary-container">Directive (EU) 2016/801</strong>. D-Visa 100-day sticker + 1-Year Biometric Card.
+          </p>
+</div>
+</div>
+<!-- Connector with Protocol Tag -->
+<div class="flex flex-col items-center justify-center px-space-md py-space-sm border-l border-r border-inverse-on-surface/10 max-w-xs text-center shrink-0">
+<div class="flex items-center gap-2 text-primary-container font-label-md text-label-md font-semibold">
+<span>Intra-EU Schengen Mobility</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+<p class="font-label-sm text-label-sm text-inverse-on-surface/70 mt-1">
+          Zero additional embassy filings. 360-Day Mobility Notification Protocol via Consortium Secretariat.
+        </p>
+</div>
+<!-- Stage Year 2: Sweden -->
+<div class="flex items-start gap-space-md flex-1">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest text-inverse-surface flex items-center justify-center font-bold text-title-lg shrink-0 shadow">
+          SE
+        </div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold">YEAR 2 (2026–2027)</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/70">60 ECTS</span>
+</div>
+<div class="font-title-lg text-title-lg text-inverse-on-surface">KTH Royal Institute of Technology</div>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80">
+            Stockholm, Sweden · Swedish Migration Agency (Migrationsverket) institutional notification automatically transmitted May 2026.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Command 2-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN (8 cols - 66%) -->
+<div class="lg:col-span-8 flex flex-col space-y-space-lg">
+<!-- Section A: Finnish Residence Permit (Migri) Filing Stepper -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">CONSULAR &amp; IMMIGRATION TRACKER</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">Stage 9 of 10</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">Finnish Residence Permit (Migri) Interactive Filing Pipeline</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary">Est. Delivery:</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">June 26, 2025</span>
+</div>
+</div>
+<!-- Progress Stepper List -->
+<div class="relative pl-6 space-y-space-lg mt-space-md before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-surface-container-high">
+<!-- Step 1: Completed -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[12px] shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-title-md text-title-md text-on-surface">1. Enter Finland e-Service Account Linked</span>
+<span class="font-label-sm text-label-sm text-secondary">Completed May 2, 2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Application <span class="font-mono text-on-surface font-semibold">OLE_OPIS-2025-99412</span> submitted under the "First Residence Permit for Studies" statutory track. Student identity verified via Suomi.fi partner token.
+              </p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[12px] shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-title-md text-title-md text-on-surface">2. EACEA Scholarship Grant Letter Attached</span>
+<span class="font-label-sm text-label-sm text-secondary">Verified by Migri Bot</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Consortium grant allowance of <span class="font-semibold text-on-surface">€1,400.00/month</span> exceeds Finnish statutory subsistence threshold of <span class="font-semibold text-on-surface">€560.00/month</span> by 250%. Bank deposit requirement formally waived.
+              </p>
+</div>
+</div>
+<!-- Step 3: Completed -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[12px] shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-title-md text-title-md text-on-surface">3. Allianz Comprehensive Health Coverage Bound</span>
+<span class="font-label-sm text-label-sm text-secondary">Verified Compliance</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Policy #AZ-EMJM-2025-884102 valid across all Schengen zones with €100,000 maximum coverage with €0 deductible (exceeds Migri’s €40,000 baseline).
+              </p>
+</div>
+</div>
+<!-- Step 4: ACTIVE / CURRENT -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[12px] ring-4 ring-primary-container/30">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex-1 shadow-md space-y-space-sm border-l-4 border-primary">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface font-bold">4. VFS Global Biometrics &amp; Passport Verification</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">ACTION REQUIRED</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">June 12, 2025 · 10:30 IST</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Venue: <strong>VFS Global Finland Visa Application Centre</strong>, Shivaji Stadium Metro Station, Mezzanine Floor, Baba Kharak Singh Marg, Connaught Place, New Delhi 110001, India.
+              </p>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">confirmation_number</span> Appointment Ref: DEL-FI-2025-00918
+                </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">transit_enterexit</span> Transit Permit (DAC-DEL-DAC) cleared
+                </span>
+</div>
+</div>
+</div>
+<!-- Step 5: Upcoming -->
+<div class="relative flex items-start gap-space-md opacity-75">
+<div class="absolute -left-6 top-0 w-5 h-5 rounded-full bg-surface-container-high text-secondary flex items-center justify-center text-[12px]">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<span class="font-title-md text-title-md text-secondary">5. Finnish D-Visa Stamping &amp; Residence Permit Card Dispatch</span>
+<span class="font-label-sm text-label-sm text-secondary">Est. 10–14 working days</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Fast-track D-Visa sticker affixed to passport immediately upon approval, permitting seamless landing in Helsinki. Physical Biometric Residence Permit Card shipped to Helsinki University welcome desk.
+              </p>
+</div>
+</div>
+</div>
+<!-- Action Box: Direct Physical VFS Checklist -->
+<div class="mt-space-lg p-space-md rounded-xl bg-surface-container-low space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
+<span class="font-title-md text-title-md text-on-surface">VFS Biometrics Dossier Physical Carry-On Pack (7 Verified Items)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">task_alt</span> 7/7 Ready
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">Original Passport (Valid to Sep 2028 · 6 blank pages)</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">2 Finnish Standard Photos (47x36mm, neutral expression)</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">Printed Enter Finland Submission Receipt (MP_1)</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">Official EACEA Grant Award Letter with QR Validator</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">BUBT B.Sc Certificate + MOFA Dhaka Attestation</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">Allianz Worldwide Comprehensive Insurance Card</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest md:col-span-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="truncate">University of Helsinki Letter of Acceptance signed by Consortium Coordinator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section B: HOAS Helsinki Housing Allocation -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">STUDENT ACCOMMODATION</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Priority Voucher Applied</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">HOAS Helsinki Housing &amp; Otaniemi Allocation</h2>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>HOAS Lease Agreement Draft</span>
+</button>
+</div>
+<!-- Housing Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Room Option 1: Selected Primary -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm border-l-4 border-tertiary relative">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">1ST PREFERENCE · RESERVED</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">€465 / month</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface">HOAS Kamppi / Jätkäsaari Studio</div>
+<p class="font-body-sm text-body-sm text-secondary">Furnished 24m² private single studio apartment with kitchenette, private ensuite, 1Gbps fiber internet, and sauna access.</p>
+</div>
+<div class="space-y-1 text-on-surface-variant font-label-sm text-label-sm pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">directions_subway</span>
+<span>8 mins tram/metro direct to University of Helsinki City Center Campus</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">check</span>
+<span>Deposit (€500) waived via EMJM Consortium Institutional Guarantee</span>
+</div>
+</div>
+</div>
+<!-- Room Option 2: Fallback -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm font-medium">FALLBACK PREFERENCE</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">€410 / month</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface">HOAS Otaniemi / Servinkuja Room</div>
+<p class="font-body-sm text-body-sm text-secondary">Furnished 18m² room in 2-person shared unit adjacent to Nokia Bell Labs &amp; Aalto AI research clusters.</p>
+</div>
+<div class="space-y-1 text-on-surface-variant font-label-sm text-label-sm pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">directions_subway</span>
+<span>12 mins metro ride to Helsinki Central Station</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">info</span>
+<span>Waitlist backup rank: #2 in cohort queue</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">Rent is directly deducted from the €1,400 monthly grant account with zero manual transfer hassle.</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Auto-Debit Configured</span>
+</div>
+</div>
+<!-- Section C: DVV Personal Identity Code & OP Pankki Pre-Registration -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">FINNISH ADMINISTRATIVE ONBOARDING</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">Finnish ID Code (Henkilötunnus) &amp; OP Pankki SEPA Account</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- DVV Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">DVV Registration</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold">Pre-Booked</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Digital and Population Data Services Agency (Lintulahdenkatu 2, Helsinki).
+            </p>
+<div class="pt-2 text-on-surface font-body-sm text-body-sm space-y-1">
+<div>Appointment: <strong class="text-on-surface">Aug 20, 2025 · 09:15 EEST</strong></div>
+<div class="text-secondary text-label-sm">Issues permanent Finnish Henkilötunnus for tax, healthcare (YTHS), and public transit student cards (HSL).</div>
+</div>
+</div>
+<!-- OP Pankki Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">OP Osuuspankki SEPA Account</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/40 text-on-primary-container font-label-sm text-label-sm font-semibold">Pre-Fill Sent</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Direct Finnish IBAN issuance for Erasmus Mundus €1,400 monthly living stipends.
+            </p>
+<div class="pt-2 text-on-surface font-body-sm text-body-sm space-y-1">
+<div>Advance Phase 1 Payout: <strong class="text-tertiary">€2,500.00</strong></div>
+<div class="text-secondary text-label-sm">Disbursed automatically within 48h of Finnish ID verification at the Helsinki Central branch.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (4 cols - 34%) -->
+<div class="lg:col-span-4 flex flex-col space-y-space-lg">
+<!-- Section D: Embassy & Flight Logistics Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">FLIGHT &amp; ARRIVAL LOGISTICS</span>
+<span class="material-symbols-outlined text-primary text-[20px]">airplane_ticket</span>
+</div>
+<div class="space-y-space-sm">
+<div class="p-space-sm rounded-xl bg-surface-container-low space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Recommended Routing</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Aug 18, 2025</span>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-secondary">
+<span class="font-mono text-on-surface font-semibold">DAC 04:20</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+<span class="font-mono text-on-surface font-semibold">DOH 07:10</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+<span class="font-mono text-on-surface font-semibold">HEL 15:45</span>
+</div>
+<div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-secondary border-t border-surface-container-high">
+<span>Finnair AY132 / Qatar Airways</span>
+<span class="text-tertiary font-semibold">Luggage: 2x 23kg + 10kg</span>
+</div>
+</div>
+<!-- Travel Allowance -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-secondary">Travel Allowance (EACEA Leg 1)</div>
+<div class="font-headline-md text-headline-md text-on-surface">€1,500.00</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+              Claim Booking
+            </button>
+</div>
+</div>
+<div class="text-label-sm text-label-sm text-secondary space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[14px]">pin_drop</span>
+<span>Arrival Port: Helsinki-Vantaa International (HEL) Terminal 2</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[14px]">train</span>
+<span>I-Train directly connects Airport to Helsinki Central Station in 28 mins</span>
+</div>
+</div>
+</div>
+<!-- Section E: Document Legalization Matrix -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">LEGALIZATION &amp; ATTESTATION</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">gavel</span>
+</div>
+<div class="space-y-2">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<div class="space-y-0.5">
+<div class="font-semibold text-on-surface">Bangladesh MOFA Attestation</div>
+<div class="text-label-sm text-secondary">B.Sc Certificate &amp; Transcripts</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Valid
+            </span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<div class="space-y-0.5">
+<div class="font-semibold text-on-surface">Police Clearance Certificate</div>
+<div class="text-label-sm text-secondary">CID Special Branch · Valid to Sep 2025</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Cleared
+            </span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<div class="space-y-0.5">
+<div class="font-semibold text-on-surface">English Medium Certificate</div>
+<div class="text-label-sm text-secondary">MOI Letter from BUBT Registrar</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Exempt
+            </span>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm">
+<div class="space-y-0.5">
+<div class="font-semibold text-on-surface">EACEA Grant Agreement</div>
+<div class="text-label-sm text-secondary">Apostille / Digital Hash Sign-off</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Sealed
+            </span>
+</div>
+</div>
+</div>
+<!-- Section F: Peer Support & Helsinki Buddy Network -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">PEER BUDDY &amp; ON-ARRIVAL</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">groups</span>
+</div>
+<!-- Assigned Tutor -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Warm smiling portrait of Liisa Virtanen, a Finnish master's student and academic peer tutor at University of Helsinki, wearing a cozy knit sweater outdoors with classic Nordic architecture in soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDATN1qPrlhbMqmnjx9N609EZHzOz7vM5I23rYn6XDYXI0L6AyvjZcbHl-2dgKkOmWLYRqz86AwBTT1tMqBNvLhpwMFUgixe_cbs80sq4K0KdzBkwcqnFvmD9tuW2xdxKPnMTLO8qUyqm_3ZHRGKiRfYpBOGv6MLfbGfHcARSjPwuN9Frs-6WAzJtcZKkShWfZ8waaAKIMDfaJE4y-lQbo-gxSZpT4-NGdRbTtZ7W0">
+<div class="min-w-0 flex-1">
+<div class="font-title-md text-title-md text-on-surface truncate">Liisa Virtanen</div>
+<p class="font-label-sm text-label-sm text-secondary truncate">2nd Year DEAI Scholar (Helsinki → KTH)</p>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm mt-0.5">
+<span class="material-symbols-outlined text-[12px]">chat</span>
+<span>Available on WhatsApp &amp; Signal</span>
+</div>
+</div>
+</div>
+<!-- Cohort Community Box -->
+<div class="space-y-2">
+<div class="flex items-center justify-between text-on-surface font-body-sm text-body-sm">
+<span>DEAI 2025–2027 Cohort:</span>
+<strong class="text-on-surface">24 Scholars (16 Nations)</strong>
+</div>
+<div class="flex items-center justify-between text-on-surface font-body-sm text-body-sm">
+<span>ESN Helsinki Airport Pickup:</span>
+<span class="text-tertiary font-semibold">Registered (HEL T2)</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+<span>Join Helsinki Scholars WhatsApp Group</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Dispatch Bar -->
+<div class="sticky bottom-4 z-30 bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl p-space-md shadow-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">VFS New Delhi Biometrics Appointment in 14 Days</div>
+<p class="font-body-sm text-body-sm text-secondary">Ensure physical carry-on envelope is sealed with the 7 authenticated documents.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm w-full md:w-auto justify-end">
+<button class="px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Consular Cover Letter</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>Schedule Pre-Departure Advisory</span>
+</button>
+<button class="px-5 py-2 rounded-full bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-md text-label-md font-bold transition-transform active:scale-95 shadow" type="button">
+        Confirm Biometrics Pack Complete
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for checklist or fast-track sync feedback
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (this.innerText.includes('Migri Fast-Track Sync')) {
+        const icon = this.querySelector('.material-symbols-outlined');
+        if (icon) icon.classList.add('animate-spin');
+        setTimeout(() => {
+          if (icon) icon.classList.remove('animate-spin');
+        }, 1200);
+      }
+    });
+  });
+</script></main></div>
+
+</body></html>

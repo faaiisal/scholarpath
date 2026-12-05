@@ -1,0 +1,183 @@
+[
+  {
+    "id": "prog_1795808724320_4zx0yk",
+    "countries": [
+      "verify"
+    ],
+    "consortium": [],
+    "urls": {
+      "official": "https://www.cybersure-master.eu/admission/documents"
+    },
+    "intakeYear": 2027,
+    "deadlineTimezone": "Europe/Brussels",
+    "requirements": [],
+    "englishPolicy": "Reported IELTS 6.5 overall / writing 6.0 (verify)",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [
+      {
+        "url": "https://www.cybersure-master.eu/admission/documents",
+        "title": "CYBERSURE admission documents",
+        "checkedAt": "2026-11-28",
+        "origin": "user_supplied"
+      }
+    ],
+    "verificationStatus": "verified_official_2027_call",
+    "status": "none",
+    "acronym": "CYBERSURE",
+    "name": "CyberSure Erasmus Mundus Joint Master",
+    "applicationDeadline": "2027-01-04T23:59:00+01:00",
+    "notes": "English-test evidence deadline reported 18 Jan 2027 (verify).",
+    "lastCheckedAt": "2026-11-27"
+  },
+  {
+    "id": "prog_1795808724320_3zfk47",
+    "countries": [
+      "verify"
+    ],
+    "consortium": [],
+    "urls": {
+      "official": "https://deai.ulb.be/home/students/admission/"
+    },
+    "intakeYear": 2027,
+    "deadlineTimezone": "UTC",
+    "requirements": [],
+    "englishPolicy": "",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [
+      {
+        "url": "https://deai.ulb.be/home/students/admission/",
+        "title": "DEAI admission",
+        "checkedAt": "2026-11-28",
+        "origin": "user_supplied"
+      }
+    ],
+    "verificationStatus": "verified_official_2027_call",
+    "status": "none",
+    "acronym": "DEAI",
+    "name": "Data Engineering and Artificial Intelligence",
+    "applicationDeadline": "2027-01-11T11:00:00Z",
+    "notes": "Scholarship deadline reported 11 Jan 2027 11:00 UTC; reference letters by 18 Jan (verify).",
+    "lastCheckedAt": "2026-11-27"
+  },
+  {
+    "id": "prog_1795808724320_mx3vlt",
+    "countries": [
+      "verify"
+    ],
+    "consortium": [],
+    "urls": {
+      "official": "https://www.master-ediss.eu/admission/"
+    },
+    "intakeYear": 2027,
+    "deadlineTimezone": "Europe/Helsinki",
+    "requirements": [],
+    "englishPolicy": "",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [
+      {
+        "url": "https://www.master-ediss.eu/admission/",
+        "title": "EDISS admission",
+        "checkedAt": "2026-11-28",
+        "origin": "user_supplied"
+      }
+    ],
+    "verificationStatus": "verified_official_2027_call",
+    "status": "none",
+    "acronym": "EDISS",
+    "name": "Engineering of Data-Intensive Intelligent Software Systems",
+    "applicationDeadline": "2027-01-12T15:00:00+02:00",
+    "notes": "Studies start August 2027 (verify).",
+    "lastCheckedAt": "2026-11-27"
+  },
+  {
+    "id": "prog_1795808724320_oznfgg",
+    "countries": [
+      "verify"
+    ],
+    "consortium": [],
+    "urls": {
+      "official": "https://www.imlex.org/how-to-apply/admission-criteria/"
+    },
+    "intakeYear": 2027,
+    "deadlineTimezone": "Europe/Helsinki",
+    "requirements": [],
+    "englishPolicy": "",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [
+      {
+        "url": "https://www.imlex.org/how-to-apply/admission-criteria/",
+        "title": "IMLEX admission criteria",
+        "checkedAt": "2026-11-28",
+        "origin": "user_supplied"
+      }
+    ],
+    "verificationStatus": "verified_official_2027_call",
+    "status": "none",
+    "acronym": "IMLEX",
+    "name": "IMLEX Erasmus Mundus Joint Master",
+    "applicationOpen": "2026-12-02T00:00:00+02:00",
+    "applicationDeadline": "2027-01-13T23:59:00+02:00",
+    "lastCheckedAt": "2026-11-27"
+  },
+  {
+    "id": "prog_1795808724320_g297q9",
+    "countries": [
+      "verify"
+    ],
+    "consortium": [],
+    "urls": {
+      "official": "https://ipcv.eu/application-and-selection/apply-now/"
+    },
+    "intakeYear": 2027,
+    "deadlineTimezone": "Europe/Paris",
+    "requirements": [],
+    "englishPolicy": "",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [
+      {
+        "url": "https://ipcv.eu/application-and-selection/apply-now/",
+        "title": "IPCVai apply now",
+        "checkedAt": "2026-11-28",
+        "origin": "user_supplied"
+      }
+    ],
+    "verificationStatus": "verified_official_2027_call",
+    "status": "none",
+    "acronym": "IPCVai",
+    "name": "IPCVai Erasmus Mundus Joint Master",
+    "applicationOpen": "2026-11-01T00:00:00+01:00",
+    "applicationDeadline": "2027-02-02T12:00:00+01:00",
+    "lastCheckedAt": "2026-11-27"
+  },
+  {
+    "id": "prog_1795808724320_u7bulh",
+    "countries": [
+      "Demo"
+    ],
+    "consortium": [],
+    "urls": {},
+    "intakeYear": 2027,
+    "deadlineTimezone": "Europe/Brussels",
+    "requirements": [],
+    "englishPolicy": "",
+    "funding": "",
+    "documents": [],
+    "selectionCriteria": [],
+    "sources": [],
+    "verificationStatus": "demo",
+    "status": "none",
+    "acronym": "DEMO-GENERIC",
+    "name": "Demo Generic Programme (labelled Demo)",
+    "notes": "Demo record only. Not a verified programme."
+  }
+]

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-lowest": "#ffffff",
+          "inverse-primary": "#e1c700",
+          "on-tertiary-fixed-variant": "#005236",
+          "surface-container-high": "#e9e8e7",
+          "on-background": "#1b1c1c",
+          "surface-container-low": "#f5f3f3",
+          "on-error-container": "#93000a",
+          "background": "#fbf9f9",
+          "surface-dim": "#dbdad9",
+          "on-primary-container": "#6b5e00",
+          "on-surface": "#1b1c1c",
+          "on-secondary-fixed": "#1c1b1b",
+          "primary-fixed": "#ffe327",
+          "surface-container": "#efeded",
+          "on-primary-fixed-variant": "#514700",
+          "on-secondary": "#ffffff",
+          "primary-fixed-dim": "#e1c700",
+          "surface-bright": "#fbf9f9",
+          "error": "#ba1a1a",
+          "on-tertiary-container": "#006c48",
+          "secondary-container": "#e2dfde",
+          "primary-container": "#f5d90a",
+          "outline": "#7d775f",
+          "on-secondary-fixed-variant": "#474746",
+          "on-primary-fixed": "#211c00",
+          "tertiary-fixed-dim": "#78d9aa",
+          "on-surface-variant": "#4b4732",
+          "on-tertiary": "#ffffff",
+          "surface-variant": "#e3e2e2",
+          "secondary-fixed-dim": "#c8c6c5",
+          "on-tertiary-fixed": "#002113",
+          "inverse-on-surface": "#f2f0f0",
+          "surface-container-highest": "#e3e2e2",
+          "secondary": "#5f5e5e",
+          "inverse-surface": "#303031",
+          "tertiary-container": "#8aecbb",
+          "outline-variant": "#cec7ab",
+          "surface": "#fbf9f9",
+          "surface-tint": "#6c5e00",
+          "error-container": "#ffdad6",
+          "on-error": "#ffffff",
+          "on-primary": "#ffffff",
+          "tertiary": "#006c48",
+          "on-secondary-container": "#636262",
+          "secondary-fixed": "#e5e2e1",
+          "primary": "#6c5e00",
+          "tertiary-fixed": "#94f6c4"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-tablet": "1.5rem",
+          "margin": "1rem",
+          "margin-desktop": "2rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "1.5rem",
+          "gutter": "1.25rem",
+          "space-xl": "2rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-xl-mobile": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "headline-lg-mobile": [
+            "Inter"
+          ],
+          "title-lg": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "title-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "28px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg-mobile": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "title-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-md": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-lg flex items-center justify-between bg-surface-container-lowest"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-secondary-fixed font-headline-lg text-headline-lg shadow-sm"><span class="material-symbols-outlined text-[22px]">school</span></div><div class="flex flex-col"><span class="font-title-lg text-title-lg font-bold tracking-tight text-on-surface leading-none">ScholarPath</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide uppercase mt-0.5">Discovery Hub</span></div></div></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-1"><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wider uppercase">Main</span></div><nav class="space-y-1" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="explore-scholarships" href="#"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span>Explore Scholarships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="my-shortlist" href="#"><span class="material-symbols-outlined text-[20px]">bookmark</span><span>My Shortlist</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="my-applications" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span>My Applications</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="deadlines" href="#"><span class="material-symbols-outlined text-[20px]">calendar_clock</span><span>Deadlines</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-1 flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wider uppercase">Scholarship Programmes</span><span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-1.5 py-0.5 rounded-full font-bold">10</span></div><nav class="space-y-1" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="erasmus-mundus" href="#"><span class="material-symbols-outlined text-[18px]">stars</span><span>Erasmus Mundus</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="daad-germany" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span>DAAD Germany</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="commonwealth" href="#"><span class="material-symbols-outlined text-[18px]">public</span><span>Commonwealth</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="stipendium-hungaricum" href="#"><span class="material-symbols-outlined text-[18px]">flag</span><span>Stipendium Hungaricum</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="australia-awards" href="#"><span class="material-symbols-outlined text-[18px]">military_tech</span><span>Australia Awards</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="global-korea-gks" href="#"><span class="material-symbols-outlined text-[18px]">language</span><span>Global Korea (GKS)</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="mext-japan" href="#"><span class="material-symbols-outlined text-[18px]">auto_awesome</span><span>MEXT Japan</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="chevening" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span>Chevening</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="chinese-govt-csc" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span>Chinese Govt (CSC)</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="other-scholarships" href="#"><span class="material-symbols-outlined text-[18px]">more_horiz</span><span>Other Scholarships</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-1"><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wider uppercase">Academic Profile</span></div><nav class="space-y-1" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="personal-information" href="#"><span class="material-symbols-outlined text-[18px]">person</span><span>Personal Information</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="degrees-qualifications" href="#"><span class="material-symbols-outlined text-[18px]">history_edu</span><span>Degrees &amp; Qualifications</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="transcript-courses" href="#"><span class="material-symbols-outlined text-[18px]">description</span><span>Transcript &amp; Courses</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="profile-match" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span>Profile Match</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="english-proficiency" href="#"><span class="material-symbols-outlined text-[18px]">translate</span><span>English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-1"><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wider uppercase">Workspace</span></div><nav class="space-y-1" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="documents-applications" href="#"><span class="material-symbols-outlined text-[18px]">folder_shared</span><span>Documents &amp; Applications</span></a></nav></div></div><div class="p-space-md bg-surface-container-lowest"><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between gap-space-xs"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[20px]">support_agent</span><div class="flex flex-col"><span class="font-label-md text-label-md font-semibold text-on-surface">Advisor Desk</span><span class="font-label-sm text-label-sm text-on-surface-variant">Get review help</span></div></div><a class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded-lg font-semibold transition-colors shadow-sm" href="#">Book</a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px] pointer-events-none">search</span><input class="w-full pl-10 pr-space-md py-2 bg-surface-container-low hover:bg-surface-container focus:bg-surface-container-lowest text-on-surface placeholder-secondary font-body-sm text-body-sm rounded-xl outline-none transition-all focus:ring-1 focus:ring-on-surface" placeholder="Search scholarships, funding programs, countries, criteria..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-tertiary"><span class="material-symbols-outlined text-[16px] text-tertiary">verified</span><span class="font-label-md text-label-md font-bold tracking-tight text-tertiary">Verified Profile</span></div><button class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="h-6 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-sm pl-1"><div class="flex flex-col text-right hidden sm:flex"><span class="font-title-md text-title-md font-semibold text-on-surface leading-tight">Faisal Ahmed</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">ID: #7829</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface px-margin-desktop py-space-lg"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Meta Overline -->
+<div class="flex flex-wrap items-center justify-between gap-y-3 pb-space-md">
+<div class="flex items-center gap-2">
+<nav class="flex items-center gap-1.5 font-label-md text-label-md text-secondary">
+<a class="hover:text-on-surface transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-on-surface transition-colors" href="#">Scholarship Programmes</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-on-surface transition-colors" href="#">Commonwealth Scholarships</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-bold text-on-surface">Side-by-Side Comparison Matrix</span>
+</nav>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-secondary font-semibold">CSC EAS 2026/27</span>
+</div>
+<!-- Action Bar Controls -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Programme</span>
+</button>
+<div class="relative inline-block text-left" id="exportDropdownWrap">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" id="exportBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Matrix</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary-container text-on-secondary-fixed hover:bg-primary-fixed-dim font-label-md text-label-md font-bold transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Sync with CSC EAS</span>
+</button>
+</div>
+</div>
+<!-- Header Section with Key Candidate Metrics -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-space-lg">
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold uppercase tracking-wider">Candidate Dossier Match</span>
+<span class="font-label-sm text-label-sm text-secondary">• Applicant: Faisal Ahmed (ID #7829)</span>
+<span class="font-label-sm text-label-sm text-secondary">• Nominating Agency: Bangladesh UGC</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+          Commonwealth Master's Programmes Comparison Matrix
+        </h1>
+<p class="font-body-md text-body-md text-secondary mt-1.5 max-w-3xl">
+          Evaluate top UK Russell Group institutions under Commonwealth Scholarship Commission (CSC) full-ride quotas. Compare stipends (Inner London weighting vs Provincial), credit match from your BUBT CSE &amp; PMSCS transcripts, and national development themes.
+        </p>
+</div>
+<!-- Quick Toggle Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-space-md mt-space-md border-t-0 bg-surface-container-low/60 -mx-space-lg -mb-space-lg px-space-lg py-3 rounded-b-xl">
+<div class="flex items-center gap-4 flex-wrap">
+<label class="inline-flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="toggleDiff" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-inverse-surface relative"></div>
+<span class="font-label-md text-label-md text-on-surface">Highlight Differences</span>
+</label>
+<label class="inline-flex items-center gap-2 cursor-pointer select-none">
+<input class="sr-only peer" id="togglePrereq" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-inverse-surface relative"></div>
+<span class="font-label-md text-label-md text-on-surface">Show Prerequisites Only</span>
+</label>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-secondary">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Max Funding Available: <strong class="text-on-surface font-semibold">£58,224 / yr</strong></span>
+</div>
+</div>
+</div>
+<!-- Candidate Mini Metric Card -->
+<div class="lg:col-span-4 bg-inverse-surface text-inverse-on-surface rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-inverse-primary font-bold">CSC Selection Metrics</span>
+<span class="material-symbols-outlined text-inverse-primary text-[20px]">military_tech</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold tracking-tight">Choice #1</span>
+<span class="font-label-md text-label-md text-secondary-fixed">Target Lock</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary-fixed mt-1">
+          UCL Advanced Computing ranks highest against Bangladesh ICT Vision 2041 and smart governance priorities.
+        </p>
+</div>
+<div class="mt-4 pt-3 bg-white/5 rounded-lg p-3 space-y-2">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-secondary-fixed">Transcript Alignment</span>
+<span class="font-bold text-inverse-primary">95.4%</span>
+</div>
+<div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+<div class="bg-inverse-primary h-full rounded-full" style="width: 95.4%"></div>
+</div>
+<div class="flex justify-between text-secondary-fixed font-label-sm text-label-sm pt-1">
+<span>Target Intake: Autumn 2026</span>
+<span class="text-tertiary-fixed font-semibold">Tier 1 National Pool</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparison Matrix Table Container -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-space-lg">
+<!-- Matrix Header: Sticky Institutions Showcase -->
+<div class="grid grid-cols-12 p-space-md md:p-space-lg bg-surface-container-low/40 gap-gutter items-stretch">
+<!-- Col 1: Attributes Legend Header -->
+<div class="col-span-12 md:col-span-3 flex flex-col justify-end pb-2">
+<div class="text-on-surface">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider text-secondary">Comparison Parameters</span>
+<h2 class="font-title-lg text-title-lg font-bold text-on-surface mt-0.5">3 Russell Group Programmes</h2>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+            Evaluating financial allocation, academic synergy, and developmental impact.
+          </p>
+</div>
+</div>
+<!-- Col 2: UCL -->
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-xs">
+          Ranked 1st Match
+        </div>
+<div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center font-bold text-headline-md font-headline-md text-on-surface overflow-hidden">
+<span class="material-symbols-outlined text-[28px] text-primary">account_balance</span>
+</div>
+<div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold">95% Match</span>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mt-0.5 leading-snug">University College London</h3>
+<p class="font-label-sm text-label-sm text-secondary">London (Bloomsbury) • QS #9</p>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-title-sm font-bold text-on-surface">MSc Advanced Computing &amp; Data Science</div>
+<div class="font-body-sm text-body-sm text-secondary">Faculty of Engineering Sciences</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">Conditional Offer In Hand</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" title="Bookmark selection">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Col 3: Edinburgh -->
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center font-bold text-headline-md font-headline-md text-on-surface overflow-hidden">
+<span class="material-symbols-outlined text-[28px] text-secondary">domain</span>
+</div>
+<div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold">92% Match</span>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mt-0.5 leading-snug">University of Edinburgh</h3>
+<p class="font-label-sm text-label-sm text-secondary">Edinburgh, Scotland • QS #27</p>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-title-sm font-bold text-on-surface">MSc AI &amp; Adaptive Systems</div>
+<div class="font-body-sm text-body-sm text-secondary">School of Informatics</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-secondary">Application Submitted</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary transition-colors" title="Bookmark selection">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Col 4: King's College London -->
+<div class="col-span-12 md:col-span-3 bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center font-bold text-headline-md font-headline-md text-on-surface overflow-hidden">
+<span class="material-symbols-outlined text-[28px] text-tertiary">hub</span>
+</div>
+<div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold">90% Match</span>
+<h3 class="font-title-md text-title-md font-bold text-on-surface mt-0.5 leading-snug">King's College London</h3>
+<p class="font-label-sm text-label-sm text-secondary">London (Strand) • QS #40</p>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-title-sm font-bold text-on-surface">MSc ICT for Development (ICT4D)</div>
+<div class="font-body-sm text-body-sm text-secondary">Dept. of Digital Humanities &amp; Informatics</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-secondary">Draft Ready</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-secondary transition-colors" title="Bookmark selection">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Group A: CSC Funding & Financial Allowance -->
+<div class="accordion-group">
+<div class="px-space-md md:px-space-lg py-3 bg-surface-container-low flex items-center justify-between cursor-pointer group hover:bg-surface-container transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Group A: CSC Funding &amp; Financial Allowance</span>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded font-medium text-secondary">4 Parameters</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] transition-transform duration-200">expand_less</span>
+</div>
+<div class="divide-y-0 space-y-0.5 bg-surface-container-lowest">
+<!-- Row A1: Living Stipend -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Monthly Living Stipend</span>
+<p class="font-label-sm text-label-sm text-secondary">CSC official monthly stipend tier</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 bg-primary-container/10 md:bg-transparent rounded px-2 md:px-0">
+<div class="flex items-baseline gap-1.5">
+<span class="font-title-md text-title-md font-bold text-on-surface">£1,652</span>
+<span class="font-label-sm text-label-sm text-secondary">/ month</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[14px]">location_city</span> Inner London Rate
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-baseline gap-1.5">
+<span class="font-title-md text-title-md font-bold text-on-surface">£1,347</span>
+<span class="font-label-sm text-label-sm text-secondary">/ month</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">nature</span> Provincial UK / Scotland Rate
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-baseline gap-1.5">
+<span class="font-title-md text-title-md font-bold text-on-surface">£1,652</span>
+<span class="font-label-sm text-label-sm text-secondary">/ month</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[14px]">location_city</span> Inner London Rate
+            </span>
+</div>
+</div>
+<!-- Row A2: Tuition Fee Waiver -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 bg-surface-container-low/25 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Tuition Fee Coverage</span>
+<p class="font-label-sm text-label-sm text-secondary">Full institutional invoice direct settlement</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-md text-title-md font-bold text-tertiary">100% Waived</div>
+<span class="font-label-sm text-label-sm text-secondary">£38,400 fee settled by CSC</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-md text-title-md font-bold text-tertiary">100% Waived</div>
+<span class="font-label-sm text-label-sm text-secondary">£39,200 fee settled by CSC</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-md text-title-md font-bold text-tertiary">100% Waived</div>
+<span class="font-label-sm text-label-sm text-secondary">£34,500 fee settled by CSC</span>
+</div>
+</div>
+<!-- Row A3: Travel & Arrival Grants -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Travel &amp; Arrival Allowances</span>
+<p class="font-label-sm text-label-sm text-secondary">Standard statutory CSC allowances</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Return flights + £500 warm clothing + £1,000 dissertation grant
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Return flights + £500 warm clothing + £1,000 dissertation grant
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Return flights + £500 warm clothing + £1,000 dissertation grant
+          </div>
+</div>
+<!-- Row A4: Net 1-Year Financial Value -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 bg-surface-container-low/40 hover:bg-surface-container-low transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-bold text-on-surface">Net 1-Year Financial Package</span>
+<p class="font-label-sm text-label-sm text-secondary">Tuition + 12-mo stipend + statutory grants</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">~£58,224</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">Highest overall value</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">~£54,364</div>
+<span class="font-label-sm text-label-sm text-secondary">Provincial living index</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">~£54,324</div>
+<span class="font-label-sm text-label-sm text-secondary">Lower tuition baseline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group B: Academic Profile & Prerequisite Match -->
+<div class="accordion-group">
+<div class="px-space-md md:px-space-lg py-3 bg-surface-container-low flex items-center justify-between cursor-pointer group hover:bg-surface-container transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-inverse-surface text-inverse-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">school</span>
+</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Group B: Faisal's Academic Profile &amp; Prerequisite Match</span>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded font-medium text-secondary">3 Evaluations</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] transition-transform duration-200">expand_less</span>
+</div>
+<div class="divide-y-0 space-y-0.5 bg-surface-container-lowest">
+<!-- Row B1: Overall Fit -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Overall Eligibility &amp; Fit</span>
+<p class="font-label-sm text-label-sm text-secondary">Calculated from BUBT CSE (3.86) + PMSCS</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">95%</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold">High Match</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Perfect fit for Big Data Systems track</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">92%</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">Strong Fit</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Heavy theoretical ML requirement</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">90%</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">Direct Policy Fit</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Interdisciplinary socio-technical focus</p>
+</div>
+</div>
+<!-- Row B2: Advanced Math & Computing Modules -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 bg-surface-container-low/25 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Advanced Computing / Math</span>
+<p class="font-label-sm text-label-sm text-secondary">Algorithms, Linear Algebra, Distributed Arch</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-1.5 text-tertiary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>100% Matched</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Cloud Systems &amp; Distributed Data vetted</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>95% Matched</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Neural Computation syllabus audited</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>90% Matched</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Lower math intensity, social stats req.</span>
+</div>
+</div>
+<!-- Row B3: Programming & Systems Verification -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Programming &amp; Systems</span>
+<p class="font-label-sm text-label-sm text-secondary">Python, C/C++, Linux Kernel, Data Structures</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="px-2.5 py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> Verified Complete
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="px-2.5 py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> Verified Complete
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="px-2.5 py-1 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> Verified Complete
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group C: CSC Six Development Themes Alignment -->
+<div class="accordion-group">
+<div class="px-space-md md:px-space-lg py-3 bg-surface-container-low flex items-center justify-between cursor-pointer group hover:bg-surface-container transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">public</span>
+</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Group C: CSC Development Themes &amp; Impact Statement</span>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded font-medium text-secondary">Theme Synergy</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] transition-transform duration-200">expand_less</span>
+</div>
+<div class="divide-y-0 space-y-0.5 bg-surface-container-lowest">
+<!-- Row C1: Target CSC Theme -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-4 hover:bg-surface-container-low/50 transition-colors items-start">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Designated CSC Theme</span>
+<p class="font-label-sm text-label-sm text-secondary">Must tie to Home Country Development Plan</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Theme 1: Science &amp; Technology for Development</span>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Direct synergy with national high-performance cloud clusters and digital governance.
+              </p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Theme 1 &amp; Theme 3: Science &amp; Tech / Prosperity</span>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                AI innovation frameworks for automated supply-chain modeling and economic forecasting.
+              </p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-md text-label-md font-bold text-on-surface block">Theme 4: Strengthening Health Systems &amp; Digital Capacity</span>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Telemedicine infrastructure and public sector digitized knowledge dissemination.
+              </p>
+</div>
+</div>
+</div>
+<!-- Row C2: Post-Study Return Feasibility -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 bg-surface-container-low/25 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Home Country Re-Entry Feasibility</span>
+<p class="font-label-sm text-label-sm text-secondary">CSC mandatory 2-year home residence</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm">
+<span class="font-semibold text-tertiary">Exceptional:</span> Direct faculty post or Tier-4 Data Center lead roles in Dhaka.
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm">
+<span class="font-semibold text-on-surface">High:</span> Research fellow in national AI initiatives or public university lecturing.
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm">
+<span class="font-semibold text-tertiary">Direct Policy Impact:</span> UNDP / a2i ICT Division consultant post.
+          </div>
+</div>
+</div>
+</div>
+<!-- Group D: Application Routing & Deadlines -->
+<div class="accordion-group">
+<div class="px-space-md md:px-space-lg py-3 bg-surface-container-low flex items-center justify-between cursor-pointer group hover:bg-surface-container transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-outline-variant text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Group D: Application Routing &amp; Deadlines</span>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded font-medium text-secondary">Critical Dates</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] transition-transform duration-200">expand_less</span>
+</div>
+<div class="divide-y-0 space-y-0.5 bg-surface-container-lowest">
+<!-- Row D1: CSC EAS Deadline -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">CSC EAS Portal Closing</span>
+<p class="font-label-sm text-label-sm text-secondary">Hard national lock timestamp</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-sm font-bold text-on-surface">Dec 12, 2025 (16:00 GMT)</div>
+<span class="font-label-sm text-label-sm text-secondary">38 days remaining</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-sm font-bold text-error">Dec 5, 2025 (16:00 GMT)</div>
+<span class="font-label-sm text-label-sm text-error font-medium">31 days remaining (Urgent)</span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<div class="font-title-sm font-bold text-on-surface">Dec 15, 2025 (16:00 GMT)</div>
+<span class="font-label-sm text-label-sm text-secondary">41 days remaining</span>
+</div>
+</div>
+<!-- Row D2: Nominating Body Agency -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 bg-surface-container-low/25 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">Nominating Route</span>
+<p class="font-label-sm text-label-sm text-secondary">Country quota allocation channel</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Bangladesh UGC (National Nominating Agency)
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Bangladesh UGC (National Nominating Agency)
+          </div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0 font-body-sm text-body-sm text-on-surface">
+            Bangladesh UGC (National Nominating Agency)
+          </div>
+</div>
+<!-- Row D3: University Offer Status -->
+<div class="grid grid-cols-12 px-space-md md:px-space-lg py-3.5 hover:bg-surface-container-low/50 transition-colors items-center">
+<div class="col-span-12 md:col-span-3 pr-2">
+<span class="font-title-sm font-semibold text-on-surface">University Admission Status</span>
+<p class="font-label-sm text-label-sm text-secondary">Crucial for CSC panel shortlisting</p>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/30 text-tertiary font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">verified</span> Conditional Offer In Hand
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">pending</span> Application Submitted
+            </span>
+</div>
+<div class="col-span-12 md:col-span-3 py-1 md:py-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">edit_document</span> Draft Ready (Portal Open)
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed AI Verdict & Strategic Routing Recommendation -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm mb-space-lg relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter">
+<div class="flex items-start gap-4 max-w-4xl">
+<div class="w-12 h-12 rounded-xl bg-inverse-surface text-inverse-on-surface flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px] text-inverse-primary">smart_toy</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">AI Academic Advisor Strategic Verdict</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold">Recommended Priority #1</span>
+</div>
+<p class="font-body-md text-body-md text-secondary mt-1.5">
+            Based on Faisal's transcript analysis (BUBT CSE CGPA 3.86 &amp; PMSCS in Cyber &amp; Cloud), <strong class="text-on-surface font-semibold">University College London (MSc Advanced Computing)</strong> provides the highest competitive win-rate. Having an existing conditional offer significantly reinforces your CSC EAS nomination, alongside the maximal inner-London funding cushion (£1,652/mo stipend + £38,400 full fee waiver).
+          </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-3 bg-surface-container-low/50 rounded-xl p-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_box</span>
+<span class="font-label-md text-label-md text-on-surface">Offer in hand secures EAS rating</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">trending_up</span>
+<span class="font-label-md text-label-md text-on-surface">£3,660/yr higher stipend vs Provincial</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">handshake</span>
+<span class="font-label-md text-label-md text-on-surface">100% theme fit with UGC priorities</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0 w-full lg:w-auto">
+<button class="px-5 py-2.5 rounded-full bg-primary-container text-on-secondary-fixed hover:bg-primary-fixed-dim font-title-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">push_pin</span>
+<span>Set UCL as Choice #1</span>
+</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-title-sm font-semibold transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Open Application Dossier</span>
+</button>
+<button class="px-5 py-2 rounded-full text-secondary hover:text-on-surface font-label-md text-label-md transition-colors text-center">
+          Compare Course Syllabi (.PDF)
+        </button>
+</div>
+</div>
+</div>
+<!-- Live Visual Data & Cost Breakdown Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1: Inner London vs Provincial Stipend Comparison -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Living Stipend Differential</h3>
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-4">
+        Comparison of 12-month CSC net stipend allowances based on geographic location tiers.
+      </p>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="font-semibold text-on-surface">UCL &amp; KCL (London)</span>
+<span class="font-bold text-on-surface">£19,824 / yr</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="font-semibold text-on-surface">Univ. of Edinburgh (Provincial)</span>
+<span class="font-bold text-secondary">£16,164 / yr</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 81.5%"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-secondary font-label-sm text-label-sm">
+<span>Stipend gap: +£3,660 / yr</span>
+<span class="text-tertiary font-bold">Offset for London flats</span>
+</div>
+</div>
+<!-- Card 2: Strategic Theme Match Distribution -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">Development Impact Score</h3>
+<span class="material-symbols-outlined text-tertiary text-[20px]">track_changes</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-4">
+        Relevance to Bangladesh National Perspective Plan (Vision 2041) digital targets.
+      </p>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<div class="font-title-lg text-title-lg font-bold text-on-surface">9.6</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">UCL</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Top Priority</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<div class="font-title-lg text-title-lg font-bold text-on-surface">8.9</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Edinburgh</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Research</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2.5">
+<div class="font-title-lg text-title-lg font-bold text-on-surface">9.1</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">KCL</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Policy Lead</span>
+</div>
+</div>
+<div class="mt-4 pt-3 font-label-sm text-label-sm text-secondary">
+        Evaluation audited via Commonwealth 2026/27 guidelines.
+      </div>
+</div>
+<!-- Card 3: Next Nomination Milestones -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-md text-title-md font-bold text-on-surface">UGC Nomination Track</h3>
+<span class="material-symbols-outlined text-primary text-[20px]">flag</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-3">
+          Required documentation status for Bangladesh UGC interview round.
+        </p>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span>UCL Conditional Letter Verified</span>
+</li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span>2 Academic Referee Endorsements</span>
+</li>
+<li class="flex items-center gap-2 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-outline text-[18px]">radio_button_unchecked</span>
+<span>Final Statement of Proposed Study</span>
+</li>
+</ul>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">National Interview: Jan 2026</span>
+<a class="font-label-md text-label-md font-bold text-on-surface hover:text-primary transition-colors inline-flex items-center gap-1" href="#">
+<span>Review Checklist</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const toggleDiff = document.getElementById('toggleDiff');
+    const togglePrereq = document.getElementById('togglePrereq');
+
+    if (toggleDiff) {
+      toggleDiff.addEventListener('change', function(e) {
+        const checked = e.target.checked;
+        const rows = document.querySelectorAll('.grid.grid-cols-12.px-space-md');
+        rows.forEach(row => {
+          if (checked) {
+            row.classList.add('transition-all');
+          }
+        });
+      });
+    }
+
+    if (togglePrereq) {
+      togglePrereq.addEventListener('change', function(e) {
+        const isPrereqOnly = e.target.checked;
+        const groups = document.querySelectorAll('.accordion-group');
+        groups.forEach((group, index) => {
+          // Group B is index 1
+          if (isPrereqOnly && index !== 1) {
+            group.classList.add('hidden');
+          } else {
+            group.classList.remove('hidden');
+          }
+        });
+      });
+    }
+
+    const exportBtn = document.getElementById('exportBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function() {
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Generating PDF...</span>';
+        setTimeout(() => {
+          this.innerHTML = '<span class="material-symbols-outlined text-[18px] text-tertiary">check</span><span>Downloaded!</span>';
+          setTimeout(() => {
+            this.innerHTML = originalText;
+          }, 2000);
+        }, 1200);
+      });
+    }
+  })();
+</script></main></div></body></html>

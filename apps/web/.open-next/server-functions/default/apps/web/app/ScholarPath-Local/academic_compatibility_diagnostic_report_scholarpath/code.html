@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#6c5e00","error":"#ba1a1a","secondary-container":"#e2dfde","inverse-surface":"#303031","tertiary":"#006c48","outline-variant":"#cec7ab","on-primary":"#ffffff","on-error-container":"#93000a","surface-container-highest":"#e3e2e2","surface-container-high":"#e9e8e7","surface-container-low":"#f5f3f3","inverse-on-surface":"#f2f0f0","surface-container":"#efeded","primary-fixed":"#ffe327","on-error":"#ffffff","tertiary-fixed-dim":"#78d9aa","secondary":"#5f5e5e","on-surface":"#1b1c1c","tertiary-container":"#8aecbb","primary":"#6c5e00","on-background":"#1b1c1c","background":"#fbf9f9","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-primary-container":"#6b5e00","surface-bright":"#fbf9f9","secondary-fixed-dim":"#c8c6c5","on-primary-fixed-variant":"#514700","on-tertiary":"#ffffff","on-surface-variant":"#4b4732","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","outline":"#7d775f","tertiary-fixed":"#94f6c4","surface-dim":"#dbdad9","on-secondary-fixed-variant":"#474746","on-tertiary-container":"#006c48","on-tertiary-fixed":"#002113","on-primary-fixed":"#211c00","surface":"#fbf9f9","primary-fixed-dim":"#e1c700","on-secondary-fixed":"#1c1b1b","inverse-primary":"#e1c700","primary-container":"#f5d90a","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#005236","surface-variant":"#e3e2e2"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-tablet":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem",gutter:"1.25rem","gutter-desktop":"1.5rem","margin-desktop":"2rem",margin:"1rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"label-md":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"title-md":["Inter"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}],"body-lg":["15px",{lineHeight:"24px",fontWeight:"400"}],"title-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["15px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-space-md flex items-center gap-space-sm"><img alt="ScholarPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD5RF4azfN9etyV0C6Ef5VjeaQiTHu4QVocZ7Y4qF8huv7c9GQ5oq4aoDFJHvPj7fiQbNFCReShLUnkGRhoAG2TJ2pr-r5orKBniURHDsIQpyVMRn7bogKxbs3NrQk7DA92QNgJj0y4Mip2F9idYQIKCf_aVQNbQNTt4g8oE2VRvcQoCtABjWxkrRdUtSChl__jOlgCdW4htpnns1EGyTx0osZyuRo8JLVCVwozBCp6"/><span class="font-title-lg text-title-lg tracking-tight text-on-surface">ScholarPath</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MAIN</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="dashboard-overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-sm text-body-sm">Overview</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="explore-scholarships" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">travel_explore</span><span class="font-body-sm text-body-sm">Explore Scholarships</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">1.2k</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-shortlist" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-sm text-body-sm">My Shortlist</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">18</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="my-applications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">assignment_turned_in</span><span class="font-body-sm text-body-sm">My Applications</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">7</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="deadlines" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">schedule</span><span class="font-body-sm text-body-sm">Deadlines</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">4</span></a></nav></div><div class="space-y-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary"><span>SCHOLARSHIP PROGRAMMES</span><span class="material-symbols-outlined text-[16px]">expand_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="erasmus-mundus" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">public</span><span class="font-body-sm text-body-sm">Erasmus Mundus</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-medium">EMJMD</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="daad-germany" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">school</span><span class="font-body-sm text-body-sm">DAAD</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="commonwealth" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">flag</span><span class="font-body-sm text-body-sm">Commonwealth</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="stipendium-hungaricum" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">account_balance</span><span class="font-body-sm text-body-sm">Stipendium Hungaricum</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="australia-awards" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">award_star</span><span class="font-body-sm text-body-sm">Australia Awards</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="gks-korea" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">language</span><span class="font-body-sm text-body-sm">Global Korea (GKS)</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="mext-japan" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">stars</span><span class="font-body-sm text-body-sm">MEXT Japan</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="chevening" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">military_tech</span><span class="font-body-sm text-body-sm">Chevening</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="csc-china" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">local_library</span><span class="font-body-sm text-body-sm">Chinese Govt (CSC)</span></div></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="other-scholarships" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm">Other Scholarships</span></div></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">MY ACADEMIC PROFILE</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="personal-information" href="#"><span class="material-symbols-outlined text-[18px]">person</span><span class="font-body-sm text-body-sm">Personal Information</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="degrees-and-qualifications" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-sm text-body-sm">Degrees &amp; Qualifications</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcript-and-courses" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-sm text-body-sm">Transcript &amp; Courses</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="profile-match-ai" href="#"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-body-sm text-body-sm">Profile Match (AI)</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="english-proficiency" href="#"><span class="material-symbols-outlined text-[18px]">record_voice_over</span><span class="font-body-sm text-body-sm">English Proficiency</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">DOCUMENTS</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="all-documents" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span class="font-body-sm text-body-sm">All Documents</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="transcripts-and-degrees" href="#"><span class="material-symbols-outlined text-[18px]">history_edu</span><span class="font-body-sm text-body-sm">Transcripts &amp; Degrees</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="cv-and-sop-vault" href="#"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-sm text-body-sm">CV &amp; SOP Vault</span></a></nav></div><div class="space-y-space-xs pb-space-sm"><div class="px-space-sm py-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary">ACCOUNT</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-inverse-surface text-inverse-on-surface font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="material-symbols-outlined text-[18px]">help_center</span><span class="font-body-sm text-body-sm">Help &amp; Support</span></a></nav></div></div><div class="p-space-sm bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] m-space-xs rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/><div class="min-w-0"><p class="font-title-md text-title-md truncate text-on-surface leading-tight">Faisal Ahmed</p><p class="font-label-sm text-label-sm text-secondary truncate">Master's Applicant (2027–2028)</p></div></div><button class="text-secondary hover:text-on-surface transition-colors p-1" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-title-lg text-title-lg text-on-surface">Dashboard Overview</span><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold">Intake 2027–2028</span></div><div class="flex-1 max-w-xl mx-space-xl"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary rounded-xl pl-10 pr-12 py-2 font-body-sm text-body-sm outline-none focus:ring-1 focus:ring-inverse-surface" placeholder="Search 1,200+ scholarships, Erasmus programmes, universities..." type="text"/><div class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">⌘K</div></div></div><div class="flex items-center gap-space-md"><button class="relative p-1.5 text-secondary hover:text-on-surface transition-colors rounded-full" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[16px]">verified</span><span>Verified</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1XSCS_WtzkKD_nv7OpFIEKdUQ5tQG2f3dUtSqctvJmFFmNl2vnpowm68TyCjaE0cctBnZZZ_va0B8wELsGhbutNBqE5EAz2Ba0LXFbwU0B9T3KdfFlVGyJnmBlbmp8HBChRSOAGrXBB6yNNNgInHF2GfGj-DsJsMrcdCAMUMW3hmxekSiiTc3VpxRbf6qvzV7cANNhiGgkfg_H2tgiT1HzmpVu3qcplJelUtZwU"/></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="p-space-lg max-w-[1520px] mx-auto w-full space-y-space-lg">
+<!-- Top Breadcrumb & Metadata Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<nav class="flex items-center gap-2 font-label-sm text-label-sm text-secondary">
+<a class="hover:text-on-surface transition-colors" href="#">Home</a>
+<span class="text-secondary/50">/</span>
+<a class="hover:text-on-surface transition-colors" href="#">My Academic Profile</a>
+<span class="text-secondary/50">/</span>
+<span class="text-on-surface font-semibold">Academic Compatibility &amp; Consortium Prerequisite Report</span>
+</nav>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold tracking-wide uppercase">Consortium Audit Dossier</span>
+<span class="font-label-sm text-label-sm text-secondary">ID: EMJM-BD-2027-FA899</span>
+<span class="text-secondary/40">•</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+            Official EACEA Pre-Audit Timestamp: Today 14:40 GMT
+          </span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center flex-wrap gap-2.5">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all shadow-sm font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+          Re-sync Coursework Mappings
+        </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all shadow-sm font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+          Print Audit Summary
+        </button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary-fixed-dim transition-all shadow-sm font-label-md text-label-md font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+          Export Multi-Consortium Dossier (PDF)
+        </button>
+</div>
+</div>
+<!-- Diagnostic Banner & Candidate Profile Ribbon -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col xl:flex-row items-stretch gap-space-lg">
+<div class="flex-1 space-y-space-sm">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+          Tri-Consortium Readiness: Exceptional
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Academic Compatibility &amp; Consortium Prerequisite Diagnostic
+        </h1>
+<p class="font-body-md text-body-md text-secondary max-w-4xl">
+          Simultaneous multi-consortium alignment audit based on Faisal Ahmed's verified BSc CSE (BUBT, 162 Credits / ~243 ECTS) and PMSCS (Jahangirnagar University, 36 Credits / ~60 ECTS). Zero disqualifying prerequisite deficits detected across all 3 selected EMJM applications for 2027–2028 intake.
+        </p>
+</div>
+<!-- Quick Verified Specs Counter -->
+<div class="flex items-center gap-4 bg-surface-container-low px-space-md py-3 rounded-xl shrink-0 self-start xl:self-center">
+<div class="space-y-0.5 pr-4">
+<div class="font-label-sm text-label-sm uppercase text-secondary">Verified Cumulative ECTS</div>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">~303 ECTS</div>
+<div class="font-label-sm text-label-sm text-tertiary font-medium">BSc (243) + PMSCS (60)</div>
+</div>
+<div class="h-9 w-[1px] bg-secondary-container"></div>
+<div class="space-y-0.5 pl-1">
+<div class="font-label-sm text-label-sm uppercase text-secondary">Lisbon Recognition</div>
+<div class="flex items-center gap-1.5 font-title-md text-title-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+            EHEA Annex II Level
+          </div>
+<div class="font-label-sm text-label-sm text-secondary">First &amp; Second Cycle Verified</div>
+</div>
+</div>
+</div>
+<!-- Executive Comparison Summary Strip (3 Program Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Card 1: DEAI -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary-container"></div>
+<div class="space-y-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface font-semibold mb-1">EMJM • Intake 2027</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">DEAI Master</h2>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-1">Data Engineering and Artificial Intelligence</p>
+</div>
+<!-- Circular Gauge Fit Score 94% -->
+<div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+<svg class="w-14 h-14 -rotate-90 transform" viewbox="0 0 48 48">
+<circle class="text-surface-container" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-tertiary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="7.5" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-title-lg text-title-lg text-on-surface font-bold">94%</span>
+</div>
+</div>
+<div class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Lead Institution</span>
+<span class="font-body-sm text-on-surface font-medium">Univ. of Helsinki (Finland)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Consortium Partners</span>
+<span class="font-body-sm text-on-surface text-right">KTH Royal Inst., UGA Grenoble</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Prerequisite Status</span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Direct Match
+              </span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-body-sm">
+<div class="flex items-center gap-1.5 text-tertiary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+              Surplus: +15 ECTS in Math/Stats &amp; AI
+            </div>
+<p class="font-body-sm text-body-sm text-secondary">
+<strong class="text-on-surface font-medium">Cohort Note:</strong> High competition ratio. Bangladesh nationality 10% ceiling (~3 seats limit).
+            </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container flex items-center justify-between gap-2">
+<a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors flex items-center gap-1" href="#matrix-view">
+<span>Audit Breakdown</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</a>
+<button class="px-3 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-secondary font-label-md text-label-md font-medium transition-colors" type="button">
+            Draft DEAI SOP
+          </button>
+</div>
+</div>
+<!-- Card 2: EDISS -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary-container"></div>
+<div class="space-y-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface font-semibold mb-1">EMJM • Intake 2027</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">EDISS Master</h2>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-1">Data-intensive Intelligent Software Systems</p>
+</div>
+<!-- Circular Gauge Fit Score 88% -->
+<div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+<svg class="w-14 h-14 -rotate-90 transform" viewbox="0 0 48 48">
+<circle class="text-surface-container" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-tertiary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="15.1" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-title-lg text-title-lg text-on-surface font-bold">88%</span>
+</div>
+</div>
+<div class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Lead Institution</span>
+<span class="font-body-sm text-on-surface font-medium">Åbo Akademi (Finland)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Consortium Partners</span>
+<span class="font-body-sm text-on-surface text-right">L'Aquila, Mälardalen, Balearic Isl.</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Prerequisite Status</span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Strong Alignment
+              </span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-body-sm">
+<div class="flex items-center gap-1.5 text-tertiary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+              Key Strength: Software Architecture &amp; Data
+            </div>
+<p class="font-body-sm text-body-sm text-secondary">
+<strong class="text-on-surface font-medium">Strategic Note:</strong> Emphasize Cloud Native/Edge IoT labs to secure Mälardalen track allocation.
+            </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container flex items-center justify-between gap-2">
+<a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors flex items-center gap-1" href="#matrix-view">
+<span>Audit Breakdown</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</a>
+<button class="px-3 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-secondary font-label-md text-label-md font-medium transition-colors" type="button">
+            Draft EDISS SOP
+          </button>
+</div>
+</div>
+<!-- Card 3: EMECS -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary-container"></div>
+<div class="space-y-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface font-semibold mb-1">EMJM • Intake 2027</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">EMECS Master</h2>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-1">European Master in Embedded Computing Systems</p>
+</div>
+<!-- Circular Gauge Fit Score 91% -->
+<div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+<svg class="w-14 h-14 -rotate-90 transform" viewbox="0 0 48 48">
+<circle class="text-surface-container" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-tertiary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="11.3" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-title-lg text-title-lg text-on-surface font-bold">91%</span>
+</div>
+</div>
+<div class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Lead Institution</span>
+<span class="font-body-sm text-on-surface font-medium">TU Kaiserslautern (Germany)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Consortium Partners</span>
+<span class="font-body-sm text-on-surface text-right">NTNU, Southampton, PoliTo</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-body-sm">Prerequisite Status</span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> High Fit
+              </span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-body-sm">
+<div class="flex items-center gap-1.5 text-tertiary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+              Key Strength: Microprocessors &amp; Real-Time A-
+            </div>
+<p class="font-body-sm text-body-sm text-secondary">
+<strong class="text-on-surface font-medium">Coursework Note:</strong> Solid low-level C/C++ micro-architectural labs satisfy German TU qualification.
+            </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container flex items-center justify-between gap-2">
+<a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors flex items-center gap-1" href="#matrix-view">
+<span>Audit Breakdown</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</a>
+<button class="px-3 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-secondary font-label-md text-label-md font-medium transition-colors" type="button">
+            Draft EMECS SOP
+          </button>
+</div>
+</div>
+</div>
+<!-- Deep-Dive Prerequisite Matrix Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden space-y-space-md p-space-lg" id="matrix-view">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">analytics</span>
+            Deep-Dive Prerequisite Matrix: Multi-Programme Subject-by-Subject Evaluation
+          </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+            Comparative credit mapping between Faisal's South Asian credit system transcripts and Bologna European Credit Transfer System (ECTS).
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary">Mapping Standard:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">1 US/BD Cr = 1.5 - 1.67 ECTS</span>
+</div>
+</div>
+<!-- Scrollable Matrix Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 font-semibold w-1/6">Prerequisite Academic Domain</th>
+<th class="py-3.5 px-4 font-semibold w-1/4">Faisal's Academic Proof (Transcripts)</th>
+<th class="py-3.5 px-3 font-semibold w-[18%]">DEAI Requirement &amp; Verdict</th>
+<th class="py-3.5 px-3 font-semibold w-[18%]">EDISS Requirement &amp; Verdict</th>
+<th class="py-3.5 px-3 font-semibold w-[18%]">EMECS Requirement &amp; Verdict</th>
+<th class="py-3.5 px-4 font-semibold w-1/5">Consortium Advisory Synthesis</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-sm">
+<!-- Row 1: Mathematics & Statistics -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">1. Advanced Math &amp; Statistics</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Foundational Calculus, Linear Algebra, Probability</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • MAT 101: Differential &amp; Integral Calculus (3 Cr / 4.5 ECTS) — A+<br/>
+                  • MAT 105: Coordinate Geom &amp; Vector Analysis (3 Cr / 4.5 ECTS) — A<br/>
+                  • MAT 201: Linear Algebra &amp; Complex Variables (3 Cr / 4.5 ECTS) — A<br/>
+                  • STA 203: Statistics &amp; Probability Theory (3 Cr / 4.5 ECTS) — A+<br/>
+                  • CSE 6101: Math Foundations for Data Science (Jahangirnagar, 3 Cr / 5 ECTS) — A
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 23.0 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 18 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+5.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Exceptional match for Helsinki Math-AI prerequisite.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 15 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+8.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Strong mathematical modeling background for Åbo.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 12 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+11.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Exceeds TU Kaiserslautern engineering baseline.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container font-semibold mb-1">Pillar Strength</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  The Jahangirnagar postgraduate course provides the necessary rigour to satisfy EACEA jury concerns on non-EU calculus depth.
+                </p>
+</td>
+</tr>
+<!-- Row 2: Algorithms & Data Structures -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">2. Algorithms &amp; Data Structures</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Complexity, Optimization, Discrete Mathematics</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • CSE 103: Discrete Mathematics (3 Cr / 4.5 ECTS) — A+<br/>
+                  • CSE 201: Data Structures with Lab (4 Cr / 6.0 ECTS) — A<br/>
+                  • CSE 207: Design &amp; Analysis of Algorithms (4 Cr / 6.0 ECTS) — A+<br/>
+                  • CSE 6103: Advanced Algorithmic Complexity (JU, 3 Cr / 5 ECTS) — A
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 21.5 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 12 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+9.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Complexity analysis verified for KTH Track.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 10 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+11.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Directly matches software optimization units.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 10 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+11.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Algorithm profiling fits NTNU track standards.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container font-semibold mb-1">Direct Match</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  A+ grades in both Discrete Math and Algorithms establish top 5% academic performance threshold.
+                </p>
+</td>
+</tr>
+<!-- Row 3: Distributed Systems, Databases & Cloud Computing -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">3. Distributed Systems, DBMS &amp; Cloud</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Database Systems, Large-scale Storage, Cloud Arch</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • CSE 301: Database Management Systems (4 Cr / 6.0 ECTS) — A+<br/>
+                  • CSE 407: Distributed Systems &amp; Cloud Computing (3 Cr / 4.5 ECTS) — A<br/>
+                  • CSE 6205: Large Scale Data Processing Engines (JU, 3 Cr / 5 ECTS) — A
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 15.5 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 12 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Core Focus Match: <strong class="text-on-surface">+3.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Data engineering benchmark met without reservation.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 10 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+5.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Key foundation for L'Aquila distributed track.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 6 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+9.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Complementary for Edge/Cloud integration.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold mb-1">Key DEAI Weapon</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  DEAI committee heavily scrutinizes modern Big Data engines (Spark/Kafka). Faisal's JU coursework gives him an edge over pure CS grads.
+                </p>
+</td>
+</tr>
+<!-- Row 4: Machine Learning & AI -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">4. Machine Learning &amp; AI</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Pattern Recognition, Deep Learning, Statistical Learning</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • CSE 415: Artificial Intelligence &amp; Expert Systems (3 Cr / 4.5 ECTS) — A<br/>
+                  • CSE 421: Pattern Recognition &amp; ML (3 Cr / 4.5 ECTS) — A+<br/>
+                  • CSE 6301: Deep Neural Architectures (JU, 3 Cr / 5 ECTS) — A<br/>
+                  • Undergrad Thesis: Multimodal Biomedical Signal Classification (6 Cr / 9 ECTS) — A+
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 23.0 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Perfect Alignment (Min 10 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+13.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Thesis thesis paper published in IEEE Access is major plus.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 8 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+15.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Satisfies Intelligent Systems criteria for Åbo.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Elective Fit (Min 4 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+19.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Supports Embedded AI / Edge ML specialization.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container font-semibold mb-1">Research Asset</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  The IEEE Access publication should be frontloaded in the Academic CV to prove autonomous research aptitude.
+                </p>
+</td>
+</tr>
+<!-- Row 5: Hardware & Embedded Systems -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">5. Hardware &amp; Embedded Systems</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">Computer Arch, Microprocessors, Real-Time OS</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • EEE 101: Basic Electrical Engineering &amp; Circuits (3 Cr / 4.5 ECTS) — A<br/>
+                  • CSE 205: Digital Logic Design with Lab (4 Cr / 6.0 ECTS) — A<br/>
+                  • CSE 303: Computer Architecture &amp; Organization (3 Cr / 4.5 ECTS) — A-<br/>
+                  • CSE 315: Microprocessors, Microcontrollers &amp; Assembly (4 Cr / 6 ECTS) — A-<br/>
+                  • CSE 419: Real-Time Embedded Systems (3 Cr / 4.5 ECTS) — A
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 25.5 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check</span> Ancillary (Not strictly mandated)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Recognized as hardware literacy credit.</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 6 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+19.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Qualifies for Mälardalen Embedded Systems track.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Core Prerequisite (Min 18 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+7.5 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Solid assembly, RTL, and register-level laboratory proof.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-primary-container text-on-primary-container font-semibold mb-1">Crucial for EMECS</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  Many CS graduates fail EMECS because of lack of circuit and digital logic credits. Faisal's BUBT syllabus includes full EE/CE hardware credits.
+                </p>
+</td>
+</tr>
+<!-- Row 6: Software Engineering & Systems -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="font-title-md text-title-md text-on-surface">6. Software Eng &amp; Programming</div>
+<div class="font-label-sm text-label-sm text-secondary mt-0.5">OOP, C/C++, Java, Software Lifecycle Methodologies</div>
+</td>
+<td class="py-4 px-4 align-top space-y-1">
+<div class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">
+                  • CSE 101: Structured Programming (C) with Lab (4 Cr / 6 ECTS) — A+<br/>
+                  • CSE 107: Object Oriented Programming (C++/Java) (4 Cr / 6 ECTS) — A+<br/>
+                  • CSE 307: Software Engineering &amp; Information System (4 Cr / 6 ECTS) — A<br/>
+                  • CSE 311: Operating Systems &amp; System Programming (4 Cr / 6 ECTS) — A
+                </div>
+<div class="inline-block mt-1 font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">Total Verified: 24.0 ECTS</div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 10 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+14.0 ECTS</strong></div>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Core Prerequisite (Min 20 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+4.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">Directly maps to EDISS Model-Driven Engineering.</p>
+</td>
+<td class="py-4 px-3 align-top">
+<div class="flex items-center gap-1 font-label-md text-label-md text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Satisfied (Min 15 ECTS)
+                </div>
+<div class="font-body-sm text-body-sm text-secondary mt-1">Surplus: <strong class="text-on-surface">+9.0 ECTS</strong></div>
+<p class="font-label-sm text-label-sm text-secondary mt-1">C/C++ &amp; OS system programming fully certified.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-block px-2 py-0.5 rounded font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container font-semibold mb-1">Universal Green</span>
+<p class="font-body-sm text-body-sm text-secondary">
+                  Robust foundational coding chops verified across multiple languages and operating system design internals.
+                </p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Critical Admission Criteria & Strategic Differentiation Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">rule</span>
+            Critical Consortium Criteria &amp; Non-Academic Hurdle Audit
+          </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+            Evaluation of procedural compliance, EACEA Erasmus+ scholarship quotas, and administrative eligibility.
+          </p>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">
+          EACEA Regulations 2021–2027 Guidelines
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Hurdle 1: English Language -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hurdle 01</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[13px]">check</span> Cleared
+              </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">English Language Proficiency</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+              Faisal's verified IELTS Academic 7.5 (L: 8.5, R: 8.0, W: 6.5, S: 7.0) satisfies all minimum requirements.
+            </p>
+</div>
+<div class="pt-2 border-t border-secondary-container/50 space-y-1 font-label-sm text-label-sm">
+<div class="flex justify-between text-secondary"><span>DEAI Requirement:</span> <span class="text-on-surface font-medium">IELTS 6.5</span></div>
+<div class="flex justify-between text-secondary"><span>EDISS Requirement:</span> <span class="text-on-surface font-medium">IELTS 6.5</span></div>
+<div class="flex justify-between text-secondary"><span>EMECS Requirement:</span> <span class="text-on-surface font-medium">IELTS 6.5 (TUK)</span></div>
+</div>
+</div>
+<!-- Hurdle 2: 10% Nationality Cap -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hurdle 02</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">
+<span class="material-symbols-outlined text-[13px]">warning</span> Action Required
+              </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">10% Nationality Quota Rule</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+              Under EACEA rules, no single nationality can receive &gt;10% of Erasmus Mundus scholarships in a cohort (~2-3 students for Bangladesh).
+            </p>
+</div>
+<div class="pt-2 border-t border-secondary-container/50 space-y-1 font-label-sm text-label-sm">
+<div class="text-on-surface font-medium">Mitigation Strategy:</div>
+<p class="text-secondary leading-tight">Apply to distinctly targeted specialization tracks (e.g. Edge ML in EDISS vs Data Engineering in DEAI) to avoid self-competing in national pools.</p>
+</div>
+</div>
+<!-- Hurdle 3: Second Master's Degree -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hurdle 03</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[13px]">check</span> Fully Compliant
+              </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Second Master's Degree Status</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+              PMSCS from Jahangirnagar does not disqualify candidates from EMJM funding as long as no previous Erasmus Mundus scholarship was awarded.
+            </p>
+</div>
+<div class="pt-2 border-t border-secondary-container/50 space-y-1 font-label-sm text-label-sm">
+<div class="text-on-surface font-medium">Consortium Assessment:</div>
+<p class="text-secondary leading-tight">Evaluated positively as advanced postgraduate preparation demonstrating proven research stamina.</p>
+</div>
+</div>
+<!-- Hurdle 4: Recommendation Letters -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hurdle 04</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/40 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[13px]">tune</span> Optimized
+              </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Referee / LOR Strategy</h3>
+<p class="font-body-sm text-body-sm text-secondary leading-relaxed">
+              Allocate referees selectively: Dr. Rahman (JU) for AI/Data pipelines; Prof. Karim (BUBT) for Embedded Systems &amp; Hardware Labs.
+            </p>
+</div>
+<div class="pt-2 border-t border-secondary-container/50 space-y-1 font-label-sm text-label-sm">
+<div class="text-on-surface font-medium">Allocation Plan:</div>
+<div class="flex justify-between text-secondary"><span>DEAI &amp; EDISS:</span> <span class="text-on-surface font-medium">JU + BUBT HoD</span></div>
+<div class="flex justify-between text-secondary"><span>EMECS:</span> <span class="text-on-surface font-medium">BUBT Embedded Lead</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategic SOP / Motivation Letter Customization Matrix -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+          Strategic Statement of Purpose (SOP) Architectural Directives
+        </h2>
+<p class="font-body-sm text-body-sm text-secondary">
+          AI-synthesized consortium positioning cues generated specifically to maximize Faisal's evaluation rubric scores for each Academic Selection Board.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- DEAI Narrative -->
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold">DEAI SOP Playbook</span>
+<span class="text-tertiary font-label-sm text-label-sm font-semibold">Target Score: 95/100</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Cloud Data Infrastructure &amp; AI Integration</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Frame previous projects around distributed high-throughput data engineering rather than abstract machine learning algorithms.
+            </p>
+<div class="space-y-1.5 pt-1">
+<div class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Key Talking Points:</div>
+<ul class="text-body-sm text-secondary space-y-1 pl-4 list-disc marker:text-primary">
+<li>Highlight scalable data preprocessing pipelines developed during PMSCS at Jahangirnagar University.</li>
+<li>Express explicit intent for Helsinki's Nokia Bell Labs research cooperation.</li>
+<li>Connect BUBT database coursework with KTH's distributed streaming architecture modules.</li>
+</ul>
+</div>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm text-center" type="button">
+            Open DEAI SOP Workspace
+          </button>
+</div>
+<!-- EDISS Narrative -->
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold">EDISS SOP Playbook</span>
+<span class="text-tertiary font-label-sm text-label-sm font-semibold">Target Score: 92/100</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Software Reliability for Data-Intensive Systems</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Position profile at the junction of dependable software engineering and edge-deployed intelligent models.
+            </p>
+<div class="space-y-1.5 pt-1">
+<div class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Key Talking Points:</div>
+<ul class="text-body-sm text-secondary space-y-1 pl-4 list-disc marker:text-primary">
+<li>Demonstrate awareness of Åbo Akademi's focus on formal software specifications and model checking.</li>
+<li>Target the Second-Year Specialization Track at Mälardalen University (Industrial IoT &amp; Edge Computing).</li>
+<li>Cite IEEE Access publication as evidence of practical software artifact deployment.</li>
+</ul>
+</div>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm text-center" type="button">
+            Open EDISS SOP Workspace
+          </button>
+</div>
+<!-- EMECS Narrative -->
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-3 flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-bold">EMECS SOP Playbook</span>
+<span class="text-tertiary font-label-sm text-label-sm font-semibold">Target Score: 94/100</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Hardware-Software Co-Design &amp; Real-Time Systems</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+              Pivot strongly into embedded compute acceleration, power constraints, and real-time kernels.
+            </p>
+<div class="space-y-1.5 pt-1">
+<div class="font-label-sm text-label-sm uppercase font-semibold text-on-surface">Key Talking Points:</div>
+<ul class="text-body-sm text-secondary space-y-1 pl-4 list-disc marker:text-primary">
+<li>Detail microprocessor laboratories (x86 assembly &amp; ARM microcontroller interfacing) from BUBT.</li>
+<li>Address TU Kaiserslautern's demanding embedded real-time benchmark requirements.</li>
+<li>Articulate interest in Southampton or NTNU for low-power cyber-physical architectures.</li>
+</ul>
+</div>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm text-center" type="button">
+            Open EMECS SOP Workspace
+          </button>
+</div>
+</div>
+</div>
+<!-- Institutional Governance, Lisbon Convention Equivalencies & Advisor Sign-off -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md max-w-3xl">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-md text-title-md text-on-surface">EHEA Lisbon Recognition Convention Compliance</h3>
+<p class="font-body-sm text-body-sm text-secondary">
+            This pre-audit diagnostic provides an indicative mapping under the European Higher Education Area (EHEA) frameworks. Faisal Ahmed's 4-year Bachelor of Science in CSE from BUBT (UGC approved) corresponds to a Bologna First Cycle qualification (180–240 ECTS equivalent), and his PMSCS corresponds to partial Second Cycle coursework.
+          </p>
+<div class="flex items-center gap-3 pt-1 font-label-sm text-label-sm text-secondary">
+<span>Verified by: <strong>Dr. Elena Rostova</strong> (Lead Academic Evaluator)</span>
+<span>•</span>
+<span class="text-tertiary font-medium">Status: Official Review Signed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface hover:bg-secondary-container transition-colors font-label-md text-label-md font-medium" type="button">
+          Schedule Advisory Session
+        </button>
+<button class="px-5 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary-fixed-dim transition-colors font-label-md text-label-md font-semibold" type="button">
+          Confirm All 3 Program Tracks
+        </button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -21,17 +21,17 @@ export class CorruptDataError extends Error {
 
 // SCHOLARPATH_DATA_DIR is an optional override (used by tests). Default is ./data.
 export function dataDir(): string {
-  return process.env.SCHOLARPATH_DATA_DIR || path.join(process.cwd(), "data");
+  return process.env.SCHOLARPATH_DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
 }
 
 function fileFor(name: string) {
   const dir = dataDir();
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  return path.join(dir, name);
+  return path.join(/*turbopackIgnore: true*/ dir, name);
 }
 
 export function fileExists(name: string): boolean {
-  return fs.existsSync(path.join(dataDir(), name));
+  return fs.existsSync(path.join(/*turbopackIgnore: true*/ dataDir(), name));
 }
 
 // Returns fallback only when the file is missing.

@@ -78,8 +78,13 @@ export function SignInForm({
         account.accountStatus === "deactivated"
       ) {
         router.push("/account-status")
+      } else if (
+        account.role === "admin" ||
+        account.role === "super_admin"
+      ) {
+        router.push("/admin/dashboard")
       } else {
-        router.push("/")
+        router.push("/dashboard")
       }
       router.refresh()
     } catch {

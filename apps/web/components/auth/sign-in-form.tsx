@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 
 import { authClient } from "@/lib/auth-client"
+import { frontendCallbackURL } from "@/lib/auth-callback"
 import { getAuthenticatedAccount } from "@/lib/auth-state"
 
 // Client wrapper for the sign-in form.
@@ -52,7 +53,7 @@ export function SignInForm({
         email,
         password,
         rememberMe,
-        callbackURL: "/",
+        callbackURL: frontendCallbackURL("/"),
       })
 
       if (signInError) {

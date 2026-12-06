@@ -3,25 +3,71 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 
-import { authClient } from "@/lib/auth-client"
+import { authClient, authOrigin } from "@/lib/auth-client"
+import { frontendCallbackURL } from "@/lib/auth-callback"
 import { getAuthenticatedAccount } from "@/lib/auth-state"
+import {
+  classifyVerificationError,
+  hasVerificationToken,
+  isVerifiedAccount,
+  type VerificationStatus,
+} from "@/lib/verification-state"
 
 export default function VerifyEmailPage() {
   const [email, setEmail] = useState("")
-  const [status, setStatus] = useState<"pending" | "success" | "expired" | "failed">("pending")
+  const [status, setStatus] = useState<VerificationStatus>("checking")
   const [sending, setSending] = useState(false)
 
   useEffect(() => {
+    let cancelled = false
     const params = new URLSearchParams(window.location.search)
-    if (params.get("error") === "expired") setStatus("expired")
-    if (params.get("error") && params.get("error") !== "expired") setStatus("failed")
-    void getAuthenticatedAccount().then((account) => {
-      if (!account) return
-      setEmail(account.email)
-      if (account.emailVerified && account.accountStatus === "active") {
-        setStatus("success")
+    const token = params.get("token")
+    const error = params.get("error")
+    
+    // `?token=` is NOT trusted or decoded. Hand it back to Better Auth's own
+    // /api/auth/verify-email endpoint; it verifies the token server-side and
+    // redirects back. No token is logged.
+    if (hasVerificationToken(token)) {
+      try {
+        const url = new URL(`${authOrigin()}/api/auth/verify-email`)
+        url.searchParams.set("token", token ?? "")
+        url.searchParams.set("callbackURL", frontendCallbackURL("/verify-email?verified=1"))
+        window.location.assign(url.toString())
+      } catch {
+        setStatus("failed")
       }
-    })
+      return () => { cancelled = true }
+    }
+
+    // Better Auth on error appends `?error=...`; classify safely.
+    const verificationError = classifyVerificationError(error)
+
+    void (async () => {
+      // Authoritative account state from /api/me (server-validated). Never show
+      // success just because `?verified=1` is present, nor when API is down.
+      let account = null as Awaited<ReturnType<typeof getAuthenticatedAccount>>
+      try {
+        account = await getAuthenticatedAccount()
+      } catch {
+        account = null
+      }
+      if (cancelled) return
+      if (account) setEmail(account.email)
+
+      if (verificationError) {
+        setStatus(verificationError)
+        return
+      }
+      // `?verified=1` still requires authoritative verified state.
+      if (isVerifiedAccount(account)) {
+        setStatus("success")
+        return
+      }
+      // No params -> check current account; otherwise pending (no false success).
+      setStatus("pending")
+    })()
+
+    return () => { cancelled = true }
   }, [])
 
   async function resend() {
@@ -30,11 +76,14 @@ export default function VerifyEmailPage() {
     try {
       await authClient.sendVerificationEmail({
         email,
-        callbackURL: "/verify-email",
+        callbackURL: frontendCallbackURL("/verify-email?verified=1"),
       })
+    } catch {
+      // intentionally generic
     } finally {
       setSending(false)
     }
+    // generic response regardless of account existence (no email enumeration)
   }
 
   return (

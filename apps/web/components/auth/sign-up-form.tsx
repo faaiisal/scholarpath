@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 
 import { authClient } from "@/lib/auth-client"
+import { frontendCallbackURL } from "@/lib/auth-callback"
 
 // Client wrapper for the sign-up form.
 //
@@ -69,7 +70,7 @@ export function SignUpForm({
         password,
         fieldOfStudy: fieldOfStudy || undefined,
         deadlineAlerts,
-          callbackURL: "/verify-email",
+          callbackURL: frontendCallbackURL("/verify-email"),
       })
 
       if (signUpError) {

@@ -39,8 +39,12 @@ export default async function SignUpPage() {
   const session = await getPageSession()
 
   if (session?.user) {
-    // Already authenticated: send them home instead of showing the sign-up form.
-    redirect("/")
+    // Already authenticated: send them to their dashboard instead of showing the sign-up form.
+    redirect(
+      session.user.role === "admin" || session.user.role === "super_admin"
+        ? "/admin/dashboard"
+        : "/dashboard"
+    )
   }
 
   return (

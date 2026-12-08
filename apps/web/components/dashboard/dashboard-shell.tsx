@@ -364,10 +364,20 @@ export default function DashboardShell({
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
             </button>
-            <div className="hidden items-center gap-1 rounded-full bg-tertiary-container/30 px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-tertiary-container sm:inline-flex">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
-              <span>Verified</span>
-            </div>
+            {account && (
+              <div
+                className={`hidden items-center gap-1 rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold sm:inline-flex ${
+                  account.emailVerified
+                    ? "bg-tertiary-container/30 text-on-tertiary-container"
+                    : "bg-surface-container-high text-secondary"
+                }`}
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  {account.emailVerified ? "verified" : "mark_email_unread"}
+                </span>
+                <span>{account.emailVerified ? "Verified" : "Unverified"}</span>
+              </div>
+            )}
             <ProfileDropdown name={name} email={email} account={account} />
           </div>
         </header>

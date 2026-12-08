@@ -15,6 +15,7 @@ import {
 
 export default function VerifyEmailPage() {
   const [email, setEmail] = useState("")
+  const [role, setRole] = useState<string>("applicant")
   const [status, setStatus] = useState<VerificationStatus>("checking")
   const [sending, setSending] = useState(false)
 
@@ -52,7 +53,10 @@ export default function VerifyEmailPage() {
         account = null
       }
       if (cancelled) return
-      if (account) setEmail(account.email)
+      if (account) {
+        setEmail(account.email)
+        setRole(account.role)
+      }
 
       if (verificationError) {
         setStatus(verificationError)
@@ -93,7 +97,7 @@ export default function VerifyEmailPage() {
         {status === "success" ? (
           <>
             <p className="mt-3 text-[#6b6a63]">Your email address has been verified and your account is active.</p>
-            <Link href="/" className="mt-6 inline-block rounded-lg bg-primary-container px-6 py-3 font-bold">Continue</Link>
+            <Link href={role === "admin" || role === "super_admin" ? "/admin/dashboard" : "/dashboard"} className="mt-6 inline-block rounded-lg bg-primary-container px-6 py-3 font-bold">Continue</Link>
           </>
         ) : status === "expired" ? (
           <>

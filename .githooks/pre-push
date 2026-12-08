@@ -1,0 +1,40 @@
+#!/bin/sh
+# ScholarPath pre-push guardrail.
+#
+# 1) Blocks direct pushes to master — use a feature branch + PR instead.
+# 2) Runs the full local suite (typecheck, lint, tests) before any push.
+#
+# Bypass intentionally with:  git push --no-verify
+
+BLOCKED=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/master" ]; then
+    BLOCKED=1
+  fi
+done
+
+if [ "$BLOCKED" = "1" ]; then
+  echo "pre-push: direct pushes to master are blocked."
+  echo "  Push a feature branch and open a pull request instead:"
+  echo "    git push origin HEAD:refs/heads/<branch-name>"
+  echo "  To bypass this guardrail intentionally:"
+  echo "    git push --no-verify origin master"
+  exit 1
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "pre-push: npm not found, skipping checks (Node >=20.9 required)."
+  exit 0
+fi
+
+echo "pre-push: typecheck, lint, and tests..."
+if ! npm run typecheck --workspace=scholarpath-web \
+  || ! npm run lint --workspace=scholarpath-web \
+  || ! npm test --workspace=scholarpath-web \
+  || ! npm test --workspace=scholarpath-api; then
+  echo "pre-push: FAILED — fix the failures or push with --no-verify."
+  exit 1
+fi
+
+echo "pre-push: OK"
+exit 0

@@ -1,0 +1,25 @@
+#!/bin/sh
+# ScholarPath pre-commit guardrail: typecheck before every commit.
+#
+# Runs only the fast static checks so commits stay quick; lint and tests run
+# in pre-push and in CI (.github/workflows/ci.yml).
+#
+# Bypass intentionally with:  git commit --no-verify
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "pre-commit: npm not found, skipping checks (Node >=20.9 required)."
+  exit 0
+fi
+
+echo "pre-commit: typechecking scholarpath-web and scholarpath-api..."
+if ! npm run typecheck --workspace=scholarpath-web; then
+  echo "pre-commit: FAILED — fix TypeScript errors or commit with --no-verify."
+  exit 1
+fi
+if ! npm run typecheck --workspace=scholarpath-api; then
+  echo "pre-commit: FAILED — fix TypeScript errors or commit with --no-verify."
+  exit 1
+fi
+
+echo "pre-commit: OK"
+exit 0

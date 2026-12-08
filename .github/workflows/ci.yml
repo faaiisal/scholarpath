@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  guardrails:
+    name: Repository guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Fail if a secret-bearing env file is tracked. .env.example (template)
+      # and .env.production (public NEXT_PUBLIC_* only) are intentionally allowed.
+      - name: Reject tracked secret env files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env$|\.env\.(local|development|test)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Secret-bearing env files are tracked in git:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: no secret env files tracked."
+
+      # Belt-and-braces scan for credential-shaped values in any tracked file.
+      - name: Reject credential-shaped values in tracked files
+        run: |
+          bad=$(git ls-files | grep -vE '\.env\.example$' \
+            | xargs grep -lE 're_[A-Za-z0-9_-]{20,}|mongodb\+srv://[^[:space:]]+:[^[:space:]]+@|BETTER_AUTH_SECRET=.+' \
+            2>/dev/null || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Possible secrets found in tracked files:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: no credential-shaped values tracked."
+
+  web:
+    name: Web — typecheck, lint, test, Cloudflare build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --workspace=scholarpath-web
+      - run: npm run lint --workspace=scholarpath-web
+      - run: npm test --workspace=scholarpath-web
+      - name: Cloudflare OpenNext build
+        run: npm run cloudflare-build --workspace=scholarpath-web
+        env:
+          NEXT_PUBLIC_API_URL: https://api.epyra.agency/api
+
+  server:
+    name: Server — typecheck, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --workspace=scholarpath-api
+      - run: npm test --workspace=scholarpath-api

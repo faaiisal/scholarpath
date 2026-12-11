@@ -63,16 +63,16 @@ const applicantSections: NavSection[] = [
       { href: "/profile", label: "Personal Information", icon: "person" },
       { href: "/education", label: "Degrees & Qualifications", icon: "workspace_premium" },
       { href: "/education", label: "Transcript & Courses", icon: "receipt_long" },
-      { href: "/profile", label: "Profile Match (AI)", icon: "psychology" },
+      { href: "/compatibility", label: "Compatibility Report", icon: "psychology" },
       { href: "/languages", label: "English Proficiency", icon: "record_voice_over" },
     ],
   },
   {
     label: "DOCUMENTS",
     items: [
-      { href: "/sources", label: "All Documents", icon: "folder_open" },
+      { href: "/documents", label: "Document Vault", icon: "folder_open" },
       { href: "/sources", label: "Transcripts & Degrees", icon: "history_edu" },
-      { href: "/sources", label: "CV & SOP Vault", icon: "description" },
+      { href: "/sops", label: "SOP Editor", icon: "description" },
     ],
   },
   {

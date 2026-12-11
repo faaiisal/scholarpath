@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { upsertProfile } from "@/lib/applicant-client";
 import type { ApplicantProfileDTO } from "@/lib/applicant-client";
+import {
+  updateProfileConsentField,
+  type ConsentField,
+} from "@/lib/consent-state";
 import { FormCard } from "./form-card";
 
 export interface ProfileFormData {
@@ -131,8 +135,8 @@ export function ProfileForm({
     setData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleCheckboxChange = (field: string, checked: boolean) => {
-    setData((prev) => ({ ...prev, [field]: checked }));
+  const handleConsentChange = (field: ConsentField, checked: boolean) => {
+    setData((prev) => updateProfileConsentField(prev, field, checked));
   };
 
   const handleNationalityChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -392,7 +396,7 @@ export function ProfileForm({
               <input
                 type="checkbox"
                 checked={data.consents.dataProcessing}
-                onChange={(e) => handleCheckboxChange("dataProcessing", e.target.checked)}
+                onChange={(e) => handleConsentChange("dataProcessing", e.target.checked)}
                 className="size-4 cursor-pointer rounded accent-[#6c5e00]"
               />
               <span className="font-body-sm text-body-sm text-[#6b6a63] transition-colors group-hover:text-on-surface">
@@ -403,7 +407,7 @@ export function ProfileForm({
               <input
                 type="checkbox"
                 checked={data.consents.marketingDeadlineAlerts}
-                onChange={(e) => handleCheckboxChange("marketingDeadlineAlerts", e.target.checked)}
+                onChange={(e) => handleConsentChange("marketingDeadlineAlerts", e.target.checked)}
                 className="size-4 cursor-pointer rounded accent-[#6c5e00]"
               />
               <span className="font-body-sm text-body-sm text-[#6b6a63] transition-colors group-hover:text-on-surface">
@@ -430,9 +434,9 @@ export function ProfileForm({
             <input
               id="consentsAcceptedAt"
               name="consentsAcceptedAt"
-              type="datetime-local"
+              type="text"
               value={data.consents.acceptedAt}
-              onChange={(e) => handleChange("consents", { ...data.consents, acceptedAt: e.target.value })}
+              readOnly
               className="w-full rounded-lg border border-[#dcdad4] bg-white px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-[#a3a19a] focus:border-[#c9b400] focus:outline-none focus:ring-2 focus:ring-[#f5d90a]/35"
             />
           </div>

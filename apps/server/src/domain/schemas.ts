@@ -173,6 +173,66 @@ export const ReferenceUpdateSchema = z.object(referenceCore).extend({
     .optional(),
 }).partial().strict();
 
+export const DocumentCategorySchema = z.enum([
+  "passport",
+  "transcript",
+  "degree_certificate",
+  "grading_scale",
+  "medium_of_instruction",
+  "language_certificate",
+  "cv",
+  "recommendation_letter",
+  "employment_certificate",
+  "course_description",
+  "research",
+  "sop",
+  "other",
+]);
+
+export const DocumentUploadIntentSchema = z
+  .object({
+    title: text(200),
+    category: DocumentCategorySchema,
+    fileName: text(255),
+    mimeType: text(120),
+    sizeBytes: z.number().int().min(1).max(10 * 1024 * 1024),
+    programmeId: optionalText(200),
+    applicationId: optionalText(120),
+  })
+  .strict();
+
+export const DocumentUpdateSchema = z
+  .object({
+    title: text(200).optional(),
+    category: DocumentCategorySchema.optional(),
+    programmeId: optionalText(200),
+    applicationId: optionalText(120),
+  })
+  .strict();
+
+export const SopCreateSchema = z
+  .object({
+    title: text(200),
+    programmeId: optionalText(200),
+    content: z.string().max(50000),
+  })
+  .strict();
+
+export const SopUpdateSchema = z
+  .object({
+    title: text(200).optional(),
+    programmeId: optionalText(200),
+    content: z.string().max(50000).optional(),
+    snapshot: z.boolean().optional(),
+  })
+  .strict();
+
+export const SopRestoreSchema = z
+  .object({
+    version: z.number().int().min(1),
+  })
+  .strict();
+
 export const ShortlistCreateSchema = z
   .object({
     targetType: z.enum(["scheme", "programme"]),

@@ -16,13 +16,7 @@ import {
   type AchievementRecordDTO,
   type ReferenceRecordDTO,
 } from "@/lib/applicant-client";
-
-interface SectionProgress {
-  key: string;
-  label: string;
-  href: string;
-  status: "not_started" | "in_progress" | "completed";
-}
+import { getProfileCompletion } from "@/lib/profile-completion";
 
 export default function ChecklistPage() {
   const [profile, setProfile] = useState<ApplicantProfileDTO | null>(null);
@@ -94,55 +88,16 @@ export default function ChecklistPage() {
     );
   }
 
-  const profileComplete =
-    profile?.profileStatus === "completed" ||
-    Boolean(
-      profile?.fullLegalName &&
-        profile?.countryOfResidence &&
-        profile?.intendedFieldOfStudy
-    );
-
-  const sections: SectionProgress[] = [
-    {
-      key: "profile",
-      label: "Personal information",
-      href: "/profile",
-      status: profileComplete ? "completed" : profile ? "in_progress" : "not_started",
-    },
-    {
-      key: "education",
-      label: "Education",
-      href: "/education",
-      status: education.length > 0 ? "completed" : "not_started",
-    },
-    {
-      key: "languages",
-      label: "Languages",
-      href: "/languages",
-      status: languages.length > 0 ? "completed" : "not_started",
-    },
-    {
-      key: "experience",
-      label: "Experience",
-      href: "/experience",
-      status: experience.length > 0 ? "completed" : "not_started",
-    },
-    {
-      key: "achievements",
-      label: "Achievements",
-      href: "/achievements",
-      status: achievements.length > 0 ? "completed" : "not_started",
-    },
-    {
-      key: "references",
-      label: "References",
-      href: "/references",
-      status: references.length > 0 ? "completed" : "not_started",
-    },
-  ];
-
-  const completedCount = sections.filter((s) => s.status === "completed").length;
-  const overallPercent = Math.round((completedCount / sections.length) * 100);
+  const completion = getProfileCompletion(profile, {
+    education: education.length,
+    languages: languages.length,
+    experience: experience.length,
+    achievements: achievements.length,
+    references: references.length,
+  });
+  const sections = completion.sections;
+  const completedCount = completion.completedCount;
+  const overallPercent = completion.percent;
 
   return (
     <div className="space-y-6">

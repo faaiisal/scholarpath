@@ -1,18 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { listEducation, type EducationRecordDTO } from "@/lib/applicant-client";
+import SectionPageHeader from "@/components/profile/section-page-header";
 import { EducationManager } from "@/components/onboarding/education-manager";
 
 export default function EducationPage() {
   const [items, setItems] = useState<EducationRecordDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const retry = useCallback(() => setReloadKey((value) => value + 1), []);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
+        setError(null);
         const data = await listEducation();
         if (!cancelled) setItems(data);
       } catch (err: unknown) {
@@ -27,7 +32,7 @@ export default function EducationPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
 
   if (loading) {
     return (
@@ -50,11 +55,23 @@ export default function EducationPage() {
             <span className="material-symbols-outlined text-2xl text-on-error-container">error</span>
             <h1 className="mt-2 font-title-md text-title-md font-bold text-on-surface">Failed to load education</h1>
             <p className="mt-1 font-body-sm text-body-sm text-[#6b6a63]">{error}</p>
+            <button
+              type="button"
+              onClick={retry}
+              className="mt-4 rounded-full bg-primary-container px-5 py-2 font-label-md text-label-md font-bold text-on-primary-container"
+            >
+              Try again
+            </button>
           </div>
         </div>
       </div>
     );
   }
 
-  return <EducationManager initialData={items} onSave={() => Promise.resolve()} />;
+  return (
+    <div className="space-y-space-md">
+      <SectionPageHeader label="Education records" description="Add degrees and qualifications. Local credits and ECTS are stored separately — no conversion is performed." />
+      <EducationManager initialData={items} onSave={() => Promise.resolve()} />
+    </div>
+  );
 }

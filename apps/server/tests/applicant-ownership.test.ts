@@ -23,6 +23,7 @@ interface Json {
   error?: string;
   item?: Record<string, unknown>;
   profile?: Record<string, unknown>;
+  sop?: Record<string, unknown>;
   items?: Record<string, unknown>[];
 }
 
@@ -159,10 +160,129 @@ describe("profile privacy", () => {
     expect(get.body.profile?.sensitive).toBeDefined();
   });
 
+  it("creates, updates and reads only the owner's profile", async () => {
+    const create = await request("PUT", "/api/applicant/profile", ownerA.cookie, {
+      profileStatus: "in_progress",
+      fullLegalName: "Owner A",
+      countryOfResidence: "Finland",
+    });
+    expect(create.status).toBe(200);
+
+    const update = await request("PUT", "/api/applicant/profile", ownerA.cookie, {
+      profileStatus: "in_progress",
+      fullLegalName: "Owner A Updated",
+      countryOfResidence: "Finland",
+      intendedFieldOfStudy: "Computer Science",
+    });
+    expect(update.status).toBe(200);
+    expect(update.body.profile?.fullLegalName).toBe("Owner A Updated");
+
+    const own = await request("GET", "/api/applicant/profile", ownerA.cookie);
+    expect(own.body.profile?.fullLegalName).toBe("Owner A Updated");
+    const other = await request("GET", "/api/applicant/profile", ownerB.cookie);
+    expect(other.body.profile).toBeNull();
+  });
+
+  it("rejects a client-supplied ownerId on a profile write", async () => {
+    const res = await request("PUT", "/api/applicant/profile", ownerA.cookie, {
+      profileStatus: "in_progress",
+      fullLegalName: "Owner A",
+      ownerId: ownerB.id,
+    });
+    expect(res.status).toBe(400);
+  });
+
   it("requires data processing consent to complete a profile", async () => {
     const res = await request("PUT", "/api/applicant/profile", ownerA.cookie, {
       profileStatus: "completed",
       fullLegalName: "Owner A",
+    });
+    expect(res.status).toBe(400);
+  });
+});
+
+describe("private documents", () => {
+  const uploadIntent = {
+    title: "Passport",
+    category: "passport",
+    fileName: "passport.pdf",
+    mimeType: "application/pdf",
+    sizeBytes: 1234,
+  };
+
+  it("fails closed with 501 when storage is not configured and writes nothing", async () => {
+    const res = await request("POST", "/api/applicant/documents/upload-intent", ownerA.cookie, uploadIntent);
+    expect(res.status).toBe(501);
+    const list = await request("GET", "/api/applicant/documents", ownerA.cookie);
+    expect(list.body.items).toEqual([]);
+  });
+
+  it("rejects unknown upload fields including client-supplied storage keys", async () => {
+    const res = await request("POST", "/api/applicant/documents/upload-intent", ownerA.cookie, {
+      ...uploadIntent,
+      storageKey: "documents/owner-b/steal.pdf",
+      ownerId: ownerB.id,
+    });
+    expect(res.status).toBe(400);
+  });
+
+  it("rejects invalid categories, file types and oversize uploads", async () => {
+    const badCategory = await request("POST", "/api/applicant/documents/upload-intent", ownerA.cookie, {
+      ...uploadIntent,
+      category: "secret",
+    });
+    expect(badCategory.status).toBe(400);
+    const oversize = await request("POST", "/api/applicant/documents/upload-intent", ownerA.cookie, {
+      ...uploadIntent,
+      sizeBytes: 50 * 1024 * 1024,
+    });
+    expect(oversize.status).toBe(400);
+  });
+
+  it("returns 404 for cross-owner document access", async () => {
+    const id = "aaaaaaaaaaaaaaaaaaaaaaaa";
+    const get = await request("GET", `/api/applicant/documents/${id}/download-url`, ownerB.cookie);
+    expect(get.status).toBe(404);
+    const del = await request("DELETE", `/api/applicant/documents/${id}`, ownerB.cookie);
+    expect(del.status).toBe(404);
+    const patch = await request("PATCH", `/api/applicant/documents/${id}`, ownerB.cookie, { title: "x" });
+    expect(patch.status).toBe(404);
+  });
+});
+
+describe("sop drafts and AI scoring", () => {
+  it("creates, reads and lists only the owner's SOP drafts", async () => {
+    const create = await request("POST", "/api/applicant/sops", ownerA.cookie, {
+      title: "My SOP",
+      content: "I am applying because...",
+    });
+    expect(create.status).toBe(201);
+    const id = (create.body.sop as { id: string }).id;
+    const own = await request("GET", `/api/applicant/sops/${id}`, ownerA.cookie);
+    expect(own.status).toBe(200);
+    const other = await request("GET", `/api/applicant/sops/${id}`, ownerB.cookie);
+    expect(other.status).toBe(404);
+    const list = await request("GET", "/api/applicant/sops", ownerB.cookie);
+    expect(list.body.items).toEqual([]);
+  });
+
+  it("returns 501 ai_not_configured when no provider is set, without altering the draft", async () => {
+    const create = await request("POST", "/api/applicant/sops", ownerA.cookie, {
+      title: "Draft",
+      content: "precious text",
+    });
+    const id = (create.body.sop as { id: string }).id;
+    const score = await request("POST", `/api/applicant/sops/${id}/score`, ownerA.cookie, {});
+    expect(score.status).toBe(501);
+    const after = await request("GET", `/api/applicant/sops/${id}`, ownerA.cookie);
+    expect((after.body.sop as { content: string }).content).toBe("precious text");
+  });
+
+  it("rejects client-supplied owner fields on SOP create", async () => {
+    const res = await request("POST", "/api/applicant/sops", ownerA.cookie, {
+      title: "Draft",
+      content: "text",
+      ownerId: ownerB.id,
     });
     expect(res.status).toBe(400);
   });

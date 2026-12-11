@@ -791,10 +791,10 @@ export interface ApplicationEventDTO {
 export async function listApplicationEvents(
   applicationId: string
 ): Promise<ApplicationEventDTO[]> {
-  return apiRequest<{ success: boolean; items: ApplicationEventDTO[] }>(
+  return apiRequest<{ success: boolean; events: ApplicationEventDTO[] }>(
     `/applicant/applications/${applicationId}/events`,
     { method: "GET", credentials: "include" }
-  ).then((b) => b.items);
+  ).then((b) => b.events);
 }
 
 export async function createApplicationEvent(

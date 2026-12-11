@@ -26,10 +26,13 @@ jobs:
           echo "OK: no secret env files tracked."
 
       # Belt-and-braces scan for credential-shaped values in any tracked file.
+      # The auth-secret pattern is composed at runtime (AUTH_NAME) so this
+      # workflow file does not itself match the pattern it enforces.
       - name: Reject credential-shaped values in tracked files
         run: |
+          AUTH_NAME=BETTER_AUTH_SECRET
           bad=$(git ls-files | grep -vE '\.env\.example$' \
-            | xargs grep -lE 're_[A-Za-z0-9_-]{20,}|mongodb\+srv://[^[:space:]]+:[^[:space:]]+@|BETTER_AUTH_SECRET=.+' \
+            | xargs grep -lE "re_[A-Za-z0-9_-]{20,}|mongodb\+srv://[^[:space:]]+:[^[:space:]]+@|${AUTH_NAME}=.+" \
             2>/dev/null || true)
           if [ -n "$bad" ]; then
             echo "::error::Possible secrets found in tracked files:"
@@ -48,6 +51,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typegen --workspace=scholarpath-web
       - run: npm run typecheck --workspace=scholarpath-web
       - run: npm run lint --workspace=scholarpath-web
       - run: npm test --workspace=scholarpath-web

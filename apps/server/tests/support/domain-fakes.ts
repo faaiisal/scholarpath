@@ -215,6 +215,8 @@ export function memoryRepositories() {
     reference: new MemoryOwnerScopedRepository(),
     shortlist: new MemoryOwnerScopedRepository(),
     application: new MemoryOwnerScopedRepository(),
+    document: new MemoryOwnerScopedRepository(),
+    sopDraft: new MemoryOwnerScopedRepository(),
     applicationEvent: new MemoryApplicationEventRepository(),
   };
 }

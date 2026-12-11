@@ -816,6 +816,226 @@ export async function createApplicationEvent(
   ).then((b) => b.event);
 }
 
+// ---------- Documents ----------
+
+export type DocumentCategory =
+  | "passport"
+  | "transcript"
+  | "degree_certificate"
+  | "grading_scale"
+  | "medium_of_instruction"
+  | "language_certificate"
+  | "cv"
+  | "recommendation_letter"
+  | "employment_certificate"
+  | "course_description"
+  | "research"
+  | "sop"
+  | "other";
+
+export interface DocumentVersionDTO {
+  version: number;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  status: "pending_upload" | "ready";
+  uploadedAt: string;
+}
+
+export interface ApplicantDocumentDTO {
+  id: string;
+  ownerId: string;
+  title: string;
+  category: DocumentCategory;
+  programmeId?: string;
+  applicationId?: string;
+  status: "pending_upload" | "ready";
+  currentVersion: number;
+  current: DocumentVersionDTO | null;
+  versions: DocumentVersionDTO[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SignedUploadDTO {
+  url: string;
+  expiresAt: string;
+  method: "PUT";
+  headers: Record<string, string>;
+}
+
+export interface DocumentUploadIntentInput {
+  title: string;
+  category: DocumentCategory;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  programmeId?: string;
+  applicationId?: string;
+}
+
+export async function listDocuments(filters?: {
+  category?: DocumentCategory;
+  programmeId?: string;
+}): Promise<ApplicantDocumentDTO[]> {
+  const params = new URLSearchParams({ limit: "100" });
+  if (filters?.category) params.set("category", filters.category);
+  if (filters?.programmeId) params.set("programmeId", filters.programmeId);
+  return apiRequest<{ success: boolean; items: ApplicantDocumentDTO[] }>(
+    `/applicant/documents?${params.toString()}`,
+    { method: "GET", credentials: "include" }
+  ).then((b) => b.items ?? []);
+}
+
+export async function createDocumentUploadIntent(
+  input: DocumentUploadIntentInput
+): Promise<{ document: ApplicantDocumentDTO; upload: SignedUploadDTO }> {
+  return apiRequest<{ success: boolean; document: ApplicantDocumentDTO; upload: SignedUploadDTO }>(
+    "/applicant/documents/upload-intent",
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  );
+}
+
+export async function createDocumentReplaceIntent(
+  id: string,
+  input: DocumentUploadIntentInput
+): Promise<{ document: ApplicantDocumentDTO; upload: SignedUploadDTO }> {
+  return apiRequest<{ success: boolean; document: ApplicantDocumentDTO; upload: SignedUploadDTO }>(
+    `/applicant/documents/${encodeURIComponent(id)}/replace-intent`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  );
+}
+
+export async function confirmDocumentUpload(id: string): Promise<ApplicantDocumentDTO> {
+  return apiRequest<{ success: boolean; document: ApplicantDocumentDTO }>(
+    `/applicant/documents/${encodeURIComponent(id)}/confirm`,
+    { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: "{}" }
+  ).then((b) => b.document);
+}
+
+export async function updateDocument(
+  id: string,
+  input: { title?: string; category?: DocumentCategory; programmeId?: string; applicationId?: string }
+): Promise<ApplicantDocumentDTO> {
+  return apiRequest<{ success: boolean; document: ApplicantDocumentDTO }>(
+    `/applicant/documents/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  ).then((b) => b.document);
+}
+
+export async function getDocumentDownloadUrl(
+  id: string
+): Promise<{ url: string; expiresAt: string }> {
+  return apiRequest<{ success: boolean; download: { url: string; expiresAt: string } }>(
+    `/applicant/documents/${encodeURIComponent(id)}/download-url`,
+    { method: "GET", credentials: "include" }
+  ).then((b) => b.download);
+}
+
+export async function deleteDocument(id: string): Promise<void> {
+  await apiRequest<{ success: boolean }>(`/applicant/documents/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+}
+
+// ---------- SOP drafts ----------
+
+export interface SopVersionDTO {
+  version: number;
+  wordCount: number;
+  createdAt: string;
+}
+
+export interface SopDraftDTO {
+  id: string;
+  ownerId: string;
+  title: string;
+  programmeId?: string;
+  content: string;
+  wordCount: number;
+  currentVersion: number;
+  versions: SopVersionDTO[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export async function listSops(): Promise<SopDraftDTO[]> {
+  return apiRequest<{ success: boolean; items: SopDraftDTO[] }>(
+    "/applicant/sops?limit=100",
+    { method: "GET", credentials: "include" }
+  ).then((b) => b.items ?? []);
+}
+
+export async function createSop(input: {
+  title: string;
+  programmeId?: string;
+  content: string;
+}): Promise<SopDraftDTO> {
+  return apiRequest<{ success: boolean; sop: SopDraftDTO }>("/applicant/sops", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  }).then((b) => b.sop);
+}
+
+export async function updateSop(
+  id: string,
+  input: { title?: string; programmeId?: string; content?: string; snapshot?: boolean }
+): Promise<SopDraftDTO> {
+  return apiRequest<{ success: boolean; sop: SopDraftDTO }>(
+    `/applicant/sops/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  ).then((b) => b.sop);
+}
+
+export async function restoreSopVersion(id: string, version: number): Promise<SopDraftDTO> {
+  return apiRequest<{ success: boolean; sop: SopDraftDTO }>(
+    `/applicant/sops/${encodeURIComponent(id)}/restore`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ version }),
+    }
+  ).then((b) => b.sop);
+}
+
+export async function deleteSop(id: string): Promise<void> {
+  await apiRequest<{ success: boolean }>(`/applicant/sops/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+}
+
+export async function scoreSop(id: string): Promise<import("./sop").RubricResult> {
+  return apiRequest<{ success: boolean; rubric: import("./sop").RubricResult }>(
+    `/applicant/sops/${encodeURIComponent(id)}/score`,
+    { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: "{}" }
+  ).then((b) => b.rubric);
+}
+
 // ---------- Helpers ----------
 
 export function getAuthenticatedAccountId(): Promise<string | null> {

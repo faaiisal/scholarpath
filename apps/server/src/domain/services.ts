@@ -14,6 +14,10 @@ import {
   isApplicationStatus,
 } from "./application-status.js";
 import { toProfileDto, toReferenceDto } from "./dto.js";
+import { createDocumentService, type DocumentService } from "./document-service.js";
+import { NullDocumentStorage, type DocumentStorage } from "./document-storage.js";
+import { UnconfiguredAiScorer, type AiScorer } from "./ai-scorer.js";
+import { createSopService, type SopService } from "./sop-service.js";
 import { conflict, DomainError, invalidRequest, notFound } from "./errors.js";
 import type { ApplicantRepositories } from "./mongo.js";
 import type { ListResult, OwnerScopedRepository } from "./repositories.js";
@@ -76,6 +80,8 @@ export interface ApplicantServices {
   achievements: CrudService<OwnedEntity, Document, Document>;
   references: CrudService<OwnedEntity, Document, Document>;
   shortlist: CrudService<OwnedEntity, Document, Document>;
+  documents: DocumentService;
+  sops: SopService;
   applications: CrudService<ApplicationRecord, Document, Document> & {
     appendEvent(
       ownerId: string,
@@ -158,6 +164,10 @@ interface ApplicantServiceDeps {
   transactions: TransactionRunner;
   audit: AuditLogRepository;
   permissionService: PermissionService;
+  /** Private document storage; fails closed (501) when unconfigured. */
+  documentStorage?: DocumentStorage;
+  /** AI rubric scorer; fails closed (501) when unconfigured. */
+  aiScorer?: AiScorer;
 }
 
 export function createApplicantServices({
@@ -165,6 +175,8 @@ export function createApplicantServices({
   transactions,
   audit,
   permissionService,
+  documentStorage,
+  aiScorer,
 }: ApplicantServiceDeps): ApplicantServices {
   async function requireOwnedEducation(ownerId: string, id: string): Promise<void> {
     const record = await repos.education.findById(ownerId, id);
@@ -412,6 +424,8 @@ export function createApplicantServices({
     achievements,
     references,
     shortlist,
+    documents: createDocumentService(repos.document, documentStorage ?? new NullDocumentStorage()),
+    sops: createSopService(repos.sopDraft, aiScorer ?? new UnconfiguredAiScorer()),
     applications,
     admin: {
       async getProfile(request) {

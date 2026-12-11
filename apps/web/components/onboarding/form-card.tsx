@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface FormCardProps {
   children: React.ReactNode;
@@ -17,6 +17,14 @@ export function FormCard({
 }: FormCardProps) {
   const [dismissedError, setDismissedError] = useState(false);
   const [dismissedSuccess, setDismissedSuccess] = useState(false);
+
+  // A new message must be visible even if a previous one was dismissed.
+  useEffect(() => {
+    setDismissedError(false);
+  }, [error]);
+  useEffect(() => {
+    setDismissedSuccess(false);
+  }, [success]);
 
   return (
     <section className="rounded-xl border border-surface-container-high bg-white p-6 shadow-sm space-y-4">

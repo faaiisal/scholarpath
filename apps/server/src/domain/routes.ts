@@ -22,6 +22,9 @@ import {
   ApplicationUpdateSchema,
   EducationCourseCreateSchema,
   EducationCourseUpdateSchema,
+  DocumentCategorySchema,
+  DocumentUpdateSchema,
+  DocumentUploadIntentSchema,
   EducationCreateSchema,
   EducationUpdateSchema,
   ExperienceCreateSchema,
@@ -35,6 +38,9 @@ import {
   ReferenceCreateSchema,
   ReferenceUpdateSchema,
   ShortlistCreateSchema,
+  SopCreateSchema,
+  SopRestoreSchema,
+  SopUpdateSchema,
   type Pagination,
 } from "./schemas.js";
 
@@ -213,6 +219,161 @@ export function createApplicantRouter(
         success: true,
         profile: await services.profile.upsert(owner(req), parsed.data),
       });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  // --- Private documents (owner-scoped; storage keys server-generated) ---
+  router.get("/documents", ...guards, async (req, res, next) => {
+    try {
+      const categoryParam = req.query.category;
+      let category: z.infer<typeof DocumentCategorySchema> | undefined;
+      if (categoryParam !== undefined) {
+        const parsed = DocumentCategorySchema.safeParse(categoryParam);
+        if (!parsed.success) throw invalidRequest("Invalid document category.");
+        category = parsed.data;
+      }
+      const programmeId = typeof req.query.programmeId === "string" ? req.query.programmeId : undefined;
+      const pagination = paginationFrom(req);
+      const result = await services.documents.list(owner(req), { category, programmeId }, pagination);
+      sendList(res, result, pagination);
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/documents/upload-intent", ...guards, async (req, res, next) => {
+    try {
+      const parsed = DocumentUploadIntentSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid upload request.");
+      const { document, upload } = await services.documents.createUploadIntent(owner(req), parsed.data);
+      res.status(201).json({ success: true, document, upload });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/documents/:id/confirm", ...guards, async (req, res, next) => {
+    try {
+      res.json({ success: true, document: await services.documents.confirmUpload(owner(req), idFrom(req)) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/documents/:id/replace-intent", ...guards, async (req, res, next) => {
+    try {
+      const parsed = DocumentUploadIntentSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid replacement request.");
+      const { document, upload } = await services.documents.createReplaceIntent(owner(req), idFrom(req), parsed.data);
+      res.status(201).json({ success: true, document, upload });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.patch("/documents/:id", ...guards, async (req, res, next) => {
+    try {
+      const parsed = DocumentUpdateSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid document update.");
+      res.json({ success: true, document: await services.documents.updateMetadata(owner(req), idFrom(req), parsed.data) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.get("/documents/:id/download-url", ...guards, async (req, res, next) => {
+    try {
+      const download = await services.documents.createDownloadUrl(owner(req), idFrom(req));
+      res.json({ success: true, download });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.delete("/documents/:id", ...guards, async (req, res, next) => {
+    try {
+      await services.documents.remove(owner(req), idFrom(req));
+      res.json({ success: true });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  // --- SOP drafts (owner-scoped; snapshots + advisory AI scoring) ---
+  router.get("/sops", ...guards, async (req, res, next) => {
+    try {
+      const pagination = paginationFrom(req);
+      sendList(res, await services.sops.list(owner(req), pagination), pagination);
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/sops", ...guards, async (req, res, next) => {
+    try {
+      const parsed = SopCreateSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid SOP draft.");
+      res.status(201).json({ success: true, sop: await services.sops.create(owner(req), parsed.data) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.get("/sops/:id", ...guards, async (req, res, next) => {
+    try {
+      res.json({ success: true, sop: await services.sops.get(owner(req), idFrom(req)) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.patch("/sops/:id", ...guards, async (req, res, next) => {
+    try {
+      const parsed = SopUpdateSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid SOP update.");
+      res.json({ success: true, sop: await services.sops.update(owner(req), idFrom(req), parsed.data) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/sops/:id/restore", ...guards, async (req, res, next) => {
+    try {
+      const parsed = SopRestoreSchema.safeParse(req.body);
+      if (!parsed.success) throw invalidRequest("Invalid restore request.");
+      res.json({ success: true, sop: await services.sops.restore(owner(req), idFrom(req), parsed.data.version) });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.post("/sops/:id/score", ...guards, async (req, res, next) => {
+    try {
+      const rubric = await services.sops.score(owner(req), idFrom(req));
+      res.json({ success: true, rubric });
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.get("/sops/:id/export", ...guards, async (req, res, next) => {
+    try {
+      const sop = await services.sops.get(owner(req), idFrom(req));
+      const safeTitle = sop.title.replace(/[^A-Za-z0-9-_ ]+/g, "").trim() || "sop";
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="${safeTitle}.txt"`);
+      res.send(sop.content);
+    } catch (err) {
+      sendError(err, res, next);
+    }
+  });
+
+  router.delete("/sops/:id", ...guards, async (req, res, next) => {
+    try {
+      await services.sops.remove(owner(req), idFrom(req));
+      res.json({ success: true });
     } catch (err) {
       sendError(err, res, next);
     }

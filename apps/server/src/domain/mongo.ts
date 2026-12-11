@@ -19,6 +19,8 @@ import type {
   ApplicationEventActor,
   ApplicationEventRecord,
   ApplicationEventType,
+  ApplicantDocument,
+  SopDraft,
   ApplicationRecord,
   ApplicantProfile,
   EducationCourse,
@@ -41,6 +43,8 @@ export const COLLECTIONS = {
   shortlist: "shortlistItem",
   application: "application",
   applicationEvent: "applicationEvent",
+  document: "applicantDocument",
+  sopDraft: "sopDraft",
 } as const;
 
 type BaseFields = Pick<
@@ -266,6 +270,8 @@ export interface ApplicantRepositories {
   reference: Repo<ReferenceRecord, Document, Document>;
   shortlist: Repo<ShortlistItem, Document, Document>;
   application: Repo<ApplicationRecord, Document, Document>;
+  document: Repo<ApplicantDocument, Document, Document>;
+  sopDraft: Repo<SopDraft, Document, Document>;
   applicationEvent: ApplicationEventRepository;
 }
 
@@ -306,6 +312,14 @@ export function createApplicantRepositories(db: Db): ApplicantRepositories {
     db.collection(COLLECTIONS.application),
     (doc) => entityFromDoc<ApplicationRecord>(doc)
   );
+  const document = new MongoOwnerScopedRepository<ApplicantDocument, Document, Document>(
+    db.collection(COLLECTIONS.document),
+    (doc) => entityFromDoc<ApplicantDocument>(doc)
+  );
+  const sopDraft = new MongoOwnerScopedRepository<SopDraft, Document, Document>(
+    db.collection(COLLECTIONS.sopDraft),
+    (doc) => entityFromDoc<SopDraft>(doc)
+  );
 
   return {
     profile,
@@ -317,6 +331,8 @@ export function createApplicantRepositories(db: Db): ApplicantRepositories {
     reference,
     shortlist,
     application,
+    document,
+    sopDraft,
     applicationEvent: new MongoApplicationEventRepository(
       db.collection(COLLECTIONS.applicationEvent)
     ),
@@ -368,6 +384,20 @@ export async function ensureApplicantIndexes(
     { unique: true, partialFilterExpression: { deletedAt: null }, name: "uniq_active_application_target" }
   );
   await application.createIndex({ ownerId: 1, applicationStatus: 1 }, { name: "application_owner_status" });
+  const applicantDocument = db.collection(COLLECTIONS.document);
+  const sopDraft = db.collection(COLLECTIONS.sopDraft);
+  await sopDraft.createIndex(
+    { ownerId: 1, updatedAt: -1 },
+    { name: "sop_owner_recent" }
+  );
+  await applicantDocument.createIndex(
+    { ownerId: 1, category: 1, createdAt: -1 },
+    { name: "document_owner_category_recent" }
+  );
+  await applicantDocument.createIndex(
+    { ownerId: 1, programmeId: 1 },
+    { name: "document_owner_programme" }
+  );
   await application.createIndex({ ownerId: 1, updatedAt: -1 }, { name: "application_owner_updated" });
 
   const applicationEvent = db.collection(COLLECTIONS.applicationEvent);

@@ -39,6 +39,23 @@ const EnvSchema = z.object({
   BETTER_AUTH_SECRET: z.string().optional(),
   BETTER_AUTH_URL: optionalUrl,
 
+  // Private document storage (S3-compatible: AWS S3 / Cloudflare R2 / MinIO).
+  // All optional: when unset, document uploads fail closed with 501.
+  // Secret values are never logged and must never use a NEXT_PUBLIC_ prefix.
+  DOCUMENT_STORAGE_PROVIDER: z.string().trim().optional(),
+  DOCUMENT_STORAGE_BUCKET: z.string().trim().optional(),
+  DOCUMENT_STORAGE_REGION: z.string().trim().optional(),
+  DOCUMENT_STORAGE_ENDPOINT: z.string().trim().optional(),
+  DOCUMENT_STORAGE_ACCESS_KEY_ID: z.string().trim().optional(),
+  DOCUMENT_STORAGE_SECRET_ACCESS_KEY: z.string().trim().optional(),
+
+  // AI rubric scorer (optional). When unset, scoring fails closed with 501
+  // ai_not_configured. Keys are server-only and must never be logged.
+  AI_PROVIDER: z.string().trim().optional(),
+  OPENAI_API_KEY: z.string().trim().optional(),
+  OPENAI_MODEL: z.string().trim().optional(),
+  OPENAI_BASE_URL: z.string().trim().optional(),
+
   // Transactional email. Values are validated by EMAIL_FROM below but never logged.
   RESEND_API_KEY: z.string().trim().optional(),
   EMAIL_FROM: z.string().trim().optional(),

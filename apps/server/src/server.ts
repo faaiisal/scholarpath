@@ -18,6 +18,8 @@ import {
   ensureApplicantIndexes,
 } from "./domain/mongo.js";
 import { createApplicantServices } from "./domain/services.js";
+import { createDocumentStorage } from "./domain/document-storage.js";
+import { createAiScorer } from "./domain/ai-scorer.js";
 import { createPermissionService } from "./permissions/service.js";
 import {
   createAuthAccountLookup,
@@ -125,6 +127,8 @@ async function main() {
     transactions,
     audit,
     permissionService,
+    documentStorage: createDocumentStorage(env as unknown as Record<string, string | undefined>),
+    aiScorer: createAiScorer(env as unknown as Record<string, string | undefined>),
   });
   const app = createApp({ env, logger, auth, permissionService, applicantServices });
   const server: Server = app.listen(env.PORT, () => {

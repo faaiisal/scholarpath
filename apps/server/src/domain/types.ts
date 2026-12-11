@@ -132,6 +132,58 @@ export interface ReferenceRecord extends OwnedEntity {
   applicationIds?: string[];
 }
 
+export type DocumentCategory =
+  | "passport"
+  | "transcript"
+  | "degree_certificate"
+  | "grading_scale"
+  | "medium_of_instruction"
+  | "language_certificate"
+  | "cv"
+  | "recommendation_letter"
+  | "employment_certificate"
+  | "course_description"
+  | "research"
+  | "sop"
+  | "other";
+
+export type DocumentVersionStatus = "pending_upload" | "ready";
+
+export interface DocumentVersion {
+  version: number;
+  /** Server-generated object key. Internal only — never exposed via DTOs. */
+  storageKey: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  status: DocumentVersionStatus;
+  uploadedAt: Date;
+}
+
+export interface ApplicantDocument extends OwnedEntity {
+  title: string;
+  category: DocumentCategory;
+  programmeId?: string;
+  applicationId?: string;
+  /** Latest version with status "ready"; 0 while the first upload is pending. */
+  currentVersion: number;
+  versions: DocumentVersion[];
+}
+
+export interface SopVersion {
+  version: number;
+  content: string;
+  wordCount: number;
+  createdAt: Date;
+}
+
+export interface SopDraft extends OwnedEntity {
+  title: string;
+  programmeId?: string;
+  content: string;
+  versions: SopVersion[];
+}
+
 export type ShortlistTargetType = "scheme" | "programme";
 
 export interface ShortlistItem extends OwnedEntity {

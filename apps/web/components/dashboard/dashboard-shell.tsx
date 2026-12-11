@@ -39,7 +39,7 @@ const applicantSections: NavSection[] = [
       { href: "/programmes", label: "Explore Scholarships", icon: "travel_explore" },
       { href: "/shortlist", label: "My Shortlist", icon: "bookmark", badge: "shortlist" },
       { href: "/applications", label: "My Applications", icon: "assignment_turned_in", badge: "applications" },
-      { href: "/checklist", label: "Deadlines", icon: "schedule", badge: "deadlines" },
+      { href: "/calendar", label: "Deadlines & Calendar", icon: "calendar_month", badge: "deadlines" },
     ],
   },
   {
